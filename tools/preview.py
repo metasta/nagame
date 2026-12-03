@@ -29,6 +29,16 @@ class Raw(str):
     """Fixture HTML or a trusted theme setting, already suitable for insertion."""
 
 
+BLOG_DESCRIPTION = Raw(
+    '<p>雨の日に、縦書きの文章を読む。長雨は、日本語の文章と画像を静かに眺めるためのテーマです。'
+    '短い記録から長い随筆まで、画面の広さに合わせて列を下へ送ります。</p>'
+    '<p>この説明文では、複数の段落、<ruby>紫陽花<rt>あじさい</rt></ruby>のルビ、'
+    '<a href="https://github.com/metasta/nagame">開発記録へのリンク</a>も確かめます。'
+    '本文だけでなく、このブログの紹介も縦書きで読み進められることを確認してください。'
+    '画像の短い説明と長い説明、投稿に添えた長いタグ、引用とリンクの位置も見比べます。</p>'
+)
+
+
 @dataclass
 class Section:
     name: str
@@ -106,7 +116,20 @@ def variable(token: str, context: dict) -> str:
         name = token.split()[0]
         if name in ("LikeButton", "ReblogButton"):
             label = "いいね" if name == "LikeButton" else "リブログ"
-            return f'<button type="button" disabled aria-label="{label}">{label}</button>'
+            if name == "LikeButton":
+                document = (
+                    '<!doctype html><html lang="ja"><meta charset="utf-8"><title>いいね</title>'
+                    '<style>html,body{width:20px;height:20px;margin:0;overflow:hidden}'
+                    'button{display:grid;place-items:center;width:20px;height:20px;padding:0;'
+                    'border:0;background:transparent;color:#222;font:20px/1 system-ui,sans-serif}</style>'
+                    '<button type="button" disabled aria-label="いいね">♥</button></html>'
+                )
+                return (f'<iframe title="{label}" aria-label="{label}" width="20" height="20" '
+                        f'style="display:block;width:20px;height:20px;border:0" srcdoc="{escape(document, quote=True)}"></iframe>')
+            return (f'<button type="button" disabled aria-label="{label}" '
+                    'style="display:grid;place-items:center;width:20px;height:20px;min-width:0;'
+                    'padding:0;border:0;background:transparent;color:#222;'
+                    'font:20px/1 system-ui,sans-serif;writing-mode:horizontal-tb">↻</button>')
         value = context.get(name, "")
     return str(value) if isinstance(value, Raw) else escape(str(value), quote=True)
 
@@ -258,6 +281,7 @@ body[data-preview-ink-bleed="on"] .site-title, body[data-preview-ink-bleed="on"]
 def fixtures() -> list[dict]:
     image = graphic()
     second_image = graphic("#c9bca8", 800, 1000)
+    third_image = graphic("#b7c0d2", 900, 900)
     short = (
         '<p>雨の音が、夜の部屋を静かに満たしている。窓を少し開けると、庭の土の匂いがした。</p>'
         '<p><ruby>長雨<rt>ながめ</rt></ruby>の朝には、いつもよりゆっくり本を読む。'
@@ -292,7 +316,11 @@ def fixtures() -> list[dict]:
     )
     specs = [
         ("text", "雨を読む", {"Body": Raw(short)}),
-        ("text", "窓辺の長い読書", {"Body": Raw(long)}),
+        ("text", "窓辺の長い読書", {"Body": Raw(long), "_tags": [
+            {"Tag": "長いメタデータの表示確認のために一つのタグへ雨の日の読書と日本語の縦書き組版について記したもの", "TagURL": "#long-tag"},
+            {"Tag": "a-long-unbroken-metadata-tag-for-checking-vertical-labels-and-safe-wrapping", "TagURL": "#long-ascii-tag"},
+            {"Tag": "旧字", "TagURL": "#kyuji"},
+        ]}),
         ("text", "箇条書きとコード", {"Body": Raw(lists)}),
         ("text", "新形式の画像と文章", {"Body": Raw(npf), "_blocks": {"npf": True}}),
         ("photo", "", {"Caption": Raw('<p>一枚の写真。<a href="https://example.com">撮影のメモ</a>も添える。</p>')}),
@@ -326,11 +354,38 @@ def fixtures() -> list[dict]:
             f'<p>引用のあとに戻る。小さな絵文字<img class="emoji" src="{image}" width="20" height="20" alt="雨">を含むこの段落も、縦書きのまま読む。</p>'
         )}),
     ]
+    long_caption = Raw(''.join(paragraph(text) for text in [
+        "長い画像説明の最初の段落。窓辺の景色を写したつもりで、この色面を眺める。画像の大きさと文章の長さは一致しないので、説明が画像より長くなる場合も読み進められるか確かめる。",
+        "次の段落では、右から左へ移る文字の列と、写真の端との間隔を見る。文章が一段で収まらないときも、次の段が本文や投稿の情報と重ならないことを確認する。",
+        "ここには撮影した日の記録や、あとから思い出したことを続けて書ける。長い説明を付けた場合にも、ページの横へはみ出さず、下へスクロールして最後まで読めるようにしたい。",
+    ] * 3))
+    three_photos = [
+        (image, 1200, 720, "横長の青磁色の画像"),
+        (second_image, 800, 1000, "縦長の薄茶色の画像"),
+        (third_image, 900, 900, "正方形の青灰色の画像"),
+    ]
+    specs.extend([
+        ("photo", "", {"Caption": Raw('<p>短い画像説明。画像と文字の位置を見比べる。</p>'), "_fixture_case": "photo-caption-short"}),
+        ("photo", "", {"Caption": long_caption, "_fixture_case": "photo-caption-long"}),
+    ])
+    for layout in ("111", "12", "21", "3"):
+        caption = long_caption if layout in {"21", "3"} else Raw('<p>フォトセットの配置 ' + layout + '。三枚の画像と、この短い説明を見比べる。</p>')
+        specs.append(("photoset", "", {
+            "Caption": caption, "PhotosetLayout": layout, "_photo_specs": three_photos,
+            "_fixture_case": "photoset-layout-" + layout,
+        }))
+    specs.extend([
+        ("link", "", {"Name": "雨の日の短いリンク", "URL": "https://example.com/short-link", "Host": "example.com", "Description": Raw('<p>短いリンク説明。中央の位置を確かめる。</p>'), "_blocks": {"thumbnail": False}, "_fixture_case": "link-short"}),
+        ("link", "", {"Name": "画像と長い説明のあるリンク", "URL": "https://example.com/long-link", "Host": "example.com", "Description": long_caption, "_fixture_case": "link-long"}),
+        ("quote", "", {"Quote": Raw("雨の音を聞きながら、一冊の本を開く。短い言葉にも長い記憶が重なり、読み終えたあとにもう一度、最初の行へ戻りたくなる。窓の外では、朝から降り続いていた雨が少しずつ弱まっていた。"), "Source": Raw("中くらいの引用の配置確認"), "Length": "medium", "_fixture_case": "quote-medium"}),
+        ("quote", "", {"Quote": long_caption, "Source": Raw("長い引用の配置確認"), "Length": "long", "_fixture_case": "quote-long"}),
+        ("text", "", {"Body": Raw('<script class="tumblr_preview_marker___">void 0;</script>'), "_fixture_case": "preview-marker-only"}),
+    ])
     posts = []
     for index, (kind, title, values) in enumerate(specs, 1):
         post = {
             "_type": kind, "Title": title, "PostTitle": title, "Body": Raw(""),
-            "Caption": Raw(""), "Description": Raw(""), "PostID": str(index),
+            "Caption": Raw(""), "Description": Raw(""), "PostID": str(index), "PhotosetLayout": "2",
             "PostType": kind, "PostSummary": title or f"{kind} の表示確認",
             "Permalink": f"#post-{index}", "RelativePermalink": f"#post-{index}",
             "TagsAsClasses": "oldfont" if index == 2 else "newfont" if index == 3 else "",
@@ -350,10 +405,11 @@ def fixtures() -> list[dict]:
                      "Thumbnail-HighRes": image, "Thumbnail": image,
                      "LinkOpenTag": Raw(f'<a href="{image}">'), "LinkCloseTag": Raw('</a>')})
         photos = []
-        for number, (url, width, height, alt) in enumerate([
+        photo_specs = values.pop("_photo_specs", [
             (image, 1200, 720, "青磁色の画像"),
             (second_image, 800, 1000, "薄茶色の画像"),
-        ], 1):
+        ])
+        for number, (url, width, height, alt) in enumerate(photo_specs, 1):
             photo = {
                 "PhotoURL-HighRes": url, "PhotoURL-Highres": url, "PhotoAlt": alt,
                 "PhotoWidth-HighRes": str(width), "PhotoHeight-HighRes": str(height),
@@ -397,7 +453,7 @@ def main() -> None:
             context[key] = "1" if args.ink_bleed else "0"
     context["if:InkBleed"] = "1" if args.ink_bleed else "0"
     context.update({
-        "Title": "長雨", "Description": Raw('<p>雨の日に、縦書きの文章を読む。長雨の組版と投稿形式を確かめるためのプレビューです。</p>'),
+        "Title": "長雨", "Description": BLOG_DESCRIPTION,
         "MetaDescription": "縦書き・縦スクロールのTumblrテーマ、長雨。",
         "Favicon": graphic(), "PortraitURL-96": graphic(width=96, height=96), "PortraitURL-128": graphic(width=128, height=128),
         "AvatarShape": "circle", "RSS": "#rss", "BlogURL": "./index.html", "BlogLanguage": "ja", "CopyrightYears": "2014–2026",

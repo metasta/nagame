@@ -96,22 +96,32 @@ iframe { max-width: 100%; border: 0; }
 .avatar { display: block; margin: 0 auto 2rem; width: 4rem; height: 4rem; }
 .avatar.circle { border-radius: 50%; }
 .avatar.square { border-radius: .2rem; }
-.site-description { font-size: .8125rem; text-align: start; }
+.site-description { min-width: 0; font-size: .8125rem; text-align: justify; }
+.site-description .text-flow { margin: 0; }
 .site-description > :first-child { margin-top: 0; }
 main { grid-column: 1; grid-row: 1; min-width: 0; }
 .page-context { margin: 1rem 0 2rem; font: .875rem/1.7 var(--font-ui); }
 .post { margin-block: 2rem 5rem; font-family: var(--font-reading); }
-.post-layout { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.post-layout { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 .post-content { grid-column: 2; grid-row: 1; min-width: 0; }
-.post-meta { grid-column: 1; grid-row: 1; padding-top: .25rem; font: .75rem/1.8 var(--font-ui); color: var(--muted); }
+.post-meta { grid-column: 1; grid-row: 1; min-width: 0; align-self: end; font: .75rem/1.8 var(--font-ui); color: var(--muted); }
+.post-meta .text-flow { margin: 0; }
+.post-meta .typeset { line-height: 1.8; text-align: end; }
 .post-meta a { color: inherit; }
-.post-meta p { margin: 0 0 .75rem; }
+.post-meta p { display: inline; margin: 0; }
+.post-meta p::after { content: "　"; }
+.post-caption { display: inline; font: .875rem/1.9 var(--font-reading); color: var(--ink); }
+.post-caption p { display: inline; }
+.post-caption p::after { content: "\A"; white-space: pre; }
+.post-caption a { color: var(--link); }
 .post-date { font-family: var(--font-system); }
-.tags, .post-actions { display: flex; flex-wrap: wrap; gap: .4rem .75rem; padding: 0; margin: .75rem 0; list-style: none; }
-.post-actions { align-items: center; min-height: 2.75rem; gap: .75rem; }
-.post-actions > li { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; }
+.tags { display: inline; padding: 0; margin: 0; list-style: none; }
+.tags li { display: inline; padding-inline-start: .75em; }
+.post-meta .post-actions { display: inline; writing-mode: inherit; padding: 0; margin: 0; list-style: none; }
+.post-meta .post-actions > li { display: inline-grid; place-items: center; writing-mode: horizontal-tb; width: 2rem; height: 2rem; padding: 0; margin-inline: .25em; vertical-align: middle; }
 /* Independent vertical runs between media. Without JS posts remain readable horizontally. */
 .text-flow { margin-block: 0 2.5rem; overflow: auto; }
+.post-content > .text-flow:last-child { margin-bottom: 0; }
 .text-flow.is-paginated { overflow: visible; }
 .typeset {
   writing-mode: vertical-rl; text-orientation: mixed;
@@ -131,11 +141,14 @@ main { grid-column: 1; grid-row: 1; min-width: 0; }
 .typeset h1 a, .typeset h2 a { color: inherit; text-decoration: none; }
 .typeset blockquote { margin: 1em 1.9rem; padding-inline-start: 1em; border-inline-start: 1px solid var(--rule); }
 .typeset blockquote p + p { margin-block-start: .5em; }
-.typeset ul, .typeset ol { margin: 0 1.9rem; padding-inline-start: 2em; }
+.typeset ul:not(.tags):not(.post-actions), .typeset ol { margin: 0 1.9rem; padding-inline-start: 2em; }
 .typeset ol { list-style-type: cjk-ideographic; }
 .typeset li { padding-inline-start: .25em; }
 .typeset li + li { margin-block-start: .35em; }
 .typeset .source { margin-block-start: 1.9rem; text-align: end; font-size: .8125em; }
+.post-quote:is(.quote-short, .quote-medium) .post-content .text-flow > .typeset { width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+.post-quote:is(.quote-short, .quote-medium) .typeset > blockquote { margin-block: 0; }
+.post-quote .post-content .typeset > blockquote { border: 0; padding-inline-start: 0; }
 .typeset ruby { ruby-position: over; }
 .typeset rt { font-size: .5em; font-weight: 400; }
 .tcy { text-combine-upright: all; }
@@ -152,19 +165,26 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
 .media-block img { display: block; margin-inline: auto; object-fit: contain; }
 .media-block figcaption { text-align: start; margin-top: .75rem; font-size: .8125rem; }
 .legacy-media { margin: 0; }
-.photoset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; align-items: center; }
-.photoset-grid img { width: 100%; }
+.post-media .post-content, .post-link .post-content { display: grid; align-content: center; min-height: var(--line-length); }
+.post-media .post-content { align-content: end; }
+.post-media .post-content > .media-block, .post-link .post-content > .media-block { margin: 0; }
+.post-media:not(.post-photoset) .legacy-media img { width: min(100%, calc(var(--line-length) * var(--image-ratio, 1))); height: auto; aspect-ratio: var(--image-ratio, 1); max-height: var(--line-length); }
+.photoset-grid { display: flex; flex-direction: column; gap: .5rem; width: 100%; }
+.photoset-row { display: flex; gap: .5rem; align-items: start; }
+.photoset-row > figure { flex: var(--photo-ratio, 1) 1 0; min-width: 0; }
+.photoset-row a { display: block; }
+.photoset-row img { width: 100%; height: auto; }
 .tumblr_video_container { width: 100% !important; height: auto !important; }
-.legacy-video video, .tumblr_video_container video { width: 100% !important; height: auto !important; }
-.legacy-video iframe, .tumblr_video_container iframe { width: 100% !important; height: auto !important; aspect-ratio: var(--video-ratio, 16 / 9); }
+.legacy-video video, .tumblr_video_container video { width: auto !important; height: auto !important; max-width: 100%; max-height: var(--line-length); }
+.legacy-video iframe, .tumblr_video_container iframe { width: min(100%, calc(var(--line-length) * var(--video-ratio, 16 / 9))) !important; height: auto !important; aspect-ratio: var(--video-ratio, 16 / 9); }
 .legacy-audio iframe { width: 100%; }
 .npf_row { display: flex; gap: .25rem; margin-block: .25rem; }
 .npf_row .tmblr-full { flex: 1 1 0; min-width: 0; margin: 0; }
 .npf_row img { width: 100%; }
-.link-card { display: block; padding: 2rem 1.5rem; border: 1px solid var(--rule); text-align: start; text-decoration: none; }
+.link-card { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-height: var(--line-length); padding: 1.5rem; border: 1px solid var(--rule); text-align: center; text-decoration: none; }
 .link-card strong { display: block; font-size: 1.25rem; }
 .link-card small { font: .8125rem/1.6 var(--font-ui); }
-.link-card img { max-height: 16rem; margin-bottom: 1rem; }
+.link-card img { width: auto; max-height: min(12rem, 30svh); margin-bottom: 1rem; }
 .reblog-entry { margin-bottom: 2.5rem; }
 .reblog-author { margin: 0 0 1rem; font: .8125rem/1.6 var(--font-ui); }
 .chat-speaker { font-weight: 700; }
@@ -198,11 +218,13 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
   .site-header { gap: 1rem; }
   .site-title { font-size: 2.75rem; }
   .post { margin-block: 2rem 3.5rem; }
-  .post-layout { display: block; }
-  .post-meta { border-top: 1px solid var(--rule); padding-block: 1rem; }
-  .post-meta p { display: inline; margin-right: 1rem; }
-  .post-meta .tags, .post-meta .post-actions { display: flex; }
-  .post-actions { margin-block: .5rem 0; }
+  .post-layout { grid-template-columns: 6rem minmax(0, 1fr); gap: .75rem; }
+  .post-meta { font-size: .6875rem; }
+  .post-caption { font-size: .8125rem; }
+  .link-card { padding: .75rem; }
+  .link-card strong { font-size: 1rem; }
+  .link-card small { font-size: .6875rem; }
+  .link-card img { max-height: 8rem; }
 }
 @media (prefers-reduced-motion: no-preference) { a { transition: color .15s; } }
 @media print {
@@ -241,7 +263,7 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
     {block:SearchPage}<p class="page-context">検索：{SearchQuery}</p>{/block:SearchPage}
     {block:DayPage}<p class="page-context">{Year}年{MonthNumber}月{DayOfMonth}日</p>{/block:DayPage}
     {block:Posts inlineMediaWidth="700" inlineNestedMediaWidth="700"}
-    <article id="post-{PostID}" class="post {TagsAsClasses}">
+    <article id="post-{PostID}" class="post {TagsAsClasses} {block:Photo}post-media{/block:Photo}{block:Panorama}post-media{/block:Panorama}{block:Photoset}post-media post-photoset{/block:Photoset}{block:Audio}post-media{/block:Audio}{block:Video}post-media{/block:Video}{block:Quote}post-quote quote-{Length}{/block:Quote}{block:Link}post-link{/block:Link}">
       <div class="post-layout">
         <div class="post-content">
           {block:Text}
@@ -256,22 +278,18 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
           {/block:Text}
           {block:Photo}
             <figure class="legacy-media">{LinkOpenTag}<img src="{PhotoURL-1280}" alt="{PhotoAlt}" width="{PhotoWidth-1280}" height="{PhotoHeight-1280}" loading="lazy">{LinkCloseTag}</figure>
-            {block:Caption}{Caption}{/block:Caption}
           {/block:Photo}
           {block:Panorama}
-            <figure class="legacy-media">{LinkOpenTag}<img src="{PhotoURL-1280}" alt="{PhotoAlt}" loading="lazy">{LinkCloseTag}</figure>
-            {block:Caption}{Caption}{/block:Caption}
+            <figure class="legacy-media">{LinkOpenTag}<img src="{PhotoURL-1280}" alt="{PhotoAlt}" width="{PhotoWidth-1280}" height="{PhotoHeight-1280}" loading="lazy">{LinkCloseTag}</figure>
           {/block:Panorama}
           {block:Photoset}
-            <div class="legacy-media photoset-grid">
+            <div class="legacy-media photoset-grid" data-layout="{PhotosetLayout}">
               {block:Photos}<figure><a href="{PhotoURL-HighRes}"><img src="{PhotoURL-1280}" alt="{PhotoAlt}" width="{PhotoWidth-1280}" height="{PhotoHeight-1280}" loading="lazy"></a></figure>{/block:Photos}
             </div>
-            {block:Caption}{Caption}{/block:Caption}
           {/block:Photoset}
           {block:Quote}<blockquote>{Quote}{block:Source}<footer class="source">{Source}</footer>{/block:Source}</blockquote>{/block:Quote}
           {block:Link}
             <a class="link-card" href="{URL}" {Target}>{block:Thumbnail}<img src="{Thumbnail-HighRes}" alt="" loading="lazy">{/block:Thumbnail}<strong>{Name}</strong>{block:Host}<small>{Host}</small>{/block:Host}</a>
-            {block:Description}{Description}{/block:Description}
           {/block:Link}
           {block:Chat}
             {block:Title}<h2>{Title}</h2>{/block:Title}
@@ -279,11 +297,9 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
           {/block:Chat}
           {block:Audio}
             <div class="legacy-media legacy-audio">{block:AudioEmbed}{AudioEmbed-640}{/block:AudioEmbed}{block:AudioPlayer}<div class="audio-player-fallback">{AudioPlayer}</div>{/block:AudioPlayer}</div>
-            {block:Caption}{Caption}{/block:Caption}
           {/block:Audio}
           {block:Video}
             <div class="legacy-media legacy-video">{Video-700}</div>
-            {block:Caption}{Caption}{/block:Caption}
           {/block:Video}
           {block:Answer}
             <h2>{Asker}</h2><blockquote>{Question}</blockquote>
@@ -292,12 +308,20 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
           {/block:Answer}
         </div>
         <footer class="post-meta">
+          <div class="meta-content">
+          {block:Photo}{block:Caption}<div class="post-caption">{Caption}</div>{/block:Caption}{/block:Photo}
+          {block:Panorama}{block:Caption}<div class="post-caption">{Caption}</div>{/block:Caption}{/block:Panorama}
+          {block:Photoset}{block:Caption}<div class="post-caption">{Caption}</div>{/block:Caption}{/block:Photoset}
+          {block:Audio}{block:Caption}<div class="post-caption">{Caption}</div>{/block:Caption}{/block:Audio}
+          {block:Video}{block:Caption}<div class="post-caption">{Caption}</div>{/block:Caption}{/block:Video}
+          {block:Link}{block:Description}<div class="post-caption">{Description}</div>{/block:Description}{/block:Link}
           <p><a href="{Permalink}">{lang:Permalink}</a></p>
           {block:Date}<p class="post-date"><a href="/day/{Year}/{MonthNumberWithZero}/{DayOfMonthWithZero}"><time datetime="{Year}-{MonthNumberWithZero}-{DayOfMonthWithZero}">{Year}.{MonthNumberWithZero}.{DayOfMonthWithZero}</time></a></p>{/block:Date}
           {block:HasTags}<ul class="tags">{block:Tags}<li><a href="{TagURL}">#{Tag}</a></li>{/block:Tags}</ul>{/block:HasTags}
           <ul class="post-actions"><li>{ReblogButton size="20" color="black"}</li><li>{LikeButton size="20" color="black"}</li></ul>
           {block:NoteCount}<p><a href="{Permalink}#notes">{NoteCountWithLabel}</a></p>{/block:NoteCount}
           {block:ContentSource}<p><a href="{SourceURL}">{lang:Source}: {SourceTitle}</a></p>{/block:ContentSource}
+          </div>
         </footer>
       </div>
       {block:PostNotes}<div class="post-notes" id="notes">{PostNotes}</div>{/block:PostNotes}
@@ -343,6 +367,47 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
     const fallback = audio.querySelector('.audio-player-fallback');
     if (fallback && [...audio.children].some(child => child !== fallback)) fallback.remove();
   });
+  // Reserve a visible box before lazy images load, including portrait photos.
+  document.querySelectorAll('.post-media:not(.post-photoset) .legacy-media img').forEach(image => {
+    function updateRatio() {
+      const width = Number(image.getAttribute('width')) || image.naturalWidth;
+      const height = Number(image.getAttribute('height')) || image.naturalHeight;
+      const ratio = width > 0 && height > 0 ? width / height : 1;
+      image.style.setProperty('--image-ratio', String(ratio));
+    }
+    updateRatio();
+    image.addEventListener('load', updateRatio, { once: true });
+  });
+  // Recreate the row counts chosen by the author, preserving image order.
+  document.querySelectorAll('.photoset-grid').forEach(gallery => {
+    const photos = [...gallery.children];
+    const layout = gallery.dataset.layout.trim();
+    let rows = /^[1-3]+$/.test(layout) ? [...layout].map(Number) : [];
+    if (rows.reduce((sum, count) => sum + count, 0) !== photos.length) {
+      rows = photos.map(() => 1);
+    }
+    function updateRatios() {
+      photos.forEach(photo => {
+        const image = photo.querySelector('img');
+        const width = Number(image.getAttribute('width')) || image.naturalWidth;
+        const height = Number(image.getAttribute('height')) || image.naturalHeight;
+        const ratio = width > 0 && height > 0 ? width / height : 1;
+        photo.style.setProperty('--photo-ratio', String(ratio));
+        image.style.aspectRatio = String(ratio);
+      });
+    }
+    let offset = 0;
+    gallery.replaceChildren();
+    rows.forEach(count => {
+      const row = document.createElement('div');
+      row.className = 'photoset-row';
+      photos.slice(offset, offset + count).forEach(photo => row.append(photo));
+      gallery.append(row);
+      offset += count;
+    });
+    updateRatios();
+    photos.forEach(photo => photo.querySelector('img').addEventListener('load', updateRatios, { once: true }));
+  });
   // Preserve the player's original proportions before making its width responsive.
   document.querySelectorAll('.legacy-video iframe, .tumblr_video_container iframe').forEach(frame => {
     const dimension = (element, name) => {
@@ -374,7 +439,7 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
   }
   function hasMedia(element) {
     return [...element.querySelectorAll(mediaSelector + ', img')].some(child =>
-      !child.matches('img') || !inlineImage(child));
+      !child.closest('.post-actions') && (!child.matches('img') || !inlineImage(child)));
   }
   function prepare(container) {
     let run = [];
@@ -397,6 +462,8 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
     [...container.childNodes].forEach(node => {
       if (node.nodeType === Node.COMMENT_NODE) return;
       const element = node.nodeType === Node.ELEMENT_NODE;
+      // Tumblr's Customizer inserts progress scripts between post blocks.
+      if (element && node.matches('script, style, link, meta, template, noscript')) return;
       const trail = element && node.matches('.reblog-trail');
       const media = element && (node.matches(mediaSelector) || (node.matches('img') && !inlineImage(node)));
       const nestedMedia = element && !media && hasMedia(node);
@@ -417,7 +484,7 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
     });
     flush();
   }
-  document.querySelectorAll('.post-content').forEach(prepare);
+  document.querySelectorAll('.post-content, .meta-content, .site-description').forEach(prepare);
   let pending = false;
   function scheduleLayout() {
     if (pending) return;

@@ -164,24 +164,35 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
 .media-block figure { margin: 0; }
 .media-block img { display: block; margin-inline: auto; object-fit: contain; }
 .media-block figcaption { text-align: start; margin-top: .75rem; font-size: .8125rem; }
-.legacy-media { margin: 0; }
-.post-media .post-content, .post-link .post-content { display: grid; align-content: center; min-height: var(--line-length); }
-.post-media .post-content { align-content: end; }
-.post-media .post-content > .media-block, .post-link .post-content > .media-block { margin: 0; }
-.post-media:not(.post-photoset) .legacy-media img { width: min(100%, calc(var(--line-length) * var(--image-ratio, 1))); height: auto; aspect-ratio: var(--image-ratio, 1); max-height: var(--line-length); }
-.photoset-grid { display: flex; flex-direction: column; gap: .5rem; width: 100%; }
+.legacy-media { display: grid; place-items: center; width: 100%; margin: 0; }
+.legacy-media > a { display: grid; place-items: center; width: 100%; }
+/* Match the original common frame; only the contained medium changes size. */
+.post-media .post-content, .post-link .post-content {
+  --media-limit: calc(var(--line-length) - 2px);
+  display: grid; place-items: center; align-content: center; align-self: stretch;
+  writing-mode: horizontal-tb; min-height: var(--line-length);
+  border: 1px solid #888; border-radius: 3px;
+}
+.post-media .post-content > .media-block, .post-link .post-content > .media-block {
+  display: grid; place-items: center; width: 100%; margin: 0;
+}
+.legacy-media img, .legacy-media video, .legacy-media iframe { display: block; margin: 0; }
+.post-media:not(.post-photoset) .legacy-media img { width: min(100%, calc(var(--media-limit) * var(--image-ratio, 1))); height: auto; aspect-ratio: var(--image-ratio, 1); max-height: var(--media-limit); }
+.photoset-grid { display: flex; flex-direction: column; gap: .5rem; width: min(100%, 31.25rem); }
 .photoset-row { display: flex; gap: .5rem; align-items: start; }
 .photoset-row > figure { flex: var(--photo-ratio, 1) 1 0; min-width: 0; }
 .photoset-row a { display: block; }
 .photoset-row img { width: 100%; height: auto; }
-.tumblr_video_container { width: 100% !important; height: auto !important; }
-.legacy-video video, .tumblr_video_container video { width: auto !important; height: auto !important; max-width: 100%; max-height: var(--line-length); }
-.legacy-video iframe, .tumblr_video_container iframe { width: min(100%, calc(var(--line-length) * var(--video-ratio, 16 / 9))) !important; height: auto !important; aspect-ratio: var(--video-ratio, 16 / 9); }
+.tumblr_video_container { display: grid; place-items: center; width: 100% !important; height: auto !important; }
+.legacy-video video, .tumblr_video_container video { width: auto !important; height: auto !important; max-width: 100%; max-height: var(--media-limit, var(--line-length)); }
+.legacy-video iframe, .tumblr_video_container iframe { width: min(100%, calc(var(--media-limit, var(--line-length)) * var(--video-ratio, 16 / 9))) !important; height: auto !important; aspect-ratio: var(--video-ratio, 16 / 9); }
 .legacy-audio iframe { width: 100%; }
+.legacy-audio audio { display: block; max-width: 100%; }
+.audio-player-fallback { display: grid; place-items: center; width: 100%; min-width: 0; }
 .npf_row { display: flex; gap: .25rem; margin-block: .25rem; }
 .npf_row .tmblr-full { flex: 1 1 0; min-width: 0; margin: 0; }
 .npf_row img { width: 100%; }
-.link-card { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-height: var(--line-length); padding: 1.5rem; border: 1px solid var(--rule); text-align: center; text-decoration: none; }
+.link-card { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-height: var(--media-limit); padding: 1.5rem; text-align: center; text-decoration: none; }
 .link-card strong { display: block; font-size: 1.25rem; }
 .link-card small { font: .8125rem/1.6 var(--font-ui); }
 .link-card img { width: auto; max-height: min(12rem, 30svh); margin-bottom: 1rem; }

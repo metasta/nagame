@@ -339,7 +339,7 @@ def fixtures() -> list[dict]:
         ]}),
         ("audio", "", {"Caption": Raw('<p>旧音声プレーヤーの表示確認。音声データはありません。</p>'), "AudioPlayer": Raw('<audio controls aria-label="表示確認用の旧音声プレーヤー"></audio>'), "_blocks": {"audioembed": False, "audioplayer": True}}),
         ("video", "", {"Caption": Raw('<p>横長の埋め込み動画。元の比率は16:9。</p>'), "Video-700": video_frame(640, 360, "横長動画 16:9")}),
-        ("video", "", {"Caption": Raw('<p>縦長の埋め込み動画。元の比率は9:16。</p>'), "Video-700": video_frame(360, 640, "縦長動画 9:16")}),
+        ("video", "", {"Caption": Raw('<p>縦長の埋め込み動画。Tumblrのコンテナ内でも、元の比率9:16と中央位置を保つ。</p>'), "Video-700": Raw('<div class="tumblr_video_container" style="width: 360px; height: 640px">' + video_frame(360, 640, "縦長動画 9:16") + '</div>')}),
         ("video", "", {"Caption": Raw('<p>埋め込み動画。元の比率は4:3。</p>'), "Video-700": video_frame(640, 480, "動画 4:3")}),
         ("text", "画像のある入れ子の引用", {"Body": Raw(
             '<p>引用を始める前の文章。続く枠の中に、縦書きの文章と横組の画像を配置する。</p>'

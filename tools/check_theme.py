@@ -139,6 +139,7 @@ def check_fixture_coverage() -> list[str]:
         '<img src="{PhotoURL-1280}" width="{PhotoWidth-1280}" height="{PhotoHeight-1280}" alt="{PhotoAlt}">'
         '{/block:Photos}</photoset>'
     )
+    has_low_ratio_row = False
     for post in photosets:
         layout = str(post.get("PhotosetLayout", ""))
         photos = post.get("_photos", [])
@@ -151,6 +152,19 @@ def check_fixture_coverage() -> list[str]:
         rendered = render(sample, post)
         if f'layout="{layout}"' not in rendered or rendered.count("<img ") != len(photos) or '=""' in rendered:
             issues.append(f"Photoset fixture {post['PostID']}: PhotosetLayout or Photos loop expansion failed")
+        if layout and all(digit in "123" for digit in layout):
+            offset = 0
+            for count in map(int, layout):
+                row = photos[offset:offset + count]
+                offset += count
+                try:
+                    ratios = [float(photo["PhotoWidth-1280"]) / float(photo["PhotoHeight-1280"]) for photo in row]
+                except (KeyError, TypeError, ValueError, ZeroDivisionError):
+                    continue
+                if count > 1 and len(row) == count and all(ratio > 0 for ratio in ratios) and sum(ratios) < 1:
+                    has_low_ratio_row = True
+    if not has_low_ratio_row:
+        issues.append("Photoset fixtures need a multi-image row whose aspect ratios sum to less than 1")
 
     captions = [len(plain(post.get("Caption", ""))) for post in posts if post["_type"] in {"photo", "photoset", "audio", "video"} and post.get("Caption")]
     if not captions or min(captions) > 60 or max(captions) < 500:
@@ -196,6 +210,7 @@ def check_fixture_coverage() -> list[str]:
     if not issues:
         print("PASS: fixture data (short/long captions, long tags, blog description, quote/link variants)")
         print("PASS: PhotosetLayout 111/12/21/3 image counts, dimensions, alt text, and Photos loop expansion")
+        print("PASS: multi-image photoset row with aspect-ratio sum below 1")
         print("PASS: reaction fixtures (20px like iframe inside post-actions; reblog button)")
         print("PASS: preview-marker-only fixture (no visible body; normal metadata)")
     return issues

@@ -178,9 +178,9 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
 }
 .legacy-media img, .legacy-media video, .legacy-media iframe { display: block; margin: 0; }
 .post-media:not(.post-photoset) .legacy-media img { width: min(100%, calc(var(--media-limit) * var(--image-ratio, 1))); height: auto; aspect-ratio: var(--image-ratio, 1); max-height: var(--media-limit); }
-.photoset-grid { display: flex; flex-direction: column; gap: .5rem; width: min(100%, 31.25rem); }
-.photoset-row { display: flex; gap: .5rem; align-items: start; }
-.photoset-row > figure { flex: var(--photo-ratio, 1) 1 0; min-width: 0; }
+.photoset-grid { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; width: min(100%, 31.25rem); }
+.photoset-row { display: flex; width: 100%; gap: .5rem; align-items: start; }
+.photoset-row > figure { flex: var(--photo-weight, 1) 1 0; min-width: 0; }
 .photoset-row a { display: block; }
 .photoset-row img { width: 100%; height: auto; }
 .tumblr_video_container { display: grid; place-items: center; width: 100% !important; height: auto !important; }
@@ -398,13 +398,21 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
       rows = photos.map(() => 1);
     }
     function updateRatios() {
-      photos.forEach(photo => {
-        const image = photo.querySelector('img');
-        const width = Number(image.getAttribute('width')) || image.naturalWidth;
-        const height = Number(image.getAttribute('height')) || image.naturalHeight;
-        const ratio = width > 0 && height > 0 ? width / height : 1;
-        photo.style.setProperty('--photo-ratio', String(ratio));
-        image.style.aspectRatio = String(ratio);
+      gallery.querySelectorAll('.photoset-row').forEach(row => {
+        const rowPhotos = [...row.children];
+        const ratios = rowPhotos.map(photo => {
+          const image = photo.querySelector('img');
+          const width = Number(image.getAttribute('width')) || image.naturalWidth;
+          const height = Number(image.getAttribute('height')) || image.naturalHeight;
+          const ratio = width > 0 && height > 0 ? width / height : 1;
+          image.style.aspectRatio = String(ratio);
+          return ratio;
+        });
+        // Flex grow sums below one leave unused space at the end of the row.
+        const total = ratios.reduce((sum, ratio) => sum + ratio, 0);
+        rowPhotos.forEach((photo, index) => {
+          photo.style.setProperty('--photo-weight', String(100 * ratios[index] / total));
+        });
       });
     }
     let offset = 0;

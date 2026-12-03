@@ -364,6 +364,11 @@ def fixtures() -> list[dict]:
         (second_image, 800, 1000, "縦長の薄茶色の画像"),
         (third_image, 900, 900, "正方形の青灰色の画像"),
     ]
+    narrow_portraits = [
+        (graphic("#a7bab4", 240, 1200), 240, 1200, "縦横比0.2の青磁色の画像"),
+        (graphic("#c9bca8", 300, 1200), 300, 1200, "縦横比0.25の薄茶色の画像"),
+        (graphic("#b7c0d2", 360, 1200), 360, 1200, "縦横比0.3の青灰色の画像"),
+    ]
     specs.extend([
         ("photo", "", {"Caption": Raw('<p>短い画像説明。画像と文字の位置を見比べる。</p>'), "_fixture_case": "photo-caption-short"}),
         ("photo", "", {"Caption": long_caption, "_fixture_case": "photo-caption-long"}),
@@ -371,7 +376,7 @@ def fixtures() -> list[dict]:
     for layout in ("111", "12", "21", "3"):
         caption = long_caption if layout in {"21", "3"} else Raw('<p>フォトセットの配置 ' + layout + '。三枚の画像と、この短い説明を見比べる。</p>')
         specs.append(("photoset", "", {
-            "Caption": caption, "PhotosetLayout": layout, "_photo_specs": three_photos,
+            "Caption": caption, "PhotosetLayout": layout, "_photo_specs": narrow_portraits if layout == "3" else three_photos,
             "_fixture_case": "photoset-layout-" + layout,
         }))
     specs.extend([

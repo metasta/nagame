@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja" data-default-color-mode="{select:Color mode}" data-color-mode="{select:Color mode}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!--
+ nagame v2026.12.07-rc.1
+    A vertical-writing theme for Tumblr
+    Generated from src/ with python3 tools/build_theme.py
+    https://github.com/metasta/nagame
+
+    Copyright 2014, 2016 Yoichiro MATSUMOTO
+    Released under the MIT license
+    https://github.com/metasta/nagame/blob/master/LICENSE.txt
+-->
+<meta name="color:Background" content="#ffffff">
+<meta name="color:Text" content="#222222">
+<meta name="color:Link" content="#775533">
+<meta name="color:Dark background" content="#1d211f">
+<meta name="color:Dark text" content="#d8dbd5">
+<meta name="color:Dark link" content="#c6aa7b">
+<meta name="select:Color mode" content="auto" title="Auto">
+<meta name="select:Color mode" content="light" title="Light">
+<meta name="select:Color mode" content="dark" title="Dark">
+<!-- Preserve saved font and line-length values from the original theme. -->
+<meta name="select:Font" content="YuMin,'Hiragino Mincho ProN',serif" title="System">
+<meta name="select:Font" content="'Nagame Seiji',YuMin,'Hiragino Mincho ProN',serif" title="Seiji">
+<meta name="select:Font" content="Asebi,YuMin,'Hiragino Mincho ProN',serif" title="Asebi2">
+<meta name="select:Font" content="Asebi,YuMin,serif" title="Asebi2 (legacy setting)">
+<meta name="select:LineLength" content="26rem" title="26">
+<meta name="select:LineLength" content="28rem" title="28">
+<meta name="select:LineLength" content="30rem" title="30">
+<meta name="select:LineLength" content="32rem" title="32">
+<meta name="select:LineLength" content="34rem" title="34">
+<meta name="select:LineLength" content="36rem" title="36">
+<meta name="select:LineLength" content="38rem" title="38">
+<meta name="select:LineLength" content="40rem" title="40">
+<meta name="select:LineLength" content="42rem" title="42">
+<meta name="select:LineLength" content="44rem" title="44">
+<meta name="if:Ink bleed" content="0">
+<title>{block:PostSummary}{PostSummary} | {/block:PostSummary}{block:TagPage}{Tag} | {/block:TagPage}{block:SearchPage}{lang:Search results for SearchQuery} | {/block:SearchPage}{Title}</title>
+{block:Description}<meta name="description" content="{MetaDescription}">{/block:Description}
+<link rel="icon" href="{Favicon}">
+<link rel="alternate" type="application/rss+xml" href="{RSS}">
+<script><!-- nagame:include appearance-init.js --></script>
+<style><!-- nagame:include theme.css --></style>
+</head>
+<body data-blog-name="{Name}">
+<a class="skip-link" href="#posts">本文へ</a>
+<nav class="site-nav shell" aria-label="ブログのメニュー">
+  <form class="search" action="/search" method="get" role="search">
+    <input type="search" name="q" value="{SearchQuery}" placeholder="{lang:Search}" aria-label="{lang:Search}">
+    <button type="submit" aria-label="{lang:Search}" title="{lang:Search}"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg></button>
+  </form>
+  <ul>
+    <li><a href="/archive">{lang:Archive}</a></li>
+    {block:HasPages}{block:Pages}<li><a href="{URL}">{Label}</a></li>{/block:Pages}{/block:HasPages}
+    {block:AskEnabled}<li><a href="/ask">{AskLabel}</a></li>{/block:AskEnabled}
+    {block:SubmissionsEnabled}<li><a href="/submit">{SubmitLabel}</a></li>{/block:SubmissionsEnabled}
+  </ul>
+  <label class="color-mode" hidden><span>配色</span><select id="color-mode-select" aria-label="ページの配色">
+    <option value="auto">自動</option><option value="light">明るい</option><option value="dark">暗い</option>
+  </select></label>
+</nav>
+<script><!-- nagame:include appearance-controls.js --></script>
+<div class="site-layout shell">
+  <header class="site-header">
+    {block:ShowTitle}<h1 class="site-title"><a href="/">{Title}</a></h1>{/block:ShowTitle}
+    {block:ShowAvatar}<img class="avatar {AvatarShape}" src="{PortraitURL-96}" width="96" height="96" alt="">{/block:ShowAvatar}
+    {block:ShowDescription}{block:Description}<div class="site-description">{Description}</div>{/block:Description}{/block:ShowDescription}
+  </header>
+<template class="speaker-owner-source" data-name="{Name}" data-avatar="{PortraitURL-64}"></template>
+  <main id="posts" tabindex="-1">
+    {block:TagPage}<p class="page-context">タグ：{Tag}</p>{/block:TagPage}
+    {block:SearchPage}<p class="page-context">検索：{SearchQuery}</p>{/block:SearchPage}
+    {block:DayPage}<p class="page-context">{Year}年{MonthNumber}月{DayOfMonth}日</p>{/block:DayPage}
+    {block:Posts inlineMediaWidth="700" inlineNestedMediaWidth="700"}
+    <article id="post-{PostID}" class="post {TagsAsClasses} {block:Photo}post-media{/block:Photo}{block:Panorama}post-media{/block:Panorama}{block:Photoset}post-media post-photoset{/block:Photoset}{block:Audio}post-media{/block:Audio}{block:Video}post-media{/block:Video}{block:Quote}post-quote quote-{Length}{/block:Quote}{block:Link}post-link{/block:Link}">
+        {block:Text}{block:NotReblog}<template class="npf-list-source" data-npf="{URLEncodedNPF}"></template>{/block:NotReblog}{/block:Text}
+      <div class="post-layout">
+        <div class="post-reading">
+        <div class="post-content">
+          {block:Text}
+            {block:Title}<h2 class="post-title"><a href="{Permalink}">{Title}</a></h2>{/block:Title}
+            {block:NotReblog}{Body}{/block:NotReblog}
+            {block:RebloggedFrom}<div class="reblog-trail">
+{block:Reblogs}<section class="reblog-entry{block:isOriginalEntry} is-original{/block:isOriginalEntry}">
+<p class="reblog-author speaker-person"><span class="speaker-avatar" aria-hidden="true" data-avatar="{PortraitURL-64}"></span><span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span><span class="reblog-role speaker-role-semantic">投稿</span><span class="reblog-name">{Username}</span>{block:IsActive}{block:HasPermalink}<a class="reblog-author-link" href="{Permalink}" aria-label="{Username}の投稿"></a>{/block:HasPermalink}{/block:IsActive}{block:IsDeactivated}<span class="reblog-state">退会済み</span>{/block:IsDeactivated}</p>
+<div class="reblog-body">{Body}</div>
+</section>{/block:Reblogs}
+</div>{/block:RebloggedFrom}
+          {/block:Text}
+          {block:Photo}
+            <figure class="legacy-media">{LinkOpenTag}<img src="{PhotoURL-1280}" alt="{PhotoAlt}" width="{PhotoWidth-1280}" height="{PhotoHeight-1280}" loading="lazy">{LinkCloseTag}</figure>
+          {/block:Photo}
+          {block:Panorama}
+            <figure class="legacy-media">{LinkOpenTag}<img src="{PhotoURL-1280}" alt="{PhotoAlt}" width="{PhotoWidth-1280}" height="{PhotoHeight-1280}" loading="lazy">{LinkCloseTag}</figure>
+          {/block:Panorama}
+          {block:Photoset}
+            <div class="legacy-media photoset-grid" data-layout="{PhotosetLayout}">
+              {block:Photos}<figure><a href="{PhotoURL-HighRes}"><img src="{PhotoURL-1280}" alt="{PhotoAlt}" width="{PhotoWidth-1280}" height="{PhotoHeight-1280}" loading="lazy"></a></figure>{/block:Photos}
+            </div>
+          {/block:Photoset}
+          {block:Quote}<blockquote>{Quote}{block:Source}<footer class="source">{Source}</footer>{/block:Source}</blockquote>{/block:Quote}
+          {block:Link}
+            <a class="link-card" href="{URL}" {Target}>{block:Thumbnail}<img src="{Thumbnail-HighRes}" alt="" loading="lazy">{/block:Thumbnail}<strong>{Name}</strong>{block:Host}<small>{Host}</small>{/block:Host}</a>
+          {/block:Link}
+          {block:Chat}
+            {block:Title}<h2 class="post-title">{Title}</h2>{/block:Title}
+            {block:Lines}<p class="chat-turn">{block:Label}<span class="chat-speaker">{Label}</span>{/block:Label}<span class="chat-line">{Line}</span></p>{/block:Lines}
+          {/block:Chat}
+          {block:Audio}
+            <div class="legacy-media legacy-audio">{block:AudioEmbed}{AudioEmbed-640}{/block:AudioEmbed}{block:AudioPlayer}<div class="audio-player-fallback">{AudioPlayer}</div>{/block:AudioPlayer}</div>
+          {/block:Audio}
+          {block:Video}
+            <div class="legacy-media legacy-video">{Video-700}</div>
+          {/block:Video}
+          {block:Answer}
+            <div class="answer-block answer-question">
+              <p class="answer-person speaker-person speaker-question"><span class="speaker-avatar" aria-hidden="true" data-avatar="{AskerPortraitURL-64}"></span><span class="answer-name">{Asker}</span><span class="answer-role speaker-answer-suffix">からの質問</span></p>
+              <div class="answer-question-text">{Question}</div>
+            </div>
+            {block:Answerer}<div class="answer-block answer-original">
+              <p class="answer-person speaker-person speaker-answer"><span class="speaker-avatar" aria-hidden="true" data-avatar="{AnswererPortraitURL-64}"></span><span class="answer-name">{Answerer}</span><span class="answer-role speaker-answer-suffix">の回答</span></p>
+              {Answer}
+            </div>{/block:Answerer}
+            {block:NotReblog}<div class="answer-block answer-replies">
+              <p class="answer-person speaker-person speaker-answer speaker-owner-person{block:Answerer} speaker-unattributed{/block:Answerer}"><span class="speaker-avatar speaker-owner-avatar" aria-hidden="true"></span>{block:Answerer}<span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span>{/block:Answerer}<span class="answer-name speaker-owner-name"></span><span class="answer-role speaker-answer-suffix">の回答</span>{block:Answerer}<span class="speaker-role-semantic">回答への追記</span>{/block:Answerer}</p>
+              {Replies}
+            </div>{/block:NotReblog}
+            {block:RebloggedFrom}<div class="reblog-trail answer-native-trail">
+{block:Reblogs}<section class="reblog-entry{block:isOriginalEntry} is-original{/block:isOriginalEntry}">
+<p class="reblog-author speaker-person"><span class="speaker-avatar" aria-hidden="true" data-avatar="{PortraitURL-64}"></span><span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span><span class="reblog-role speaker-role-semantic">投稿</span><span class="reblog-name">{Username}</span>{block:IsActive}{block:HasPermalink}<a class="reblog-author-link" href="{Permalink}" aria-label="{Username}の回答への追記"></a>{/block:HasPermalink}{/block:IsActive}{block:IsDeactivated}<span class="reblog-state">退会済み</span>{/block:IsDeactivated}</p>
+<div class="reblog-body">{Body}</div>
+</section>{/block:Reblogs}
+</div>
+<template class="answer-native-fallback-source"><div class="answer-block answer-replies">
+              <p class="answer-person speaker-person speaker-answer speaker-owner-person{block:Answerer} speaker-unattributed{/block:Answerer}"><span class="speaker-avatar speaker-owner-avatar" aria-hidden="true"></span>{block:Answerer}<span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span>{/block:Answerer}<span class="answer-name speaker-owner-name"></span><span class="answer-role speaker-answer-suffix">の回答</span>{block:Answerer}<span class="speaker-role-semantic">回答への追記</span>{/block:Answerer}</p>
+              {Replies}
+            </div></template><noscript><style>.answer-native-trail{display:none}</style><div class="answer-block answer-replies">
+              <p class="answer-person speaker-person speaker-answer speaker-owner-person{block:Answerer} speaker-unattributed{/block:Answerer}"><span class="speaker-avatar speaker-owner-avatar" aria-hidden="true"></span>{block:Answerer}<span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span>{/block:Answerer}<span class="answer-name speaker-owner-name"></span><span class="answer-role speaker-answer-suffix">の回答</span>{block:Answerer}<span class="speaker-role-semantic">回答への追記</span>{/block:Answerer}</p>
+              {Replies}
+            </div></noscript>{/block:RebloggedFrom}
+          {/block:Answer}
+        </div>
+          {block:Photo}{block:NotReblog}{block:Caption}<div class="post-caption">{Caption}</div>{/block:Caption}{/block:NotReblog}{block:RebloggedFrom}<div class="post-caption reblog-caption"><div class="reblog-trail">
+{block:Reblogs}<section class="reblog-entry{block:isOriginalEntry} is-original{/block:isOriginalEntry}">
+<p class="reblog-author speaker-person"><span class="speaker-avatar" aria-hidden="true" data-avatar="{PortraitURL-64}"></span><span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span><span class="reblog-role speaker-role-semantic">投稿</span><span class="reblog-name">{Username}</span>{block:IsActive}{block:HasPermalink}<a class="reblog-author-link" href="{Permalink}" aria-label="{Username}の投稿"></a>{/block:HasPermalink}{/block:IsActive}{block:IsDeactivated}<span class="reblog-state">退会済み</span>{/block:IsDeactivated}</p>
+<div class="reblog-body">{Body}</div>
+</section>{/block:Reblogs}
+</div><template class="reblog-fallback-source">{Caption}</template></div>{/block:RebloggedFrom}{/block:Photo}
+          {block:Panorama}{block:NotReblog}{block:Caption}<div class="post-caption">{Caption}</div>{/block:Caption}{/block:NotReblog}{block:RebloggedFrom}<div class="post-caption reblog-caption"><div class="reblog-trail">
+{block:Reblogs}<section class="reblog-entry{block:isOriginalEntry} is-original{/block:isOriginalEntry}">
+<p class="reblog-author speaker-person"><span class="speaker-avatar" aria-hidden="true" data-avatar="{PortraitURL-64}"></span><span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span><span class="reblog-role speaker-role-semantic">投稿</span><span class="reblog-name">{Username}</span>{block:IsActive}{block:HasPermalink}<a class="reblog-author-link" href="{Permalink}" aria-label="{Username}の投稿"></a>{/block:HasPermalink}{/block:IsActive}{block:IsDeactivated}<span class="reblog-state">退会済み</span>{/block:IsDeactivated}</p>
+<div class="reblog-body">{Body}</div>
+</section>{/block:Reblogs}
+</div><template class="reblog-fallback-source">{Caption}</template></div>{/block:RebloggedFrom}{/block:Panorama}
+          {block:Photoset}{block:NotReblog}{block:Caption}<div class="post-caption">{Caption}</div>{/block:Caption}{/block:NotReblog}{block:RebloggedFrom}<div class="post-caption reblog-caption"><div class="reblog-trail">
+{block:Reblogs}<section class="reblog-entry{block:isOriginalEntry} is-original{/block:isOriginalEntry}">
+<p class="reblog-author speaker-person"><span class="speaker-avatar" aria-hidden="true" data-avatar="{PortraitURL-64}"></span><span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span><span class="reblog-role speaker-role-semantic">投稿</span><span class="reblog-name">{Username}</span>{block:IsActive}{block:HasPermalink}<a class="reblog-author-link" href="{Permalink}" aria-label="{Username}の投稿"></a>{/block:HasPermalink}{/block:IsActive}{block:IsDeactivated}<span class="reblog-state">退会済み</span>{/block:IsDeactivated}</p>
+<div class="reblog-body">{Body}</div>
+</section>{/block:Reblogs}
+</div><template class="reblog-fallback-source">{Caption}</template></div>{/block:RebloggedFrom}{/block:Photoset}
+          {block:Audio}{block:NotReblog}{block:Caption}<div class="post-caption">{Caption}</div>{/block:Caption}{/block:NotReblog}{block:RebloggedFrom}<div class="post-caption reblog-caption"><div class="reblog-trail">
+{block:Reblogs}<section class="reblog-entry{block:isOriginalEntry} is-original{/block:isOriginalEntry}">
+<p class="reblog-author speaker-person"><span class="speaker-avatar" aria-hidden="true" data-avatar="{PortraitURL-64}"></span><span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span><span class="reblog-role speaker-role-semantic">投稿</span><span class="reblog-name">{Username}</span>{block:IsActive}{block:HasPermalink}<a class="reblog-author-link" href="{Permalink}" aria-label="{Username}の投稿"></a>{/block:HasPermalink}{/block:IsActive}{block:IsDeactivated}<span class="reblog-state">退会済み</span>{/block:IsDeactivated}</p>
+<div class="reblog-body">{Body}</div>
+</section>{/block:Reblogs}
+</div><template class="reblog-fallback-source">{Caption}</template></div>{/block:RebloggedFrom}{/block:Audio}
+          {block:Video}{block:NotReblog}{block:Caption}<div class="post-caption">{Caption}</div>{/block:Caption}{/block:NotReblog}{block:RebloggedFrom}<div class="post-caption reblog-caption"><div class="reblog-trail">
+{block:Reblogs}<section class="reblog-entry{block:isOriginalEntry} is-original{/block:isOriginalEntry}">
+<p class="reblog-author speaker-person"><span class="speaker-avatar" aria-hidden="true" data-avatar="{PortraitURL-64}"></span><span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span><span class="reblog-role speaker-role-semantic">投稿</span><span class="reblog-name">{Username}</span>{block:IsActive}{block:HasPermalink}<a class="reblog-author-link" href="{Permalink}" aria-label="{Username}の投稿"></a>{/block:HasPermalink}{/block:IsActive}{block:IsDeactivated}<span class="reblog-state">退会済み</span>{/block:IsDeactivated}</p>
+<div class="reblog-body">{Body}</div>
+</section>{/block:Reblogs}
+</div><template class="reblog-fallback-source">{Caption}</template></div>{/block:RebloggedFrom}{/block:Video}
+          {block:Link}{block:NotReblog}{block:Description}<div class="post-caption">{Description}</div>{/block:Description}{/block:NotReblog}{block:RebloggedFrom}<div class="post-caption reblog-caption"><div class="reblog-trail">
+{block:Reblogs}<section class="reblog-entry{block:isOriginalEntry} is-original{/block:isOriginalEntry}">
+<p class="reblog-author speaker-person"><span class="speaker-avatar" aria-hidden="true" data-avatar="{PortraitURL-64}"></span><span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span><span class="reblog-role speaker-role-semantic">投稿</span><span class="reblog-name">{Username}</span>{block:IsActive}{block:HasPermalink}<a class="reblog-author-link" href="{Permalink}" aria-label="{Username}の投稿"></a>{/block:HasPermalink}{/block:IsActive}{block:IsDeactivated}<span class="reblog-state">退会済み</span>{/block:IsDeactivated}</p>
+<div class="reblog-body">{Body}</div>
+</section>{/block:Reblogs}
+</div><template class="reblog-fallback-source">{Description}</template></div>{/block:RebloggedFrom}{/block:Link}
+        </div>
+        <div class="post-colophon">
+          <ul class="post-actions" aria-label="投稿の操作">
+            <li><a class="action-reply" href="{Permalink}" data-post-id="{PostID}" aria-label="Tumblrでコメントする" title="Tumblrでコメントする"><span class="action-control"><svg class="action-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11a9 9 0 0 1-9 9c-1.8 0-3.5-.5-4.9-1.4L4 20l.9-3.5A9 9 0 1 1 21 11Z"/></svg></span><span class="action-count" data-count="{ReplyCount}" data-label="コメント">{ReplyCount}</span></a></li>
+            <li><span class="action-control" title="リブログする">{ReblogButton size="18" color="grey"}<svg class="action-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 4 4-4 4M4 11V9a2 2 0 0 1 2-2h14M8 21l-4-4 4-4m12 0v2a2 2 0 0 1-2 2H4"/></svg></span><a class="count-link" href="{Permalink}#notes"><span class="action-count" data-count="{ReblogCount}" data-label="リブログ">{ReblogCount}</span></a></li>
+            <li><span class="action-control" title="いいね">{LikeButton size="18" color="grey"}<svg class="action-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 20-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z"/></svg></span><a class="count-link" href="{Permalink}#notes"><span class="action-count" data-count="{LikeCount}" data-label="いいね">{LikeCount}</span></a></li>
+            <li><a class="post-permalink" href="{Permalink}" aria-label="{lang:Permalink for this post}" title="{lang:Permalink for this post}"><svg class="action-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 7H7a5 5 0 0 0 0 10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg></a></li>
+          </ul>
+          {block:Date}<p class="post-date"><a href="/day/{Year}/{MonthNumberWithZero}/{DayOfMonthWithZero}"><time datetime="{Year}-{MonthNumberWithZero}-{DayOfMonthWithZero}">{Year}.{MonthNumberWithZero}.{DayOfMonthWithZero}</time></a></p>{/block:Date}
+        </div>
+      </div>
+      <footer class="post-meta">
+        {block:HasTags}<ul class="tags">{block:Tags}<li><a href="{TagURL}">#{Tag}</a></li>{/block:Tags}</ul>{/block:HasTags}
+        {block:ContentSource}<div class="content-source"><p><a href="{SourceURL}">{lang:Source}: {SourceTitle}</a></p></div>{/block:ContentSource}
+      </footer>
+      {block:PostNotes}<section class="post-notes" id="notes" aria-labelledby="notes-title"><h2 class="post-notes-title" id="notes-title">リアクション</h2>{PostNotes}</section>{/block:PostNotes}
+    </article>
+    {/block:Posts}
+    {block:NoSearchResults}<p class="page-context">{lang:No posts found}</p>{/block:NoSearchResults}
+  </main>
+</div>
+<footer class="site-footer shell">
+  {block:Pagination}<nav class="pagination pagination-index" aria-label="投稿一覧のページ送り">
+    {block:NextPage}<a class="pagination-older" href="{NextPage}"><span aria-hidden="true">←</span>古い投稿</a>{/block:NextPage}
+    <ol class="pagination-pages" aria-label="ページ番号">
+    {block:JumpPagination length="5"}
+      {block:CurrentPage}<li data-page="{PageNumber}"><span class="pagination-number" aria-current="page" aria-label="{PageNumber}ページ、現在のページ">{PageNumber}</span></li>{/block:CurrentPage}
+      {block:JumpPage}<li data-page="{PageNumber}"><a class="pagination-number" href="{URL}" aria-label="{PageNumber}ページ">{PageNumber}</a></li>{/block:JumpPage}
+    {/block:JumpPagination}
+    </ol>
+    {block:PreviousPage}<a class="pagination-newer" href="{PreviousPage}">新しい投稿<span aria-hidden="true">→</span></a>{/block:PreviousPage}
+  </nav>{/block:Pagination}
+  {block:PermalinkPagination}<nav class="pagination pagination-post" aria-label="投稿の新旧で移動">
+    <!-- Observed on the demo: PreviousPost is older, opposite to the theme docs. -->
+    {block:PreviousPost}<a class="pagination-older" href="{PreviousPost}"><span aria-hidden="true">←</span>古い投稿</a>{/block:PreviousPost}
+    {block:NextPost}<a class="pagination-newer" href="{NextPost}">新しい投稿<span aria-hidden="true">→</span></a>{/block:NextPost}
+  </nav>{/block:PermalinkPagination}
+  {block:DayPagination}<nav class="pagination pagination-day" aria-label="投稿のある日付で移動">
+    {block:PreviousDayPage}<a class="pagination-older" href="{PreviousDayPage}"><span aria-hidden="true">←</span>以前の日</a>{/block:PreviousDayPage}
+    {block:NextDayPage}<a class="pagination-newer" href="{NextDayPage}">以後の日<span aria-hidden="true">→</span></a>{/block:NextDayPage}
+  </nav>{/block:DayPagination}
+  <p>&copy; {CopyrightYears} {Title} · <a href="https://github.com/metasta/nagame">長雨</a></p>
+</footer>
+<script><!-- nagame:include typesetting.js --></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "asebi-otagi:otagi",
+    "sha256": "59fffce2b16649bd10779b3dfcb4102f7c2901593928c8c1702741366df797a3",
+    "copyright": "© 2012-2020 Akenotsuki."
+  },
+  {
+    "id": "asebi-sammin:sammin",
+    "sha256": "b9e7461e48d1821cbe6c2b043f9c07350ac199063b90ee4fbda42e714cd9b245",
+    "copyright": "© 2003-2010 Information-technology Promotion Agency, Japan (IPA). You must accept \"http://ipafont.ipa.go.jp/ipa_font_license_v1.html\" to use this product."
+  },
+  {
+    "id": "iming-seiji-1.1:I.MingSeiji-1.1",
+    "sha256": "4c9b232e4a1049360c61a1efe603e468242665ad12acd176ac342c2ea6af9fb3",
+    "copyright": "Copyright © 2003-2024 I.Font Project; Information-technology Promotion Agency, Japan (IPA), 2011-2018. You must accept \"http://ipafont.ipa.go.jp/ipa_font_license_v1.html\" to use this product."
+  },
+  {
+    "id": "asebi-ipamj:ipamjm",
+    "sha256": "a3e84f495f3c388db7a1473bf1985c1c076d0c814100f10a027ca6853eb1e8cb",
+    "copyright": "Copyright(c) Information-technology Promotion Agency, Japan (IPA), 2011-2019. You must accept \"https://opensource.org/licenses/IPA/\" to use this product."
+  }
+]

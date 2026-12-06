@@ -1,0 +1,43 @@
+/* Source images occupy full-height cells in the same vertical prose flow. */
+.post.speaker-original-image-post .post-content {
+  display:block; writing-mode:horizontal-tb; min-height:0; padding:0; border:0;
+}
+.post .typeset .speaker-inband-media {
+  display: flex; flex-direction: column; align-items: stretch; justify-content: center;
+  writing-mode: horizontal-tb; width: 190px; height: var(--line-length);
+  margin: 0 12px; padding: 0; max-width: none; min-width: 0;
+  border: 0; break-inside: avoid; break-inside: avoid-column;
+  vertical-align: top; box-sizing: border-box;
+}
+.post .speaker-inband-media .speaker-image-frame {
+  display: grid; place-items: center; flex: 0 0 auto;
+  width: 100%; min-width: 0; min-height: 0; margin: 0; padding: 24px;
+  writing-mode: horizontal-tb; border: 1px solid #888; border-radius: 3px;
+  box-sizing: border-box; overflow: visible;
+}
+.post .speaker-image-frame > :is(a,picture) { display: grid; place-items: center; width: 100%; max-height: 100%; }
+.post .speaker-image-frame img { display: block; width: auto; height: auto; max-width: 100%; object-fit: contain; margin: 0 auto; }
+.post .speaker-image-frame .npf-gallery,
+.post .speaker-image-frame .photoset-grid { display:flex; flex-direction:column; align-items:stretch; width:100%; min-height:0; gap:8px; margin:0; padding:0; border:0; }
+.post .speaker-image-frame :is(.npf_row,.photoset-row) { display:flex; width:100%; gap:8px; margin:0; align-items:start; }
+.post .speaker-image-frame :is(.npf_col,.photoset-row > figure) { flex:var(--photo-weight,1) 1 0; min-width:0; margin:0; }
+.post .speaker-image-frame :is(figure,figure > a) { display:block; position:relative; width:100%; height:auto; margin:0; padding:0; }
+.post .speaker-inband-media > .speaker-original-short-caption {
+  flex:0 0 auto; width:100%; min-width:0; max-width:none; margin:8px 0 0; padding:0;
+  writing-mode:horizontal-tb; font:400 13px/1.7 var(--font-ui); text-align:center;
+  color:var(--ink); overflow-wrap:anywhere;
+}
+.post .speaker-original-short-caption p { margin:0; }
+.post .speaker-original-short-caption p + p { margin-top:.6em; }
+.post .typeset .speaker-original-short-caption a { text-decoration-line:underline; text-underline-position:auto; }
+.post figure.speaker-original-figure {
+  display:block; writing-mode:inherit; margin:0; padding:0; border:0;
+  width:auto; max-width:none; height:auto; break-inside:auto;
+}
+.post .typeset .speaker-original-long-caption {
+  display:block; writing-mode:inherit; margin:0; padding:0;
+  font:400 14px/1.9 var(--font-reading); text-align:start;
+}
+@media print {
+ .post .typeset .speaker-inband-media { width:auto!important; height:auto; max-width:100%; margin:1em 0; }
+}

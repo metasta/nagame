@@ -1,0 +1,36 @@
+/* Use the existing reading flow and columns, without a separate UI box. */
+.typeset .poll-text-unit, .typeset .poll-text-unit .poll-post,
+.typeset .poll-description {
+  display: block; width: auto; height: auto; min-width: 0; min-height: 0;
+  margin: 0; padding: 0; border: 0; overflow: visible;
+  writing-mode: inherit; font: inherit; text-align: inherit;
+  break-inside: auto;
+}
+.post .typeset .poll-post .poll-question {
+  margin: 0; padding-block-end: .6rem;
+  font: 500 1.25rem/1.5 var(--font-reading);
+  writing-mode: inherit; text-align: start; break-after: avoid;
+}
+.post .typeset .poll-post .poll-choice-list {
+  margin: 0; padding-inline-start: 1.5em; padding-block-end: .8rem;
+  font: inherit; list-style-type: cjk-ideographic;
+}
+.post .typeset .poll-post .poll-choice-list > li {
+  margin: 0; padding-inline-start: .25em; break-inside: auto;
+}
+.post .typeset .poll-post a.poll-row {
+  display: block; width: auto; height: auto; min-height: 0;
+  margin: 0; padding: 0; border: 0; border-radius: 0; overflow: visible;
+  position: static; background: transparent; color: var(--link);
+  writing-mode: inherit; font: inherit; line-height: inherit;
+  white-space: normal; overflow-wrap: anywhere;
+  text-align: start; text-decoration-line: overline;
+  text-decoration-thickness: .06em; text-underline-position: right;
+  break-inside: auto;
+}
+.post .typeset .poll-post .poll-row p { margin: 0; font: inherit; }
+.post .typeset .poll-post .poll-open {
+  display: block; margin: 0; padding-block-start: .75em; padding-block-end: 1em;
+  font: .8125rem/1.7 var(--font-reading); color: var(--muted);
+}
+.typeset .poll-text-unit + p { margin-block-start: .75em; }

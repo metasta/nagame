@@ -1,0 +1,113 @@
+# 開発手順
+
+## ソースと配布HTML
+
+編集は`src/`で行い、`python3 tools/build_theme.py`で`nagame-theme.html`を再生成します。配布時とTumblrへの導入時には、生成したHTML一枚を使います。
+
+| ファイル | 役割 |
+| --- | --- |
+| `src/theme.html` | Tumblrの変数・ブロック、投稿のHTML、設定項目 |
+| `src/theme.css` | 組版、画面幅への対応、明暗の配色、印刷 |
+| `src/appearance-init.js` | 初回描画前に保存した配色を適用 |
+| `src/appearance-controls.js` | 訪問者の配色選択、保存、別タブとの同期 |
+| `src/typesetting.js` | 投稿構造の整理、縦組みの段と媒体の配置 |
+
+```sh
+python3 tools/build_theme.py
+python3 tools/build_theme.py --check
+python3 tools/check_theme.py
+python3 tools/check_build.py
+```
+
+`--check`はソースと生成物が一致しない場合に失敗し、ファイルを修復しません。別の場所へ出力する場合は`--output /path/to/nagame-theme.html`を指定します。ビルドは文字列を整形・圧縮せずに結合します。`CustomCSS`はテーマのCSSの最後に置き、利用者の追加指定で上書きできる順にしています。
+
+Python 3.10以降を使います。追加のPythonパッケージやnpmパッケージは不要です。Node.jsがない場合はJavaScriptの実行検査を省略し、その旨を表示します。
+
+## 検査の分担
+
+`check_theme.py`は、生成物の一致、Tumblrブロックとスクリプト、37投稿・11ページの本文とリンク、質問・回答・リブログ・投票・NPFリストの入力保持を確認します。配色切替の実スクリプトはNode.jsのVMで実行し、保存値・保存拒否・別タブからの変更を含む動作を検査します。これはブラウザでのCSS描画の代用にはなりません。
+
+`check_build.py`は、古い生成物、参照の抜けや重複などを検出するビルドの検査です。表示を変えた場合は、基本の見本と該当する形式の見本をブラウザで確認し、Tumblrの出力に関わる変更は公開ページでも照合します。
+
+## 凍結した比較資料
+
+`tools/fixtures/`には、採用前のテーマ、当時の変換処理、比較する入力と素材を残しています。本体の生成はこれらの変換処理に依存しません。過去の変換は固定した入力から同じ結果を作れるか確認し、現在の本体は内容保持などの条件で検査します。
+
+一部の比較資料は検査コードからも参照しています。場所を変えるときは参照元を確認してください。生成物や検証記録の「採用前」は、その比較の基準となった時点を指します。
+
+## 基本の見本
+
+Python 3の標準ライブラリで、テーマにサンプル投稿を当てはめたHTMLを生成できます。このリポジトリのディレクトリで、次のコマンドを実行します。
+
+```sh
+python3 tools/preview.py --font System
+```
+
+`--font`には`System`、`Seiji`、`Asebi2`のいずれかを指定します。にじみ効果の確認には`--ink-bleed`を追加します。たとえば青磁とにじみ効果を合わせて確認する場合は、次のように実行します。
+
+```sh
+python3 tools/preview.py --font Seiji --ink-bleed --color-mode dark
+python3 -m http.server 8000
+```
+
+ブラウザで次の見本ページを開きます。ファイルは`preview/`以下に生成され、設定を変えて生成するたびに上書きします。
+
+| 用途 | 見本ページ |
+| --- | --- |
+| 一覧・最新（1/7ページ） | [index.html](http://localhost:8000/preview/index.html) |
+| 一覧・中間（4/7ページ） | [index-middle.html](http://localhost:8000/preview/index-middle.html) |
+| 一覧・最後（7/7ページ） | [index-last.html](http://localhost:8000/preview/index-last.html) |
+| 一覧・全1ページ | [index-single.html](http://localhost:8000/preview/index-single.html) |
+| 検索結果がない場合 | [empty.html](http://localhost:8000/preview/empty.html) |
+| 個別投稿・最新とリアクション | [permalink.html](http://localhost:8000/preview/permalink.html) |
+| 個別投稿・中間 | [permalink-middle.html](http://localhost:8000/preview/permalink-middle.html) |
+| 個別投稿・最古 | [permalink-oldest.html](http://localhost:8000/preview/permalink-oldest.html) |
+| 日付・前後の日へ移動可能 | [day.html](http://localhost:8000/preview/day.html) |
+| 日付・以後の日だけ | [day-previous.html](http://localhost:8000/preview/day-previous.html) |
+| 日付・以前の日だけ | [day-next.html](http://localhost:8000/preview/day-next.html) |
+
+このプレビューは、固定サンプル37投稿を11種類のページに当てはめてレイアウトを確認するものです。Tumblrのテンプレート処理を完全には再現しないため、実際の投稿、リブログ、埋め込みプレーヤー、テーマ設定はTumblr上でも確認してください。
+
+配色の初期値は`--color-mode auto`・`light`・`dark`で指定します。ブラウザに保存した訪問者の選択があれば、そちらが優先されます。
+
+右下の「表示確認」を開くと、フォントとにじみ効果をその場で切り替えられます。この操作部分は開発用プレビューにだけ含まれ、本番のテーマには入りません。
+
+変更後は、次のコマンドでテーマのブロックの対応と、Tumblrがスクリプト内でも変数と解釈して削除する波括弧トークンを検査できます。
+
+```sh
+python3 tools/check_theme.py
+```
+
+HTML側のテーマ変数は許可します。転送時の文字コードへの依存を避けるため、このテーマでは`script`内をASCIIで記述する方針とし、非ASCII文字も検出します（Unicodeエスケープは使用できます）。プレビューは一時ディレクトリに生成し、Node.jsがあれば生成後のJavaScriptも構文検査します。
+
+
+## 設定の組合せ
+
+```sh
+python3 tools/settings_preview.py --output-dir preview/settings
+```
+
+案内ページから10条件へ移動できます。各条件は同じ7投稿を使い、3書体、行長26／44、にじみ、明暗、ヘッダー各部の非表示、配色変更、追加CSSを確認します。全組合せの網羅検査ではありません。条件は生成先の`cases.json`に記録します。見本専用の保存キーを使うため、本番ブログの配色選択には影響しません。
+
+## 形式ごとの比較
+
+音声・回答・NPF・連続リブログ・話者・投票の比較コマンドは[検証記録](verification.md)と各`tools/fixtures/*/README.txt`に記載しています。生成先は各ツールの`--output-dir`で変更できます。公開テーマや投稿は変更しません。
+
+音声比較は、既存の「荒城の月」のMP3変換版を使う固定素材の見本です。別の音声に誤ったクレジットを付けないよう、入力のSHA-256を検査します。音声はリポジトリに同梱しません。
+
+```sh
+python3 tools/audio_preview.py --audio-file /path/to/kojo-no-tsuki.mp3 --output-dir preview/audio
+python3 tools/audio_design_preview.py --audio-file /path/to/kojo-no-tsuki.mp3 --output-dir preview/audio-design
+```
+
+対象ファイルのSHA-256は`3cf6574c12c6eaae308ddd6e004ae5d33a0304231e565d79872a89a2770307ba`です。配布元と利用条件は[見本素材](materials.md)を参照してください。
+
+## 配布ファイル
+
+コミットした内容をGitHubへ反映したあと、そのコミットまたはタグを指定して配布ファイルを作ります。
+
+```sh
+python3 tools/package_theme.py --output-dir dist --source-ref <commit-or-tag>
+```
+
+版番号はHTML冒頭から取得します。テーマHTML、README、ライセンス、更新履歴とSHA256SUMSを一つのフォルダーとZIPへ出力します。READMEの開発資料へのリンクは、指定したGitHubの版へ変更します。編集ソースとHTMLが一致しない場合は生成を止めます。

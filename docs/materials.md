@@ -1,0 +1,15 @@
+# 開発用見本の素材
+
+テーマ本体と自作のコード・SVGには、ルートの[MITライセンス](../LICENSE.txt)を適用します。本文の引用、図版、フォント、外部プレーヤーには、それぞれの出典と利用条件があります。`nagame-theme.html`はフォントや見本画像を埋め込まず、投稿の内容と外部フォントを参照します。
+
+| 素材 | 同梱と出典 |
+| --- | --- |
+| 歌川広重の花鳥画2点 | `tools/fixtures/figure-flow/assets/hiroshige-jp263.jpg`・`hiroshige-jp1293.jpg`。The Metropolitan Museum of Art／Wikimedia Commons、CC0 1.0。来歴は[figure-flowの資料](../tools/fixtures/figure-flow/README.txt)。 |
+| 青空文庫の本文 | 『草枕』『茶の本』『天地有情』等の抜粋。作品・底本・入力者・校正者とリンクを各本文、[回答](../tools/fixtures/answer-ui/README.txt)・[NPF](../tools/fixtures/npf-prose/README.txt)・[リブログ](../tools/fixtures/reblog-continuous/README.txt)の資料に保存。『天地有情』の音声見本は[音声生成器](../tools/audio_preview.py)に記録。 |
+| 馬酔木明朝2のWOFF2 | 開発用assetsに無改変で同梱。IPAフォントライセンスv1.0の[原文](../tools/fixtures/figure-flow/assets/IPA_Font_License_Agreement_v1.0.txt)、[配布元の説明](../tools/fixtures/figure-flow/assets/AsebiMincho2-README.md)、[Web版と原版復元の案内](../tools/fixtures/figure-flow/assets/asebi-webfonts.txt)を同梱。 |
+| 見本のアイコン | `avatar.svg`と話者のSVGは見本用に作成した図形。MITライセンス。公開ブログのプロフィール画像は本人の配信URLを参照。 |
+| TumblrのNPF用CSS | `tools/preview.py`の`NPF_DEFAULT_CSS`は標準の表示条件を再現するための抜粋。コード内に配信元を記録。テーマ独自のスタイルと区別して保持。 |
+
+音声の固定見本はContributorQの[Wikimedia Commons「Kojonotsuki.ogg」](https://commons.wikimedia.org/wiki/File:Kojonotsuki.ogg)のMP3形式変換版を使用し、[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)の表示を添えます。音声自体はリポジトリに同梱しません。1997年9月13日はCommonsに記載された日付として表示します。
+
+SoundCloudの「花緑青に足拍子」は外部プレーヤーを埋め込み、音声・ジャケットを同梱しません。演奏者・配信元の情報は音声見本の生成器内に保存しています。

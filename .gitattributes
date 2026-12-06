@@ -1,0 +1,2 @@
+# Preserve the upstream license bytes and original CRLF line endings.
+tools/fixtures/figure-flow/assets/IPA_Font_License_Agreement_v1.0.txt -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

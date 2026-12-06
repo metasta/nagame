@@ -1,0 +1,27 @@
+.figure-comparison { margin: 0 auto 1rem; padding: 1rem 0 .75rem; border-bottom: 1px solid var(--rule); font: .8125rem/1.7 var(--font-ui); color: var(--muted); }
+.figure-comparison h2 { margin: 0 0 .5rem; color: var(--ink); font: 600 .875rem/1.6 var(--font-ui); }
+.figure-controls, .figure-variants { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.25rem; }
+.figure-controls label { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.figure-controls select, .figure-controls input { font: inherit; }
+.figure-controls input[type=range] { width: 8rem; accent-color: #775533; }
+.figure-controls output { min-width: 3em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.figure-variants { gap: .4rem; margin-top: .6rem; }
+.figure-variants a { display: block; padding: .2rem .65rem; border: 1px solid var(--rule); border-radius: 3px; color: inherit; text-decoration: none; }
+.figure-variants a[aria-current] { color: var(--ink); border-color: var(--ink); background: #f3f3f0; }
+.figure-comparison p { margin: .55rem 0 0; }
+#figure-result { color: var(--ink); }
+.figure-comparison details { margin-top: .35rem; }
+.figure-comparison summary { cursor: pointer; }
+#figure-calculation { white-space: pre-line; font-variant-numeric: tabular-nums; }
+/* Independent media deliberately use the production theme's unchanged CSS. */
+.auto-inband { display: block; writing-mode: inherit; width: var(--auto-frame-width); height: var(--line-length); margin: 0 24px; padding: 0; break-inside: avoid; break-inside: avoid-column; }
+.auto-cursor { display: block; width: 0; height: var(--line-length); margin: 0; padding: 0; break-inside: avoid; }
+.post .auto-inband > .npf-gallery { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .5rem; writing-mode: horizontal-tb; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 1.5rem; border: 1px solid #888; border-radius: 3px; }
+.post .auto-inband .npf-gallery > .npf_row { width: 100%; height: auto; gap: .5rem; margin: 0; align-items: start; }
+.post .auto-inband .npf-gallery .npf_row > .npf_col { display: block; flex: var(--photo-weight, 1) 1 0; min-width: 0; height: auto; margin: 0; padding: 0; }
+.post .auto-inband .npf-gallery .npf_col > figure { position: relative; display: block; width: 100%; height: auto; margin: 0; padding: 0; }
+.post .auto-inband .npf-gallery .npf_col > figure > a { display: block; width: 100%; height: auto; }
+.post .auto-inband .npf-gallery .npf_col > figure img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
+.figure-comparison-footer { padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font: .75rem/1.8 var(--font-ui); }
+.figure-comparison-footer p { margin: .5rem 0; }
+@media print { .figure-comparison { display: none; } }

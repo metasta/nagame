@@ -1,0 +1,123 @@
+/* Local speaker cues; preserve the accepted prose and caption flow. */
+.speaker-person {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  font: 400 .8125rem/1.7 var(--font-ui);
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+.typeset .speaker-person {
+  text-align: start;
+  text-indent: 0;
+  break-after: avoid-column;
+  break-inside: avoid;
+  break-inside: avoid-column;
+}
+.speaker-person > :is(.answer-name, .answer-role, .reblog-name, .reblog-author-link, .reblog-state):not(.speaker-role-semantic) {
+  max-inline-size: 100%;
+}
+.speaker-person > :is(.answer-name, .reblog-name, .reblog-author-link) {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+.speaker-person > :is(.speaker-avatar, .speaker-symbol, .answer-role, .reblog-state) {
+  flex: none;
+}
+.reblog-caption .reblog-short > .speaker-person {
+  justify-content: center;
+}
+.speaker-avatar {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  inline-size: 24px;
+  block-size: 24px;
+  margin-inline-end: .5em;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  box-sizing: border-box;
+  writing-mode: inherit;
+  vertical-align: middle;
+  background-color: #eeeae2;
+  background-image: var(--speaker-avatar-image, none),
+    radial-gradient(circle at 50% 34%, #a5a39b 0 3px, transparent 3.4px),
+    radial-gradient(ellipse at 50% 100%, #a5a39b 0 8px, transparent 8.4px);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.speaker-symbol {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  inline-size: 12px;
+  block-size: 12px;
+  margin-inline-end: .35em;
+  writing-mode: inherit;
+  vertical-align: middle;
+  color: var(--muted);
+}
+.speaker-symbol svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: none;
+}
+.speaker-symbol-reblog.is-original { display: none; }
+.speaker-person > .speaker-answer-suffix { margin: 0; padding: 0; }
+.speaker-person .speaker-role-semantic {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.speaker-unattributed > .speaker-owner-avatar,
+.speaker-unattributed > .speaker-owner-name,
+.speaker-unattributed > .speaker-answer-suffix { display: none; }
+.speaker-owner-name:empty { display: none; }
+
+/* Keep a question distinct without wrapping every contribution in a card. */
+.answer-question-text {
+  --speaker-question-paper: #f3f0e8;
+  position: relative;
+  margin: 0;
+  padding-inline: .75em;
+  padding-block: .65em;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--speaker-question-paper);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  break-inside: auto;
+}
+.answer-question-text::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: -4px;
+  width: 6px;
+  height: 6px;
+  background: var(--speaker-question-paper);
+  border-top: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  transform: rotate(45deg);
+}
+@media print {
+  .answer-question-text { background: transparent; }
+  .answer-question-text::before { display: none; }
+}

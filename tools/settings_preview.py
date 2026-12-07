@@ -31,13 +31,15 @@ CSS = '''
 
 def cases() -> list[dict]:
     base = dict(font='Asebi2', line_length='26rem', ink_bleed=False, color_mode='light',
-                show_title=True, show_description=True, show_avatar=True, colors={}, custom_css='')
+                show_title=True, show_description=True, show_avatar=True, avatar_shape='circle', colors={}, custom_css='')
     values = [
         ('system-light', '端末の明朝体', dict(font='System')),
         ('seiji-light', '青磁', dict(font='Seiji')),
         ('asebi-light', '馬酔木明朝2', {}),
         ('system-gothic-light', '端末のゴシック体', dict(font='SystemGothic')),
         ('seiji-gothic-light', '青磁ゴシック', dict(font='SeijiGothic')),
+        ('square-avatar', '四角いプロフィール画像', dict(avatar_shape='square')),
+        ('square-avatar-hidden', '四角・ヘッダー画像なし', dict(avatar_shape='square', show_avatar=False)),
         ('long-lines', '行長44', dict(line_length='44rem')),
         ('ink-bleed', 'にじみON', dict(ink_bleed=True)),
         ('dark', '暗色', dict(color_mode='dark')),
@@ -60,6 +62,7 @@ def summary(case: dict) -> str:
     text = f"{case['font']}／行長{case['line_length'].removesuffix('rem')}／にじみ{'ON' if case['ink_bleed'] else 'OFF'}／配色{case['color_mode']}"
     if hidden:
         text += '／非表示：' + '・'.join(hidden)
+    text += '／画像の形：' + ('丸' if case['avatar_shape'] == 'circle' else '四角')
     if case['colors']:
         text += '／色：' + '、'.join(key + '=' + value for key, value in case['colors'].items())
     if case['custom_css']:
@@ -136,7 +139,7 @@ def build(source_root: Path, output_dir: Path) -> None:
             'Title':'長雨', 'Name':runtime.BLOG_NAME, 'Description':runtime.BLOG_DESCRIPTION,
             'MetaDescription':'長雨の設定による表示の違いを確認するローカル見本。',
             'Favicon':runtime.graphic(), 'PortraitURL-64':runtime.graphic(width=64,height=64),
-            'PortraitURL-96':runtime.graphic(width=96,height=96), 'AvatarShape':'circle',
+            'PortraitURL-96':runtime.graphic(width=96,height=96), 'AvatarShape':case['avatar_shape'],
             'AskerPortraitURL-64':runtime.graphic('#c9bca8',64,64),
             'AnswererPortraitURL-64':runtime.graphic(width=64,height=64),
             'RSS':'#rss', 'BlogURL':'index.html', 'BlogLanguage':'ja', 'CopyrightYears':'2014–2026',

@@ -37,7 +37,9 @@
 :root {
   --font-system: YuMin, "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
   --font-reading: {select:Font};
-  --font-ui: system-ui, -apple-system, "Yu Gothic", sans-serif;
+  --font-ui-system: system-ui, -apple-system, "Yu Gothic", sans-serif;
+  --font-ui-seiji: "Nagame Seiji Sans", var(--font-ui-system);
+  --font-ui: var(--font-ui-system);
   --line-length: max(384px, 24rem, min({select:LineLength}, 70svh));
   --column-gap: 3rem;
   --ink: {color:Text};
@@ -86,6 +88,10 @@
 html { font-size: 100%; color: var(--ink); background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { --avatar-radius: .2rem; margin: 0; font: 1rem/1.9 var(--font-reading); overflow-wrap: anywhere; }
 body[data-avatar-shape="circle"] { --avatar-radius: 50%; }
+/* Keep the selected reading face and the UI's character forms consistent. */
+body[data-reading-font*="Asebi"], body[data-reading-font*="Nagame Seiji"] { --font-ui: var(--font-ui-seiji); }
+/* Asebi has only a Light face: retain emphasis semantics without faux bold. */
+body[data-reading-font*="Asebi"] { font-synthesis-weight: none; }
 a { color: var(--link); text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: .12em; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
@@ -117,7 +123,7 @@ body:has(.tmblr-iframe--unified-controls) .site-nav { padding-block-start: 3.5re
 .site-layout { display: grid; grid-template-columns: minmax(0, 1fr) 8rem; gap: 3rem; align-items: start; }
 .site-header { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 2rem; min-width: 0; text-align: center; padding-block: 2rem; }
 .site-header:not(:has(> .site-title, > .avatar, > .site-description)) { display: none; }
-.site-title { writing-mode: vertical-rl; margin: 0; font-size: 3.5rem; line-height: 1.3; letter-spacing: .1em; font-weight: 400; max-width: 100%; }
+.site-title { writing-mode: vertical-rl; margin: 0; font-size: 3.5rem; line-height: 1.3; letter-spacing: .1em; font-weight: 700; max-width: 100%; }
 .site-title a { color: inherit; text-decoration: none; }
 .site-header > .avatar { display: block; margin: 0; width: 4rem; height: 4rem; }
 .site-header > .avatar { border-radius: var(--avatar-radius); }
@@ -363,8 +369,8 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
 .pagination-pages { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: .25rem; margin: 0; padding: 0; list-style: none; }
 .pagination-number { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem; border: 1px solid transparent; border-radius: 3px; font-variant-numeric: tabular-nums; }
 .pagination-number[aria-current="page"] { border-color: currentColor; color: var(--ink); }
-.oldfont, .trad, .classical, .kyuji { --font-reading: Asebi, var(--font-system); font-family: Asebi, var(--font-system); }
-.newfont, .modern, .shinji { --font-reading: var(--font-system); font-family: var(--font-system); }
+.oldfont, .trad, .classical, .kyuji { --font-reading: Asebi, var(--font-system); --font-ui: var(--font-ui-seiji); font-family: Asebi, var(--font-system); font-synthesis-weight: none; }
+.newfont, .modern, .shinji { --font-reading: var(--font-system); --font-ui: var(--font-ui-system); font-family: var(--font-system); font-synthesis-weight: auto; }
 {block:IfInkBleed}
 .site-title, .typeset { text-shadow: 0 0 .06em currentColor; }
 {/block:IfInkBleed}

@@ -373,6 +373,7 @@ body[data-preview-ink-bleed="on"] .site-title, body[data-preview-ink-bleed="on"]
   }
   function apply() {
     document.body.style.setProperty('--font-reading', configuration.stacks[select.value]);
+    document.body.dataset.readingFont = configuration.stacks[select.value];
     document.body.dataset.previewFont = select.value;
     document.body.dataset.previewInkBleed = bleed.checked ? 'on' : 'off';
     updateFontStatus();

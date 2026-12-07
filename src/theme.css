@@ -86,9 +86,15 @@ iframe { max-width: 100%; border: 0; }
 /* Tumblr adds its own fixed toolbar after the theme has loaded. */
 body:has(.tmblr-iframe--unified-controls) .site-nav { padding-block-start: 3.5rem; }
 .site-nav a, .site-footer a { color: inherit; }
-.color-mode { display: flex; align-items: center; gap: .5rem; margin-inline-start: auto; }
+.color-mode { position: relative; display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; margin-inline-start: auto; border-radius: 3px; cursor: pointer; }
 .color-mode[hidden] { display: none; }
-.color-mode select { min-height: 2.75rem; max-width: 100%; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: .5rem .25rem; font: inherit; color: inherit; background: var(--paper); cursor: pointer; }
+.color-mode:hover { color: var(--ink); }
+.color-mode:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.color-mode select { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; margin: 0; border: 0; opacity: 0; cursor: pointer; }
+.color-mode-icon { display: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+:root:not([data-color-mode="light"]):not([data-color-mode="dark"]) .color-mode-icon-auto,
+:root[data-color-mode="light"] .color-mode-icon-light,
+:root[data-color-mode="dark"] .color-mode-icon-dark { display: block; }
 .site-nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; margin: 0; list-style: none; }
 .search { display: flex; align-items: center; max-width: 100%; border-bottom: 1px solid var(--rule); }
 .search input { width: 9rem; max-width: 100%; min-width: 0; border: 0; padding: .5rem .25rem; background: transparent; border-radius: 0; }

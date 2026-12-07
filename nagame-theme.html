@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <!--
- nagame v2026.12.07-rc.1
+ nagame v2026.12.07-rc.2
     A vertical-writing theme for Tumblr
     Generated from src/ with python3 tools/build_theme.py
     https://github.com/metasta/nagame
@@ -140,9 +140,15 @@ iframe { max-width: 100%; border: 0; }
 /* Tumblr adds its own fixed toolbar after the theme has loaded. */
 body:has(.tmblr-iframe--unified-controls) .site-nav { padding-block-start: 3.5rem; }
 .site-nav a, .site-footer a { color: inherit; }
-.color-mode { display: flex; align-items: center; gap: .5rem; margin-inline-start: auto; }
+.color-mode { position: relative; display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; margin-inline-start: auto; border-radius: 3px; cursor: pointer; }
 .color-mode[hidden] { display: none; }
-.color-mode select { min-height: 2.75rem; max-width: 100%; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: .5rem .25rem; font: inherit; color: inherit; background: var(--paper); cursor: pointer; }
+.color-mode:hover { color: var(--ink); }
+.color-mode:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.color-mode select { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; margin: 0; border: 0; opacity: 0; cursor: pointer; }
+.color-mode-icon { display: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+:root:not([data-color-mode="light"]):not([data-color-mode="dark"]) .color-mode-icon-auto,
+:root[data-color-mode="light"] .color-mode-icon-light,
+:root[data-color-mode="dark"] .color-mode-icon-dark { display: block; }
 .site-nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; margin: 0; list-style: none; }
 .search { display: flex; align-items: center; max-width: 100%; border-bottom: 1px solid var(--rule); }
 .search input { width: 9rem; max-width: 100%; min-width: 0; border: 0; padding: .5rem .25rem; background: transparent; border-radius: 0; }
@@ -929,9 +935,14 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
     {block:AskEnabled}<li><a href="/ask">{AskLabel}</a></li>{/block:AskEnabled}
     {block:SubmissionsEnabled}<li><a href="/submit">{SubmitLabel}</a></li>{/block:SubmissionsEnabled}
   </ul>
-  <label class="color-mode" hidden><span>配色</span><select id="color-mode-select" aria-label="ページの配色">
-    <option value="auto">自動</option><option value="light">明るい</option><option value="dark">暗い</option>
-  </select></label>
+  <label class="color-mode" hidden title="配色を変更">
+    <svg class="color-mode-icon color-mode-icon-auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg>
+    <svg class="color-mode-icon color-mode-icon-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+    <svg class="color-mode-icon color-mode-icon-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.5 6.5 0 0 0 9.7 9.7Z"/></svg>
+    <select id="color-mode-select" aria-label="ページの配色">
+      <option value="auto">自動</option><option value="light">明るい</option><option value="dark">暗い</option>
+    </select>
+  </label>
 </nav>
 <script>
 (() => {
@@ -939,10 +950,12 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
   const root = document.documentElement;
   const select = document.getElementById('color-mode-select');
   const modes = ['auto', 'light', 'dark'];
+  const labels = {"auto": "\u81ea\u52d5\uff08\u7aef\u672b\u306b\u5408\u308f\u305b\u308b\uff09", "light": "\u660e\u308b\u3044", "dark": "\u6697\u3044"};
   const initial = modes.includes(root.dataset.defaultColorMode) ? root.dataset.defaultColorMode : 'auto';
   function apply(mode) {
     root.dataset.colorMode = modes.includes(mode) ? mode : initial;
     select.value = root.dataset.colorMode;
+    select.closest('label').title = '\u914d\u8272\uff1a' + labels[root.dataset.colorMode];
   }
   apply(root.dataset.colorMode);
   select.closest('label').hidden = false;

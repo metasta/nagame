@@ -28,6 +28,16 @@ VARIABLE = re.compile(
 )
 
 
+FONT_LABELS = {
+    "System": "明朝体：端末の書体",
+    "Seiji": "明朝体：青磁",
+    "Asebi2": "明朝体：馬酔木明朝2",
+    "SystemGothic": "ゴシック体：端末の書体",
+    "SeijiGothic": "ゴシック体：青磁",
+}
+FONT_NAMES = {label: name for name, label in FONT_LABELS.items()}
+
+
 class Raw(str):
     """Fixture HTML or a trusted theme setting, already suitable for insertion."""
 
@@ -142,7 +152,8 @@ class MetaSettings(HTMLParser):
         if name.startswith(("select:", "color:", "text:", "font:", "image:", "if:")):
             self.defaults.setdefault(name, Raw(value))
             if name.casefold() == "select:font":
-                self.fonts.append((attrs.get("title", ""), value))
+                title = attrs.get("title", "")
+                self.fonts.append((FONT_NAMES.get(title, title), value))
 
 
 def plain(value) -> str:
@@ -151,6 +162,12 @@ def plain(value) -> str:
 
 def normalized(value: str) -> str:
     return re.sub(r"[^a-z0-9]", "", value.casefold())
+
+
+def font_stacks(settings: MetaSettings) -> dict[str, str]:
+    """Match exact internal names so Seiji never selects Seiji Gothic."""
+    return {name: next(value for title, value in settings.fonts if title == name)
+            for name in FONT_LABELS if any(title == name for title, _ in settings.fonts)}
 
 
 def variable(token: str, context: dict) -> str:
@@ -320,10 +337,10 @@ body[data-preview-ink-bleed="on"] .site-title, body[data-preview-ink-bleed="on"]
 </style>
 <details id="nagame-preview-tools">
   <summary>表示確認</summary>
-  <label for="preview-font-select">Font
-    <select id="preview-font-select"><option value="System">System</option><option value="Seiji">Seiji（青磁）</option><option value="Asebi2">Asebi2（馬酔木明朝）</option></select>
+  <label for="preview-font-select">本文書体
+    <select id="preview-font-select">__FONT_OPTIONS__</select>
   </label>
-  <label for="preview-ink-bleed"><input id="preview-ink-bleed" type="checkbox"> Ink bleed（文字のにじみ）</label>
+  <label for="preview-ink-bleed"><input id="preview-ink-bleed" type="checkbox"> 文字のにじみ</label>
   <nav aria-label="開発用プレビューのページ"><details><summary>ページ送りの見本</summary><ul>__PREVIEW_PAGES__</ul></details></nav>
   <output id="preview-font-status" aria-live="polite">フォントを確認しています…</output>
 </details>
@@ -351,7 +368,7 @@ body[data-preview-ink-bleed="on"] .site-title, body[data-preview-ink-bleed="on"]
       element.dataset.loadedFamilies = JSON.stringify(loaded);
       element.dataset.fontLoading = document.fonts ? document.fonts.status : 'unsupported';
     });
-    output.textContent = '選択: ' + select.value + ' / にじみ: ' + (bleed.checked ? 'ON' : 'OFF') + '\n' +
+    output.textContent = '選択: ' + select.selectedOptions[0].textContent + ' / にじみ: ' + (bleed.checked ? 'ON' : 'OFF') + '\n' +
       (faces.length ? faces.map(face => face.family + ' (' + face.weight + '): ' + face.status).join('\n') : 'Webフォントの状態を取得できません。');
   }
   function apply() {
@@ -382,6 +399,8 @@ body[data-preview-ink-bleed="on"] .site-title, body[data-preview-ink-bleed="on"]
     for filename, label in PREVIEW_PAGES.items():
         current = ' aria-current="page"' if filename == current_page else ""
         links.append(f'<li><a href="{filename}"{current}>{escape(label)}</a></li>')
+    options = ''.join(f'<option value="{name}">{escape(FONT_LABELS[name])}</option>' for name in stacks)
+    controls = controls.replace("__FONT_OPTIONS__", options)
     controls = controls.replace("__PREVIEW_PAGES__", "".join(links))
     return document.replace("</body>", controls + "</body>")
 
@@ -786,7 +805,7 @@ def page_fixtures(posts: list[dict] | None = None) -> dict[str, dict]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--font", choices=("System", "Seiji", "Asebi2"), default="System")
+    parser.add_argument("--font", choices=tuple(FONT_LABELS), default="System")
     parser.add_argument("--ink-bleed", action="store_true")
     parser.add_argument("--color-mode", choices=("auto", "light", "dark"), default="auto")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "preview")
@@ -795,8 +814,9 @@ def main() -> None:
     nodes = parse(template)
     settings = MetaSettings()
     settings.feed(template)
-    patterns = {"System": r"system|yumin|標準|端末", "Seiji": r"seiji|青磁", "Asebi2": r"asebi2|asebi 2|馬酔木"}
-    stacks = {name: next((value for title, value in settings.fonts if re.search(pattern, f"{title} {value}", re.I)), name) for name, pattern in patterns.items()}
+    stacks = font_stacks(settings)
+    if args.font not in stacks:
+        parser.error("Font is not defined in this theme: " + args.font)
     context = dict(settings.defaults)
     context["select:Font"] = Raw(stacks[args.font])
     context["select:Color mode"] = Raw(args.color_mode)

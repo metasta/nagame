@@ -36,6 +36,8 @@ def cases() -> list[dict]:
         ('system-light', '端末の明朝体', dict(font='System')),
         ('seiji-light', '青磁', dict(font='Seiji')),
         ('asebi-light', '馬酔木明朝2', {}),
+        ('system-gothic-light', '端末のゴシック体', dict(font='SystemGothic')),
+        ('seiji-gothic-light', '青磁ゴシック', dict(font='SeijiGothic')),
         ('long-lines', '行長44', dict(line_length='44rem')),
         ('ink-bleed', 'にじみON', dict(ink_bleed=True)),
         ('dark', '暗色', dict(color_mode='dark')),
@@ -102,7 +104,7 @@ def guide(all_cases: list[dict], defaults: dict) -> str:
     return ('<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" '
         'content="width=device-width,initial-scale=1"><title>長雨：設定の表示見本</title><style>' + palette + CSS
         + '</style></head><body><main class="settings-guide"><h1>長雨：設定の表示見本</h1>'
-        '<p>書体・行長・にじみ・配色・ヘッダー表示・CustomCSSを10条件で見比べます。'
+        f'<p>書体・行長・にじみ・配色・ヘッダー表示・CustomCSSを{len(all_cases)}条件で見比べます。'
         '各ページには、同じ既存サンプル7投稿を実テーマで表示します。</p><ol>' + entries
         + '</ol><p>本文、長文、画像と文章、写真、質問への回答、投票、音声を含みます。'
         '自動配色はOS設定に従います。Webフォントは本体の配信元を参照します。</p>'
@@ -117,8 +119,7 @@ def build(source_root: Path, output_dir: Path) -> None:
     template = (source_root / 'nagame-theme.html').read_text(encoding='utf-8')
     settings = runtime.MetaSettings()
     settings.feed(template)
-    stacks = {name: next(value for title, value in settings.fonts if title == name)
-              for name in ('System','Seiji','Asebi2')}
+    stacks = runtime.font_stacks(settings)
     posts = {post['PostID']: post for post in runtime.fixtures()}
     selected = [deepcopy(posts[number]) for number in POST_IDS]
     all_cases = cases()

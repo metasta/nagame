@@ -6,19 +6,31 @@
 }
 @font-face {
   font-family: "Nagame Seiji";
-  src: url("https://metasta.github.io/back-in-type-continued/assets/fonts/seiji-serif-regular-0.500.woff2?v=8618f8aed106") format("woff2");
+  src: url("https://metasta.github.io/back-in-type-continued/assets/fonts/seiji-serif-regular-0.900.woff2?v=5dd5708057f1") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "Nagame Seiji";
-  src: url("https://metasta.github.io/back-in-type-continued/assets/fonts/seiji-serif-bold-0.500.woff2?v=0fee95cd2505") format("woff2");
+  src: url("https://metasta.github.io/back-in-type-continued/assets/fonts/seiji-serif-bold-0.900.woff2?v=8bacd8c01842") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nagame Seiji Sans";
+  src: url("https://metasta.github.io/back-in-type-continued/assets/fonts/seiji-sans-regular-0.900.woff2?v=1ff4b27d7cbb") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nagame Seiji Sans";
+  src: url("https://metasta.github.io/back-in-type-continued/assets/fonts/seiji-sans-bold-0.900.woff2?v=d2d0893320f2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: Asebi;
-  src: url("https://metasta.github.io/back-in-type-continued/assets/fonts/AsebiMincho2-Light.woff2") format("woff2");
+  src: url("https://metasta.github.io/back-in-type-continued/assets/fonts/AsebiMincho2-Light.woff2?v=e4c032494306") format("woff2");
   font-weight: 300;
   font-display: swap;
 }

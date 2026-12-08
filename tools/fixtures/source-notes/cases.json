@@ -1,0 +1,90 @@
+[
+  {
+    "id": "short",
+    "label": "短い出典",
+    "kind": "text",
+    "description": "全体が small の段落。本文との間隔と下付き配置。",
+    "body": "<p id=\"body-short\">本段落は出典の表示を確認するための短文です。本文と注記の区別、文字の大きさ、リンクの位置を比較します。</p><p id=\"source-short\"><small>青松館史料編集室 編『庭と茶室の記録』第12巻。<a href=\"https://example.invalid/catalog/12\">資料目録</a>。</small></p>",
+    "author_markup": "p > small; links retained"
+  },
+  {
+    "id": "long",
+    "label": "長い書誌情報",
+    "kind": "text",
+    "description": "複数行・改段・長いリンクを含む小さい注記。",
+    "body": "<p id=\"body-long\">本段落は出典の表示を確認するための短文です。本文と注記の区別、文字の大きさ、リンクの位置を比較します。</p><p id=\"source-long\"><small>青松館史料編集室 編『庭と茶室の記録』第12巻、青松館、2026年12月1日、pp.123–148。資料番号A12、画像番号B03、改訂第3版。原資料：青松館文庫所蔵『庭の絵図と道具の記録』上巻、2025年3月、第一章から第四章。関連資料：青松館資料室『茶室と庭園の資料目録』第二集、2026年、pp.15–38。翻刻：資料調査班。校訂：編集室。図版番号12、本文参照箇所は第二章第三節。旧版の資料番号はA03、新版はA12。<a href=\"https://example.invalid/archive/catalog/2026/volume-12/item-A12/edition-3\">資料目録・詳細</a>。この書誌情報は表示確認用の架空データです。</small></p>",
+    "author_markup": "p > small; links retained"
+  },
+  {
+    "id": "multiple",
+    "label": "複数作品",
+    "kind": "text",
+    "description": "全体が small の三つの段落。字下げと段落間隔。",
+    "body": "<p id=\"body-multiple\">本段落は出典の表示を確認するための短文です。本文と注記の区別、文字の大きさ、リンクの位置を比較します。</p><p id=\"source-multiple-one\"><small>青松館史料編集室 編『庭と茶室の記録』第12巻、2026年。<a href=\"https://example.invalid/catalog/12\">資料目録</a>。</small></p><p id=\"source-multiple-two\"><small>白雨文庫 編『工芸と文様の資料集』第3巻、2025年。<a href=\"https://example.invalid/catalog/3\">資料目録</a>。</small></p><p id=\"source-multiple-three\"><small>青松館資料室 編『花と庭園の記録』第二集、2024年。<a href=\"https://example.invalid/catalog/2\">資料目録</a>。</small></p>",
+    "author_markup": "p > small; links retained"
+  },
+  {
+    "id": "inline",
+    "label": "本文と小字の混在",
+    "kind": "text",
+    "description": "インライン small と small の外の通常本文は提案でも同じ表示。",
+    "body": "<p id=\"inline-before\">本段落は本文と注記の混在例です。<small id=\"small-inline\">資料番号A12。</small>通常本文は同じ段落の中に残します。</p><p id=\"inline-after\"><small id=\"small-inline-first\">小字の付記。</small>その後は通常本文です。</p><p id=\"inline-link\">本文の中の<a href=\"https://example.invalid/catalog/inline\"><small id=\"small-inline-link\">短いリンク</small></a>です。</p>",
+    "author_markup": "p contains ordinary text and inline small; unchanged"
+  },
+  {
+    "id": "normalized-links",
+    "label": "保存後の小字とリンク",
+    "kind": "text",
+    "description": "small と a の保存後の二つの形。通常本文は含みません。",
+    "author_markup": "observed editor normalization: small + a > small; and small > a",
+    "body": "<p id=\"normalized-link-one\"><small>青松館史料編集室 編『庭と茶室の記録』第12巻。</small> <a href=\"https://example.invalid/catalog/normalized-one\"><small>資料目録</small></a><small>。</small></p><p id=\"normalized-link-two\"><small>白雨文庫 編『工芸と文様の資料集』第3巻。<a href=\"https://example.invalid/catalog/normalized-two\">資料目録</a>。</small></p>"
+  },
+  {
+    "id": "legacy",
+    "label": "class と cite の保持例",
+    "kind": "text",
+    "description": "保存時に除去された記法の参考例。投稿用の保証ではありません。",
+    "body": "<p id=\"body-cite\">本段落は出典の表示を確認するための短文です。本文と注記の区別、文字の大きさ、リンクの位置を比較します。</p><p class=\"source\" id=\"source-cite\">青松館史料編集室 編『<cite id=\"cite-japanese\">庭と茶室の記録</cite>』第12巻、2026年。白雨文庫 編 <cite id=\"cite-latin\">A Record of Gardens</cite>, 2025。<a href=\"https://example.invalid/catalog/cite\">資料目録</a>。</p><p class=\"source\" id=\"source-legacy-small\"><small id=\"small-legacy\">旧投稿の注記内の小字。資料番号A12。</small></p>",
+    "author_markup": "legacy source/cite compatibility only; not retained by the observed editor"
+  },
+  {
+    "id": "figure",
+    "label": "図版の注記",
+    "kind": "text",
+    "description": "figcaption 内の小さい注記。図版は色面。",
+    "body": "<figure class=\"tmblr-full\"><img src=\"{graphic}\" width=\"500\" height=\"240\" alt=\"表示確認用の色面\"><figcaption id=\"caption-figure\"><p>色面による図版見本。</p><p id=\"source-figure\"><small>図版：『庭の色彩記録』第12図。資料番号B03。<a href=\"https://example.invalid/image/B03\">図版目録</a>。</small></p></figcaption></figure><p id=\"body-figure\">本段落は出典の表示を確認するための短文です。本文と注記の区別、文字の大きさ、リンクの位置を比較します。</p>",
+    "author_markup": "p > small; links retained"
+  },
+  {
+    "id": "caption-short",
+    "label": "短いキャプション",
+    "kind": "photo",
+    "description": "短い旧Captionの横組・分類・小字の重複。",
+    "caption": "<p>表示確認用の色面。</p><p id=\"source-caption-short\"><small>『庭の色彩記録』第12図。資料番号B03。<a href=\"https://example.invalid/image/B03\">目録</a>。</small></p>",
+    "author_markup": "p > small; links retained"
+  },
+  {
+    "id": "caption-long",
+    "label": "長いキャプション",
+    "kind": "photo",
+    "description": "長い旧Captionの縦組と小字の重複。",
+    "caption": "<p>この段落は図版の説明の長さを確認するための仮の本文です。図版と本文と出典を順に読み、文字の大きさと間隔を比較します。この段落は図版の説明の長さを確認するための仮の本文です。図版と本文と出典を順に読み、文字の大きさと間隔を比較します。この段落は図版の説明の長さを確認するための仮の本文です。図版と本文と出典を順に読み、文字の大きさと間隔を比較します。</p><p id=\"source-caption-long\"><small>青松館史料編集室 編『庭の色彩記録』第12巻。資料番号B03。<a href=\"https://example.invalid/image/B03\">図版目録</a>。</small></p>",
+    "author_markup": "p > small; links retained"
+  },
+  {
+    "id": "plain",
+    "label": "通常の段落",
+    "kind": "text",
+    "description": "通常の出典段落は自動推定なし。全体が small の段落だけ注記。cite は参考例。",
+    "body": "<p id=\"body-plain\">本段落は出典の表示を確認するための短文です。本文と注記の区別、文字の大きさ、リンクの位置を比較します。</p><p id=\"plain-note\">青松館史料編集室 編『庭と茶室の記録』第12巻。<a href=\"https://example.invalid/catalog/12\">資料目録</a>。</p><p id=\"plain-small\"><small id=\"small-plain\">青松館史料編集室 編『庭と茶室の記録』第12巻。</small></p><p id=\"plain-cite\">『<cite id=\"cite-plain\">庭と茶室の記録</cite>』、<cite id=\"cite-plain-latin\">A Record of Gardens</cite>。</p>"
+  },
+  {
+    "id": "quote",
+    "label": "旧形式の引用",
+    "kind": "quote",
+    "description": "旧QuoteのSource欄。クラスはテーマ側の自動付記。",
+    "quote": "本段落は引用形式の表示を確認するための仮の短文です。実作品の引用ではありません。",
+    "source": "青松館史料編集室 編『<cite id=\"cite-quote\">庭と茶室の記録</cite>』第12巻。<small id=\"small-quote\">資料番号A12。</small><a href=\"https://example.invalid/catalog/12\">資料目録</a>。",
+    "author_markup": "legacy Tumblr Source field; source class supplied by the theme"
+  }
+]

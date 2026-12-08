@@ -1,0 +1,30 @@
+/* Preview-only: a full SMALL paragraph is a small note, not inferred citation. */
+html[data-source-mode="proposed"] .typeset :is(.source, .nagame-small-note) {
+  font-size: .8125rem;
+  line-height: 1.8;
+  text-indent: 0;
+}
+html[data-source-mode="proposed"] .typeset .nagame-small-note {
+  margin-block-start: 1.9rem;
+  text-align: end;
+}
+html[data-source-mode="proposed"] .typeset .nagame-small-note + .nagame-small-note {
+  margin-block-start: .6em;
+}
+html[data-source-mode="proposed"] .typeset .source p {
+  margin: 0;
+  text-indent: 0;
+}
+html[data-source-mode="proposed"] .typeset .source p + p {
+  margin-block-start: .6em;
+}
+/* Source text already has a small reading size; do not shrink it twice. */
+html[data-source-mode="proposed"] :is(.typeset, .post-caption, figcaption) :is(.source, .nagame-small-note) small,
+html[data-source-mode="proposed"] figcaption.source small {
+  font-size: inherit;
+}
+/* A work title keeps its meaning without forcing a slanted Japanese face. */
+html[data-source-mode="proposed"] :is(.typeset, .post-caption, figcaption) :is(.source, .nagame-small-note) cite,
+html[data-source-mode="proposed"] figcaption.source cite {
+  font-style: normal;
+}

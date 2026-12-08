@@ -118,20 +118,22 @@ Tumblrが投稿のHTMLを保持する場合は、`ruby`でルビ、`tcy`クラ�
 | 選択肢 | 使用する書体 | 漢字の収録範囲 | ライセンス |
 | --- | --- | --- | --- |
 | 明朝体：端末の書体 | 游明朝・ヒラギノ明朝など | 端末のフォントによる | 各フォントの使用条件 |
-| 明朝体：青磁 | 青磁明朝 0.900 増補先行版、Regular/Bold | 常用漢字2,136字・人名用漢字864字など計3,020字 | SIL Open Font License 1.1 |
+| 明朝体：青磁 | 青磁明朝、Regular/Bold | 青磁の配信版による | SIL Open Font License 1.1 |
 | 明朝体：馬酔木明朝2 | 馬酔木明朝2 2.004 Light | JIS第1〜第4水準、互換漢字、青空文庫の外字注記に由来する漢字など計12,101字 | IPAフォントライセンス v1.0 |
 | ゴシック体：端末の書体 | 游ゴシック・ヒラギノ角ゴシックなど | 端末のフォントによる | 各フォントの使用条件 |
-| ゴシック体：青磁 | 青磁ゴシック 0.900 増補先行版、Regular/Bold | 青磁明朝と同じ計3,020字 | SIL Open Font License 1.1 |
+| ゴシック体：青磁 | 青磁ゴシック、Regular/Bold | 青磁の配信版による | SIL Open Font License 1.1 |
 
-青磁の未収録字は、明朝体なら端末の明朝体、ゴシック体なら端末のゴシック体に切り替えて表示します。そのため、一つの文章に複数の書体が混在する場合があります。収録範囲と使用条件の詳細は、[青磁0.900](https://github.com/metasta/seiji-fonts/releases/tag/v0.900)と[馬酔木明朝2.004](https://github.com/metasta/asebi-mincho/releases/tag/v2.004)の配布資料を参照してください。
+青磁の未収録字は、明朝体なら端末の明朝体、ゴシック体なら端末のゴシック体に切り替えて表示します。そのため、一つの文章に複数の書体が混在する場合があります。収録範囲と使用条件の詳細は、各書体の配布資料を参照してください。[青磁のリリース](https://github.com/metasta/seiji-fonts/releases)・[馬酔木明朝2.004](https://github.com/metasta/asebi-mincho/releases/tag/v2.004)
 
 両書体の漢字は、一点明朝正字の字形選定基準に基づきます。馬酔木明朝2は、旧版が採用していた『角川 新字源』の旧字の基準から変更されており、旧版と同じ字形の再現用には使えません。変更例は[馬酔木明朝の旧版からの変更点](https://github.com/metasta/asebi-mincho#旧版からの変更点)に記載されています。
 
-青磁と馬酔木明朝2はWebフォントです。選択した書体が必要になったとき、ブラウザが作者の[GitHub Pagesの配信フォルダー](https://github.com/metasta/metasta.github.io/tree/master/back-in-type-continued/assets/fonts)からWOFF2を読み込みます。フォントのインストールは不要で、テーマHTMLにも本体を埋め込みません。読み込み中や読み込みに失敗した場合は端末の書体で表示します。
+青磁と馬酔木明朝2はWebフォントです。選択した書体が必要になったとき、ブラウザがGitHub PagesからWOFF2を読み込みます。読み込み中や取得できない場合は端末の書体で表示します。
 
-青磁のURLには`0.900`が含まれるため、新版が公開されても自動では切り替わりません。新しい版を使うにはテーマ内のURLを更新します。馬酔木のURLは版番号を含まないため、配信元の`AsebiMincho2-Light.woff2`が上書きされると、ブラウザのキャッシュ更新後に表示も変わります。リリースの公開だけでは変わりません。URL末尾の`?v=…`はキャッシュを区別するための値で、内容を固定する指定ではありません。
+青磁は固定のURLにあるCSSから配信版を読み込みます。青磁の新版が配信され、ブラウザがCSSを再取得すると、表示も新版に切り替わります。この方式より前の長雨を導入済みの場合は、対応したテーマへ一度更新してください。[青磁の配信用CSS](https://metasta.github.io/seiji-fonts/web/latest.css)
 
-青磁明朝0.900には、全角コロンの縦組み用字形が横組みと同じ形になる問題を確認しています。テーマのCSSではなくフォント側の修正が必要です。詳細は[検証記録](docs/verification.md#青磁明朝0900の全角コロン)を参照してください。
+馬酔木明朝2は配信フォルダーの`AsebiMincho2-Light.woff2`を読み込みます。フォントのリリースとは別に、配信元がこのファイルを更新します。[馬酔木明朝2の配信フォルダー](https://github.com/metasta/metasta.github.io/tree/master/back-in-type-continued/assets/fonts)
+
+青磁明朝0.900では、全角コロンの縦組み用字形が横組みと同じ形になる現象を確認しました。[検証記録](docs/verification.md#青磁明朝0900の全角コロン)
 
 開発用の見本には馬酔木明朝2のWOFF2を同梱し、ライセンス原文と原版の復元案内を添えています。Webフォントの収録範囲と原版への復元案内は[配布元の説明](https://github.com/metasta/metasta.github.io/blob/master/back-in-type-continued/assets/fonts/asebi-webfonts.txt)で確認できます。
 

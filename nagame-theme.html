@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <!--
- nagame v2026.12.08-rc.6
+ nagame v2026.12.08-rc.7
     A vertical-writing theme for Tumblr
     Generated from src/ with python3 tools/build_theme.py
     https://github.com/metasta/nagame
@@ -2139,6 +2139,34 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
     flow.classList.add('reblog-short-caption-flow');
     shortCaptions.push(text);
   });
+  // A shared policy for reading text and Japanese emphasis: protect complete
+  // numeric/Latin/address tokens before selecting short independent digits.
+  function verticalNumberRanges(value, clusters) {
+    const japanese = /^[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}]/u;
+    const boundary = grapheme => japanese.test(grapheme) || /^[\uff08\uff09\uff3b\uff3d\uff5b\uff5d]/u.test(grapheme);
+    const addresses = [...value.matchAll(/(?:https?:\/\/|www\.)[^\s<>\u300c\u300d\u300e\u300f\uff08\uff09\u3008\u3009\u300a\u300b\u3010\u3011\u3001\u3002\uff0c\uff0e]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]+/g)].map(match => ({ from: match.index, to: match.index + match[0].length }));
+    const numbers = [];
+    let start = -1;
+    function flush(end) {
+      if (start < 0) return;
+      const from = clusters[start].index;
+      const to = end < clusters.length ? clusters[end].index : value.length;
+      const run = value.slice(from, to);
+      let before = start - 1, after = end;
+      while (before >= 0 && /^\s+$/.test(clusters[before].segment)) before--;
+      while (after < clusters.length && /^\s+$/.test(clusters[after].segment)) after++;
+      if (/^(?:[0-9]|[0-9][0-9])$/.test(run) && !addresses.some(range => from < range.to && to > range.from) &&
+          (before < 0 || boundary(clusters[before].segment)) &&
+          (after === clusters.length || boundary(clusters[after].segment))) numbers.push({ from, to, length: run.length });
+      start = -1;
+    }
+    clusters.forEach((part, index) => {
+      if (boundary(part.segment) || /^\s+$/.test(part.segment)) flush(index);
+      else if (start < 0) start = index;
+    });
+    flush(clusters.length);
+    return numbers;
+  }
   // A single outer i/em is an emphasis unit. Japanese-containing units use
   // marks throughout; wholly European units keep the author's italic styling.
   function prepareJapaneseEmphasis(scope) {
@@ -2149,7 +2177,6 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
     const japanese = /^[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}]/u;
     // Short Script=... property names are stripped by Tumblr as theme tags.
     const letterOrNumber = /^[\p{General_Category=Letter}\p{General_Category=Number}]/u;
-    const boundary = /^[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}]/u;
     const excluded = 'rt, rp, code, kbd, samp, pre, script, style, template, noscript, svg, math, textarea, button, figure:not(.speaker-original-figure), figcaption:not(.speaker-original-long-caption), .media-block, .speaker-inband-media, .reblog-short-caption-flow, .speaker-original-short-caption, .nagame-japanese-emphasis';
     scope.querySelectorAll('.typeset').forEach(text => {
       const units = [...text.querySelectorAll('em, i')].filter(unit => {
@@ -2173,29 +2200,7 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
         }
         const clusters = [...segmenter.segment(value)];
         if (!clusters.some(part => japanese.test(part.segment) && letterOrNumber.test(part.segment))) return;
-        const numbers = [];
-        let start = -1;
-        function flushNumber(end) {
-          if (start < 0) return;
-          const from = clusters[start].index;
-          const to = end < clusters.length ? clusters[end].index : value.length;
-          const run = value.slice(from, to);
-          let before = start - 1;
-          let after = end;
-          while (before >= 0 && /^\s+$/.test(clusters[before].segment)) before -= 1;
-          while (after < clusters.length && /^\s+$/.test(clusters[after].segment)) after += 1;
-          if (/^(?:[0-9]|[0-9][0-9])$/.test(run) &&
-              (before < 0 || boundary.test(clusters[before].segment)) &&
-              (after === clusters.length || boundary.test(clusters[after].segment))) {
-            numbers.push({ from, to, length: run.length });
-          }
-          start = -1;
-        }
-        clusters.forEach((part, index) => {
-          if (boundary.test(part.segment) || /^\s+$/.test(part.segment)) flushNumber(index);
-          else if (start < 0) start = index;
-        });
-        flushNumber(clusters.length);
+        const numbers = verticalNumberRanges(value, clusters);
         entries.forEach(entry => {
           const node = entry.node;
           const manual = node.parentElement.closest('.tcy, .upright');
@@ -2271,6 +2276,63 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
     });
   }
   prepareProseParagraphs(document);
+  function prepareVerticalNumbers(scope) {
+    if (typeof Intl.Segmenter !== 'function' ||
+        !CSS.supports('text-combine-upright', 'all')) return;
+    const segmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' });
+    const japanese = /^[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}]/u;
+    const letterOrNumber = /^[\p{General_Category=Letter}\p{General_Category=Number}]/u;
+    const blocks = 'p,h1,h2,h3,h4,h5,h6,li,dt,dd,blockquote,div,section,article,aside,footer,figcaption,.chat-line';
+    const excluded = 'rt,rp,code,kbd,samp,pre,script,style,template,noscript,svg,math,button,textarea,table,.tcy,.upright,.nagame-auto-number,.nagame-vertical-number,.read-more-flow,.reblog-author,.reblog-stream-author,.answer-person,.speaker-person,.chat-speaker,.reblog-short-caption-flow,.speaker-original-short-caption,.media-block,.speaker-inband-media,figure:not(.speaker-original-figure),figcaption:not(.speaker-original-long-caption),[lang]:not([lang|="ja"])';
+    const roots = [...scope.querySelectorAll('.typeset,.site-title')].filter(text => !text.parentElement.closest('.typeset,.site-title'));
+    roots.forEach(text => {
+      [text, ...text.querySelectorAll(blocks)].forEach(unit => {
+        if (unit.closest(excluded) || !getComputedStyle(unit).writingMode.startsWith('vertical')) return;
+        const entries = [];
+        let value = '';
+        const walker = document.createTreeWalker(unit, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.nodeType === Node.ELEMENT_NODE) {
+            if (node.matches('br,hr')) value += '\ufffc';
+            continue;
+          }
+          const parent = node.parentElement;
+          if (parent.closest('rt,rp')) continue;
+          const style = getComputedStyle(parent);
+          if (parent.closest(excluded) || parent.closest(blocks) !== unit || !style.writingMode.startsWith('vertical') || style.textOrientation !== 'mixed') {
+            value += '\ufffc'; continue;
+          }
+          // Existing i/em has its own adopted numeric policy. Read its context,
+          // but do not alter its numbers, italic styles or emphasis marks here.
+          entries.push({ node, offset: value.length, mutable: !parent.closest('i,em') });
+          value += node.data;
+        }
+        const clusters = [...segmenter.segment(value)];
+        if (!clusters.some(part => japanese.test(part.segment) && letterOrNumber.test(part.segment))) return;
+        const numbers = verticalNumberRanges(value, clusters);
+        entries.forEach(entry => {
+          if (!entry.mutable) return;
+          const selected = numbers.filter(n => n.from >= entry.offset && n.to <= entry.offset + entry.node.data.length);
+          if (!selected.length) return;
+          const fragment = document.createDocumentFragment();
+          let position = 0;
+          selected.forEach(n => {
+            const from = n.from - entry.offset, to = n.to - entry.offset;
+            fragment.append(document.createTextNode(entry.node.data.slice(position, from)));
+            const span = document.createElement('span');
+            span.className = 'nagame-vertical-number ' + (n.length === 1 ? 'upright' : 'tcy');
+            span.textContent = entry.node.data.slice(from, to);
+            fragment.append(span);
+            position = to;
+          });
+          fragment.append(document.createTextNode(entry.node.data.slice(position)));
+          entry.node.replaceWith(fragment);
+        });
+      });
+    });
+  }
+  prepareVerticalNumbers(document);
   let figureRevision = 0;
   let figureLayoutKey = '';
   function restoreFigureRows(part) {

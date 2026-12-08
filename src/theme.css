@@ -194,6 +194,12 @@ main { grid-column: 1; grid-row: 1; min-width: 0; }
    The default insertion mode preserves spaces already supplied by the author. */
 .typeset, .site-title, .post-date, .tags { text-autospace: normal; }
 rt, code, kbd, samp, pre { text-autospace: no-autospace; }
+/* Trim opening punctuation at line heads when supported; keep autospace
+   independent and leave ruby readings / code at their supplied spacing. */
+@supports (text-spacing-trim: trim-start) {
+  .typeset { text-spacing-trim: trim-start; }
+  .typeset :is(rt, code, kbd, samp), pre { text-spacing-trim: space-all; }
+}
 /* In vertical-rl, a right-side underline puts its overline on the left.
    Use that overline: Safari can fragment columns prematurely when an
    underline is positioned on the left. Keep horizontal/print links intact. */
@@ -237,6 +243,14 @@ rt, code, kbd, samp, pre { text-autospace: no-autospace; }
 .typeset ruby { ruby-position: over; }
 .typeset rt { font-size: .5em; font-weight: 400; }
 .typeset :is(rt, rp), .typeset :is(rt, rp) * { font-style: normal; text-emphasis: none; }
+/* Keep numeric units atomic: WebKit otherwise inserts autospace before
+   upright/combined digits. Reset inherited paragraph indent inside the box. */
+.nagame-auto-number, .nagame-vertical-number,
+.nagame-numeric-box, .tag-digits, .tag-tcy {
+  display: inline-block;
+  text-indent: 0;
+  text-decoration: inherit;
+}
 .tcy { text-combine-upright: all; }
 .upright { text-orientation: upright; }
 .typeset code, .typeset kbd, .typeset samp { font-size: .875em; font-family: ui-monospace, monospace; }

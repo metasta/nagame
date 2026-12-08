@@ -111,6 +111,11 @@
     line.classList.toggle('is-empty', content.length === 0);
     line.classList.toggle('is-quoted', chatIsQuoted(content));
   });
+  // Apply the atomic-box treatment only to short numeric manual units.
+  // Long upright phrases keep their ordinary inline wrapping behavior.
+  document.querySelectorAll('.tcy,.upright').forEach(box => {
+    if (/^(?:[0-9]|[0-9][0-9])$/.test(box.textContent)) box.classList.add('nagame-numeric-box');
+  });
   // Evaluate a whole tag run: digits inside Latin words, dates or units stay together.
   function tagBoundary(character) {
     const point = character.codePointAt(0);

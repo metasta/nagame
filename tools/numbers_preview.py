@@ -71,6 +71,8 @@ def samples(m):
  ('source-footer','出典の裸テキスト','第12巻の3冊。',['12','3'],'footer'),
  ('ruby','ルビの親文字と読み','第<ruby>12<rt id="reading-number">12</rt></ruby>巻と<ruby>3<rt>さん</rt></ruby>冊。',['12','3']),
  ('manual','明示した正立・縦中横','第<span id="manual-tcy" class="tcy">12</span>巻と<span id="manual-upright" class="upright">3</span>冊。',[]),
+ ('long-upright','長い正立範囲は行を分けられるまま','<span class="upright">ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ</span>。',[]),
+ ('nested-link','リンク内の入れ子と数字','<a href="https://example.com/nested">第<strong><span>12</span></strong>巻</a>。<a href="https://example.com/em"><i>作品（3）と第12巻</i></a>。',['12']),
  ('orientation','原稿で指定した文字の向き','第<span style="text-orientation:sideways">12</span>巻と<span style="text-orientation:upright">16</span>冊。',[]),
  ('code','コードとの境界','第12<code>abc</code>巻。<code id="number-code">12月3日</code>と<kbd>12</kbd>。',[]),
  ('br','改行を越えて結合しない','第1<br>2巻と、1<br>6冊。',[]),
@@ -128,7 +130,7 @@ def build(root,out,font='Seiji'):
   page=page.replace('<nav class="site-nav shell"',controls(m,f)+'<nav class="site-nav shell"',1).replace('</body>',SCRIPT+'</body>')
   (out/file).write_text(page)
   if f==font:(out/'index.html').write_text(page)
- manifest={'production':'2026.12.08-rc.7','modes':['current','context'],'default':'context','pages':PAGES,'cases':cases,'probe_ids':probe_ids,'prototype_only':False,'source_characters_unchanged':True,'mode_switch':'query reload before initial layout','scope':'vertical reading text and site title; existing i/em policy preserved','limitations':['ASCII punctuation clusters, numeric-only blocks left unchanged','numbers spanning text nodes are not reconstructed','not yet tested in Safari or real smartphones']}
+ manifest={'production':'2026.12.08-rc.8','modes':['current','context'],'default':'context','pages':PAGES,'cases':cases,'probe_ids':probe_ids,'prototype_only':False,'source_characters_unchanged':True,'mode_switch':'query reload before initial layout','scope':'vertical reading text and site title; existing i/em policy preserved','limitations':['ASCII punctuation clusters, numeric-only blocks left unchanged','numbers spanning text nodes are not reconstructed','real smartphone testing remains separate from desktop Safari automation']}
  (out/'cases.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n');print('PASS:',len(cases),'cases;',len(probe_ids),'probes; five fonts + index');print(out/'index.html')
 
 def main():

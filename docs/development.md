@@ -44,7 +44,7 @@ WebフォントのURLは`src/theme.css`にまとめています。青磁は版�
 rt, code, kbd, samp, pre { text-autospace: no-autospace; }
 ```
 
-`normal`は和文と欧文・数字の文字種に応じて空きを付け、既定の`insert`動作では入力済みの空白がある境界に追加しません。空き量はCSS標準の1/8icで、四分アキの指定ではありません。互換性のため`insert`キーワードを明記せず、`normal`だけを指定します。縦組みで正立する英数字と縦中横の除外は、ブラウザの規則に従います。ルビの親文字には自動空きを適用し、読みの`rt`では抑制します。
+`normal`は和文と欧文・数字の文字種に応じて空きを付け、既定の`insert`動作では入力済みの空白がある境界に追加しません。空き量はCSS標準の1/8icで、四分アキの指定ではありません。互換性のため`insert`キーワードを明記せず、`normal`だけを指定します。[CSS Textの定義](https://www.w3.org/TR/css-text-4/#text-autospace-property)では、縦組みで正立する英数字と縦中横は対象外です。Safariで短い数字の前へ空きが入る挙動には、後述の数字の箱で対処します。ルビの親文字には自動空きを適用し、読みの`rt`では抑制します。
 
 ブラウザの既定値や対応状況は同一とは限らないため、プロパティの認識や計算済みの値だけで表示の結果を判断しないでください。和文と横倒しの英字・数字、リンク境界、ルビ、入力済みの空白、正立・縦中横、コード、長文の改段を、自動空きの有無で比較します。文章ブロックには横組みの短いリブログ説明や印刷時の文章も含まれます。文字列・リンク先・入力済み空白の保持と、段の重なり・横へのはみ出しを確認してください。
 
@@ -56,15 +56,26 @@ python3 tools/autospace_preview.py --output-dir preview/autospace
 
 5書体の各ページに10条件を表示し、`normal`と`no-autospace`を切り替えられます。元の文字列は`cases.json`、境界の計測用要素は`alpha-before`・`alpha-latin`・`alpha-after`などのIDで参照できます。短い計測例は均等配置を解除して空き量を測り、長文の例だけ本番と同じ段組みを維持します。公開テーマと投稿は変更しません。
 
-## 約物詰めの比較
+## 約物詰め
 
-句読点・括弧の約物詰めは比較試作にとどめ、本番の指定は変更していません。Chromiumでは既定の`normal`による隣接約物の調整があり、同じ値の明示だけでは改善になりません。Safariでは対応しておらず、[WebKit公式の状況表](https://webkit.org/css-status/)でも`normal`・`trim-start`などは未実装とされています（2026年12月8日確認）。
+文章ブロックには、対応環境でのみ`text-spacing-trim: trim-start`を指定します。行頭の開き括弧を詰め、連続する句読点・括弧も標準の規則で調整します。ルビの読みとコード類には`space-all`を指定し、文字列や入力済みの空白を書き換える処理は加えません。
+
+```css
+@supports (text-spacing-trim: trim-start) {
+  .typeset { text-spacing-trim: trim-start; }
+  .typeset :is(rt, code, kbd, samp), pre { text-spacing-trim: space-all; }
+}
+```
+
+未対応環境では`@supports`の中の追加ルールを適用しません。Safari 27.2では比較用の4値すべてが未対応でした（2026年12月8日確認）。対応判定の定義は[CSS Conditional Rules](https://www.w3.org/TR/css-conditional-3/#at-supports)を参照してください。
+
+比較用の見本は次のコマンドで生成します。
 
 ```sh
 python3 tools/punctuation_preview.py --output-dir preview/punctuation
 ```
 
-`normal`・`trim-start`・`space-all`の違いを、5書体の縦組みで比較します。値の認識と実際の字形・送り量の変化は別に確認します。処理はフォントにも依存するため、`@supports`の成立だけでは採用を判断しません。`vpal`による全体の比例詰めは文脈に応じた約物詰めの代替にしません。値の定義は[CSS Text Level 4](https://www.w3.org/TR/css-text-4/#text-spacing-trim-property)、対応状況とフォント依存は[W3Cの解説](https://www.w3.org/International/articles/styling/inline-space.en)を参照してください。
+`normal`・`trim-start`・`space-first`・`space-all`の違いを、5書体の縦組みで比較します。値は初回のレイアウト計測前に選び、切替時はページを読み直します。値の認識と実際の字形・送り量の変化は別に確認します。IABでは端末明朝・端末ゴシック・青磁ゴシックで行頭の開き括弧や連続する約物の空きが縮まり、読み込み済みの青磁明朝・馬酔木明朝2では値による差がありませんでした。処理はフォントにも依存するため、`@supports`の成立だけで実際に詰まるとは判断しません。`vpal`による全体の比例詰めは代替にしません。値とフォント依存の定義は[CSS Text Level 4](https://www.w3.org/TR/css-text-4/#text-spacing-trim-property)、比較の結果は[検証記録](verification.md)を参照してください。
 
 ## 語句単位の傍点と短い数字
 
@@ -110,7 +121,7 @@ python3 tools/paragraph_preview.py --output-dir preview/paragraph
 
 普通の`p`だけで書かれた詩と散文は、文書構造だけでは区別できません。[NPFのTextブロック](https://github.com/tumblr/docs/blob/master/npf-spec.md#text-block-basic-subtypes)にも詩専用のsubtypeはありません。HTMLに`.nagame-preserve-paragraphs`を付けた段落や範囲は自動調整の対象外にできます。Tumblrにクラスが保存されることを公開画面でも確認してください。段落の短さや、かぎ括弧で始まることだけでは詩・会話と判定しません。
 
-初行1emと通常の行間を段落間にも使う案は、[JLREQの段落字下げ](https://www.w3.org/TR/jlreq/#line_head_indent_at_the_beginning_of_paragraphs)と[段落間処理](https://www.w3.org/TR/jlreq/#processing_of_space_between_paragraphs)を参考にしています。[行頭の開括弧](https://www.w3.org/TR/jlreq/#positioning_of_opening_brackets_at_line_head)には複数の処理方式があるため、今回はブラウザ標準の字幅を維持し、約物詰めの指定は変更しません。
+初行1emと通常の行間を段落間にも使う案は、[JLREQの段落字下げ](https://www.w3.org/TR/jlreq/#line_head_indent_at_the_beginning_of_paragraphs)と[段落間処理](https://www.w3.org/TR/jlreq/#processing_of_space_between_paragraphs)を参考にしています。[行頭の開括弧](https://www.w3.org/TR/jlreq/#positioning_of_opening_brackets_at_line_head)には複数の処理方式があります。字下げの処理では文字列や字幅を変更せず、対応ブラウザでの約物詰めは前述のCSS指定で行います。
 
 ## 本文見出しの前後
 
@@ -126,11 +137,17 @@ python3 tools/paragraph_preview.py --output-dir preview/paragraph
 
 文字列・入力済み空白・リンク先は変更しません。数字全体が同一Textノードに収まる場合だけ`.nagame-vertical-number`と`.upright`または`.tcy`のspanを加え、途中のリンクや装飾を一つへ再構築しません。ルビの読みは連結から省き、コード・媒体・改行・別ブロックは不透明な境界です。既存の正立・縦中横と指定した文字の向きを保ち、生成済みの数字を二重に包みません。`i`・`em`は前後の文脈として読み、追加処理では再包装しません。強調内の数字は既存の強調単位で判定し、上記の共有関数を使います。話者ID・タグ・日付・横組みUIは各表示規則を保ちます。
 
+正立・縦中横の短い数字には`display: inline-block`、`text-indent: 0`、`text-decoration: inherit`を指定します。対象は自動生成した`.nagame-auto-number`・`.nagame-vertical-number`、タグの`.tag-digits`・`.tag-tcy`、手動指定に付けた`.nagame-numeric-box`です。手動の`.tcy`・`.upright`は、内容が1〜2桁のASCII数字だけの場合にこのクラスを追加します。汎用の`.upright`を一括して箱に変えると長い文字列の折返しを妨げるため、対象を短い数字に限定します。
+
+この箱は、Safari 27.2の文字サイズ16pxの見本で、短い数字の前だけに2pxの自動空きが入る挙動への対処です。箱の内側へ段落の字下げを引き継がないようにし、従来の数字の送りを保ちます。字面の前後の余白は書体によって異なるため、一律の位置補正は行いません。[CSS Writing Modesの縦中横の配置](https://www.w3.org/TR/css-writing-modes-4/#text-combine-layout)が定める1emの枠と、書体ごとに異なる字形の余白は区別します。
+
+`text-decoration: inherit`はリンク直下の数字で傍線を続けるための指定です。装飾線は通常の継承とは別の規則で伝播し、インラインの箱の内部へは自動では伝わりません。リンクと数字の間に別の要素があり、その計算済みの装飾が`none`なら、祖先の線があっても数字内部では途切れる場合があります。この制約を残し、要素の入れ子を組み直す処理や別の罫線は加えません。[CSS Text Decorationの線の伝播](https://www.w3.org/TR/css-text-decor-3/#line-decoration)を参照してください。
+
 ```sh
 python3 tools/numbers_preview.py --output-dir preview/numbers
 ```
 
-統合見本は5書体・44ケース・5投稿です。`context`は採用済みの全域処理、`current`は追加の処理の呼出だけを止めた比較用表示で、過去のテーマ全体の再現ではありません。強調内の共有判定は両方で有効です。query付きの再読込みで初回の図版計測前から組み直します。説明文の裸Textと段落、数字入り題名、質問、出典、台詞先頭、強調内の括弧とURL、縦組み中の横組み指定、ブロック境界も含めています。数字の作例は確認用に作成し、長文用の『茶の本』の抜粋とは区別しています。
+統合見本は5書体・46ケース・5投稿です。`context`は採用済みの全域処理、`current`は追加の処理の呼出だけを止めた比較用表示で、過去のテーマ全体の再現ではありません。強調内の共有判定は両方で有効です。query付きの再読込みで初回の図版計測前から組み直します。説明文の裸Textと段落、数字入り題名、質問、出典、台詞先頭、強調内の括弧とURL、縦組み中の横組み指定、ブロック境界に加え、長い正立範囲の折返しと、リンク内に入れ子の要素がある数字も含めています。数字の作例は確認用に作成し、長文用の『茶の本』の抜粋とは区別しています。
 
 この自動判定は長雨の保守的な方針です。[JLREQの縦組みの欧字・数字](https://www.w3.org/TR/jlreq/)は、単独1字の正立、単語や文章の横倒し、一般的な2桁の縦中横を説明しますが、唯一の自動変換規則を定めるものではありません。[CSS Writing Modes](https://www.w3.org/TR/css-writing-modes-4/#text-combine-upright)の`digits`全体指定による桁区切りの部分変換の例も踏まえ、まとまりを先に保護します。`Intl.Segmenter`と`text-combine-upright: all`に未対応なら追加処理を行いません。
 

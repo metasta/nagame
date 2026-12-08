@@ -16,7 +16,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = {'System':'system.html', 'Seiji':'seiji.html', 'Asebi2':'asebi.html',
+PAGES = {'System':'system.html', 'Seiji':'seiji.html',
     'SystemGothic':'system-gothic.html', 'SeijiGothic':'seiji-gothic.html'}
 MODES = ('current', 'book')
 CSS = '''
@@ -177,7 +177,7 @@ def build(source_root,output_dir,selected_font='Seiji'):
         if font==selected_font:(output_dir/'index.html').write_text(page,encoding='utf-8')
     manifest={'theme':'nagame-theme.html','default_font':selected_font,'pages':PAGES,'modes':list(MODES),'default_mode':'book','post_ids':[p['PostID'] for p in posts],'cases':sample_cases,'probe_ids':probe_ids,'production_classification_before_initial_layout':True,'production_source_unchanged':False,'mode_switch':'query navigation; initial layout rebuilt','source_characters_unchanged':True,'preview_has_save_action':False,'indent':'1em only on ordinary paragraphs without visible leading author space','gap':'0 only between adjacent eligible p elements','manual_space':'U+3000 or NBSP retained; no extra text indent','ambiguous_poem':'p-only verse cannot be detected from length; explicit optout shown'}
     (output_dir/'cases.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(f'PASS: five font pages + selected index; {len(sample_cases)} cases; {len(probe_ids)} probes; source text retained')
+    print(f'PASS: four font pages + selected index; {len(sample_cases)} cases; {len(probe_ids)} probes; source text retained')
     print(output_dir/'index.html')
 
 

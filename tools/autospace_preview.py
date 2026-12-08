@@ -18,7 +18,6 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = {
     'System': 'system.html',
     'Seiji': 'seiji.html',
-    'Asebi2': 'asebi.html',
     'SystemGothic': 'system-gothic.html',
     'SeijiGothic': 'seiji-gothic.html',
 }
@@ -163,7 +162,7 @@ def build(source_root: Path, output_dir: Path, selected_font: str = 'Seiji') -> 
         'modes':['normal','no-autospace'],'scope':SCOPE,'excluded':['rt','code','kbd','samp','pre'],
         'cases':sample_cases,'post_id':'autospace','source_characters_unchanged':True}
     (output_dir / 'cases.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('PASS: five font pages + selected index; ten cases each; source text retained; no unexpanded tokens')
+    print('PASS: four font pages + selected index; ten cases each; source text retained; no unexpanded tokens')
     print(output_dir / 'index.html')
 
 
@@ -171,7 +170,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source-root', type=Path, default=ROOT)
     parser.add_argument('--output-dir', type=Path, default=ROOT / 'preview/autospace')
-    parser.add_argument('--font', choices=tuple(PAGES), default='Seiji', help='Font shown by index.html; all five font pages are generated.')
+    parser.add_argument('--font', choices=tuple(PAGES), default='Seiji', help='Font shown by index.html; all four font pages are generated.')
     args = parser.parse_args()
     build(args.source_root.resolve(), args.output_dir.resolve(), args.font)
 

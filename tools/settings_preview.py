@@ -30,12 +30,11 @@ CSS = '''
 
 
 def cases() -> list[dict]:
-    base = dict(font='Asebi2', line_length='26rem', ink_bleed=False, color_mode='light',
+    base = dict(font='Seiji', line_length='26rem', ink_bleed=False, color_mode='light',
                 show_title=True, show_description=True, show_avatar=True, avatar_shape='circle', colors={}, custom_css='')
     values = [
         ('system-light', '端末の明朝体', dict(font='System')),
         ('seiji-light', '青磁', dict(font='Seiji')),
-        ('asebi-light', '馬酔木明朝2', {}),
         ('system-gothic-light', '端末のゴシック体', dict(font='SystemGothic')),
         ('seiji-gothic-light', '青磁ゴシック', dict(font='SeijiGothic')),
         ('square-avatar', '四角いプロフィール画像', dict(avatar_shape='square')),

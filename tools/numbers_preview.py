@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import sys
 ROOT=Path(__file__).resolve().parent.parent
-PAGES={'System':'system.html','Seiji':'seiji.html','Asebi2':'asebi.html','SystemGothic':'system-gothic.html','SeijiGothic':'seiji-gothic.html'}
+PAGES={'System':'system.html','Seiji':'seiji.html','SystemGothic':'system-gothic.html','SeijiGothic':'seiji-gothic.html'}
 CSS='''
 .number-audit { margin:1rem auto; padding:.75rem 0; border-bottom:1px solid var(--rule); color:var(--muted); font:13px/1.7 var(--font-ui); writing-mode:horizontal-tb; }
 .number-audit h1 { margin:0 0 .4rem; color:var(--ink); font:600 16px/1.6 var(--font-ui); }
@@ -130,8 +130,8 @@ def build(root,out,font='Seiji'):
   page=page.replace('<nav class="site-nav shell"',controls(m,f)+'<nav class="site-nav shell"',1).replace('</body>',SCRIPT+'</body>')
   (out/file).write_text(page)
   if f==font:(out/'index.html').write_text(page)
- manifest={'production':'2026.12.08-rc.8','modes':['current','context'],'default':'context','pages':PAGES,'cases':cases,'probe_ids':probe_ids,'prototype_only':False,'source_characters_unchanged':True,'mode_switch':'query reload before initial layout','scope':'vertical reading text and site title; existing i/em policy preserved','limitations':['ASCII punctuation clusters, numeric-only blocks left unchanged','numbers spanning text nodes are not reconstructed','real smartphone testing remains separate from desktop Safari automation']}
- (out/'cases.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n');print('PASS:',len(cases),'cases;',len(probe_ids),'probes; five fonts + index');print(out/'index.html')
+ manifest={'production':re.search(r'\bnagame v([^\s]+)',template).group(1),'modes':['current','context'],'default':'context','pages':PAGES,'cases':cases,'probe_ids':probe_ids,'prototype_only':False,'source_characters_unchanged':True,'mode_switch':'query reload before initial layout','scope':'vertical reading text and site title; existing i/em policy preserved','limitations':['ASCII punctuation clusters, numeric-only blocks left unchanged','numbers spanning text nodes are not reconstructed','real smartphone testing remains separate from desktop Safari automation']}
+ (out/'cases.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n');print('PASS:',len(cases),'cases;',len(probe_ids),'probes; four fonts + index');print(out/'index.html')
 
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source-root',type=Path,default=Path(__file__).resolve().parent.parent);p.add_argument('--output-dir',type=Path,default=ROOT/'preview/numbers');p.add_argument('--font',choices=tuple(PAGES),default='Seiji');a=p.parse_args();build(a.source_root.resolve(),a.output_dir.resolve(),a.font)

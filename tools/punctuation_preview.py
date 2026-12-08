@@ -201,7 +201,7 @@ def build(source_root: Path, output_dir: Path, selected_font: str = 'Seiji') -> 
             {'id':'case-open-br','note':'walk direct Text children around br; no added glyph wrappers'},
         ]}
     (output_dir / 'cases.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(f'PASS: five font pages + selected index; {len(sample_cases)} cases each; source text retained; no unexpanded tokens')
+    print(f'PASS: four font pages + selected index; {len(sample_cases)} cases each; source text retained; no unexpanded tokens')
     print(output_dir / 'index.html')
 
 
@@ -209,7 +209,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source-root', type=Path, default=ROOT)
     parser.add_argument('--output-dir', type=Path, default=ROOT / 'preview/punctuation')
-    parser.add_argument('--font', choices=tuple(PAGES), default='Seiji', help='Font shown by index.html; all five font pages are generated.')
+    parser.add_argument('--font', choices=tuple(PAGES), default='Seiji', help='Font shown by index.html; all four font pages are generated.')
     args = parser.parse_args()
     build(args.source_root.resolve(), args.output_dir.resolve(), args.font)
 

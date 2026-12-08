@@ -20,7 +20,6 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = {
     'System': 'system.html',
     'Seiji': 'seiji.html',
-    'Asebi2': 'asebi.html',
     'SystemGothic': 'system-gothic.html',
     'SeijiGothic': 'seiji-gothic.html',
 }
@@ -210,7 +209,7 @@ def build(source_root: Path, output_dir: Path, selected_font: str = 'Seiji') -> 
         'number_policy':'independent ASCII one-digit upright and two-digit TCY within Japanese emphasis; manual TCY retained',
         'ruby_reading_style':'normal', 'probe_ids':probe_ids}
     (output_dir / 'cases.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(f'PASS: five font pages + selected index; {len(sample_cases)} cases each; no unexpanded tokens')
+    print(f'PASS: four font pages + selected index; {len(sample_cases)} cases each; no unexpanded tokens')
     print(output_dir / 'index.html')
 
 

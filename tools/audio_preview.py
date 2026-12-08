@@ -127,7 +127,7 @@ def build(source_root: Path, output: Path, audio_file: Path, payload_file: Path 
     settings.feed(template)
     context = dict(settings.defaults)
     context.update({
-        "select:Font": preview.Raw(next(value for title, value in settings.fonts if title == "Asebi2")),
+        "select:Font": preview.Raw(next(value for title, value in settings.fonts if title == "Seiji")),
         "select:LineLength": "26rem", "if:InkBleed": "0", "if:Ink bleed": "0",
         "Title": "長雨", "Name": "nagame-theme", "Description": DESCRIPTION,
         "MetaDescription": "長雨：音声の曲名・作者情報・説明文を実テーマで確認するローカル見本。",

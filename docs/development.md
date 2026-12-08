@@ -29,13 +29,15 @@ Python 3.10以降を使います。追加のPythonパッケージやnpmパッケ
 
 日付の書体は`--font-reading`を使い、投稿全体のタグによる書体の指定も引き継ぎます。プロフィール画像の形は、`AvatarShape`を`ShowAvatar`の外で受け取り、タイトル下の画像を非表示にした場合も投稿内の話者画像へ適用します。形の変更時は、記名・匿名・リブログの話者と代替画像を確認してください。
 
-書体の選択は、本文の`--font-reading`に加え、`body`の`data-reading-font`にも渡します。馬酔木・青磁の選択時は`--font-ui-seiji`、端末書体の選択時は`--font-ui-system`をUIに使います。`oldfont`系と`newfont`系の範囲でも、本文書体とUI書体を対応させます。開発用プレビューで書体を切り替えるときも、CSS変数とこの属性を同時に更新してください。
+書体の選択は、本文の`--font-reading`に加え、`body`の`data-reading-font`にも渡します。青磁の選択時は`--font-ui-seiji`、端末書体の選択時は`--font-ui-system`をUIに使います。`oldfont`系と`newfont`系の範囲でも、本文書体とUI書体を対応させます。開発用プレビューで書体を切り替えるときも、CSS変数とこの属性を同時に更新してください。
 
-題名の字重は700とし、馬酔木には[font-synthesis-weight: none](https://www.w3.org/TR/css-fonts-4/#font-synthesis-weight)を継承させます。計算済みの字重が700でも、単独のLight面を人工的に太くせず描画します。青磁ゴシックの実Boldは妨げません。端末書体へ戻す範囲では合成の指定を`auto`へ戻します。確認時は見出し・`strong`・インラインの字重指定と、UIの実Boldを分けて調べてください。
+題名の字重は700とし、青磁明朝・青磁ゴシックのRegular（400）とBold（700）を使います。確認時は見出し・`strong`・インラインの字重指定と、UIの太字を分けて調べてください。
 
-青磁の配信用CSSは`src/theme.html`の`<link>`で読み込みます。CSS内の`Nagame Seiji`と`Nagame Seiji Sans`は、長雨の書体設定に保存する名前です。配信側でも同じ名前を使います。初回の導入では、青磁のCSSとその参照先のWOFF2を公開してから長雨を配布します。[青磁の配信用CSS](https://metasta.github.io/seiji-fonts/web/latest.css)
+青磁の配信用CSSは`src/theme.html`の`<link>`で、固定URLの`latest.css`を読み込みます。配信側が提供する`Nagame Seiji`と`Nagame Seiji Sans`は、それぞれ`Seiji Mincho`と`Seiji Gothic`の別名で、長雨の設定に保存する名前を維持できます。各400・700の`@font-face`には`font-display: swap`があり、参照先はリリース版と内容のハッシュを含むWOFF2です。長雨は必要な書体・字重を読み込み、`document.fonts.ready`と`loadingdone`の後に再組版します。[配信用CSS](https://metasta.github.io/seiji-fonts/web/latest.css)・[配信元の仕様](https://github.com/metasta/seiji-fonts/blob/main/docs/webfonts.md)
 
-馬酔木明朝2の配信URLは`src/theme.css`にあります。配信元がファイルを更新したときは、READMEの版情報とURLのキャッシュキーをそろえます。見本に同梱するフォントの版は、見本の素材記録で管理します。
+青磁のリリース公開後は配信元のActionsがWOFF2とCSSを公開します。先行版も対象とし、通常はタグの版番号が最大の公開版を選びます。2026年12月8日に確認した`latest.css`はv0.900で、HTTPキャッシュは`max-age=600`でした。次回のページ読み込みでCSSを再取得すると新版に追従し、開いたままのページは即時には切り替わりません。キャッシュ期間をテーマの更新間隔として固定せず、配信元の運用を参照してください。
+
+現行テーマは馬酔木の`@font-face`と選択肢を持ちません。旧`Asebi`の保存値が残った場合は、未定義のファミリーに続く端末明朝へフォールバックします。更新時に設定画面で書体を選び直す案内を保ちます。`oldfont`・`trad`・`classical`・`kyuji`は青磁明朝へ対応させます。過去の比較資料に同梱した馬酔木は更新せず、当時の版とライセンスを[素材記録](materials.md)に残します。
 
 ## 和欧文間隔の変更
 
@@ -57,7 +59,7 @@ rt, code, kbd, samp, pre { text-autospace: no-autospace; }
 python3 tools/autospace_preview.py --output-dir preview/autospace
 ```
 
-5書体の各ページに10条件を表示し、`normal`と`no-autospace`を切り替えられます。元の文字列は`cases.json`、境界の計測用要素は`alpha-before`・`alpha-latin`・`alpha-after`などのIDで参照できます。短い計測例は均等配置を解除して空き量を測り、長文の例だけ本番と同じ段組みを維持します。公開テーマと投稿は変更しません。
+4書体の各ページに10条件を表示し、`normal`と`no-autospace`を切り替えられます。元の文字列は`cases.json`、境界の計測用要素は`alpha-before`・`alpha-latin`・`alpha-after`などのIDで参照できます。短い計測例は均等配置を解除して空き量を測り、長文の例だけ本番と同じ段組みを維持します。公開テーマと投稿は変更しません。
 
 ## 約物詰め
 
@@ -78,7 +80,7 @@ python3 tools/autospace_preview.py --output-dir preview/autospace
 python3 tools/punctuation_preview.py --output-dir preview/punctuation
 ```
 
-`normal`・`trim-start`・`space-first`・`space-all`の違いを、5書体の縦組みで比較します。値は初回のレイアウト計測前に選び、切替時はページを読み直します。値の認識と実際の字形・送り量の変化は別に確認します。IABでは端末明朝・端末ゴシック・青磁ゴシックで行頭の開き括弧や連続する約物の空きが縮まり、読み込み済みの青磁明朝・馬酔木明朝2では値による差がありませんでした。処理はフォントにも依存するため、`@supports`の成立だけで実際に詰まるとは判断しません。`vpal`による全体の比例詰めは代替にしません。値とフォント依存の定義は[CSS Text Level 4](https://www.w3.org/TR/css-text-4/#text-spacing-trim-property)、比較の結果は[検証記録](verification.md)を参照してください。
+`normal`・`trim-start`・`space-first`・`space-all`の違いを、4書体の縦組みで比較します。値は初回のレイアウト計測前に選び、切替時はページを読み直します。値の認識と実際の字形・送り量の変化は別に確認します。採用時のIAB比較では端末明朝・端末ゴシック・青磁ゴシックで行頭の開き括弧や連続する約物の空きが縮まり、青磁明朝では値による差がありませんでした。当時の比較に含めた馬酔木明朝2の結果は検証記録に残しています。処理はフォントにも依存するため、`@supports`の成立だけで実際に詰まるとは判断しません。`vpal`による全体の比例詰めは代替にしません。値とフォント依存の定義は[CSS Text Level 4](https://www.w3.org/TR/css-text-4/#text-spacing-trim-property)、比較の結果は[検証記録](verification.md)を参照してください。
 
 ## 語句単位の傍点と短い数字
 
@@ -92,7 +94,7 @@ python3 tools/punctuation_preview.py --output-dir preview/punctuation
 
 自動生成する数字要素には`.nagame-auto-number`と`.upright`または`.tcy`を付けます。既存の明示した`.tcy`・`.upright`は保ち、縦中横の内部へ新たな傍点spanを入れず、その要素自身に傍点を指定します。縦中横は傍点に対して全体を1字として扱います。[CSS Writing Modesの縦中横の配置](https://www.w3.org/TR/css-writing-modes-4/#text-combine-layout)を参照してください。数字の自動変換には`text-combine-upright: all`の対応も必要です。
 
-生成した`.nagame-japanese-emphasis`には、`font-style: normal`、`text-emphasis: filled sesame`、`text-emphasis-position: over right`を指定します。これはテーマ内部の表示用クラスで、投稿者が入力するための指定ではありません。太字は変更せず、馬酔木の合成太字禁止も保ちます。位置とルビの扱いは[CSS Text Decoration](https://www.w3.org/TR/css-text-decor-3/#emphasis-marks)に従い、印刷時に本文が横組みへ変わる場合は上側へ傍点を表示します。
+生成した`.nagame-japanese-emphasis`には、`font-style: normal`、`text-emphasis: filled sesame`、`text-emphasis-position: over right`を指定します。これはテーマ内部の表示用クラスで、投稿者が入力するための指定ではありません。太字の指定は変更しません。位置とルビの扱いは[CSS Text Decoration](https://www.w3.org/TR/css-text-decor-3/#emphasis-marks)に従い、印刷時に本文が横組みへ変わる場合は上側へ傍点を表示します。
 
 ルビの読み・コード類・スクリプト・テンプレート・SVG・数式・入力操作部・図版や媒体の内部・横組みの短いキャプションは、その子孫も傍点への変換から除外します。本文扱いの長い元画像キャプション（`.speaker-original-long-caption`）は対象に含めます。生成した傍点の範囲も除外し、再実行で二重に包まないようにします。CSSの傍点指定または`Intl.Segmenter`に未対応の場合は変換せず、元の斜体を保ちます。JavaScriptが無効な場合も変換しません。
 
@@ -104,7 +106,7 @@ python3 tools/punctuation_preview.py --output-dir preview/punctuation
 python3 tools/emphasis_preview.py --output-dir preview/emphasis
 ```
 
-比較見本では、5書体ごとに`current`（すべて斜体の比較用表示）と`japanese`（和文を含む語句全体を傍点）を切り替えます。本番と同じ判定を使い、和欧混在、数字の境界、結合文字・異体字、入れ子、ルビ、リンク、コードと短いキャプションの除外を確認します。比較の切替は生成用クラスのCSSを変えるだけで、公開テーマや投稿の保存操作は行いません。
+比較見本では、4書体ごとに`current`（すべて斜体の比較用表示）と`japanese`（和文を含む語句全体を傍点）を切り替えます。本番と同じ判定を使い、和欧混在、数字の境界、結合文字・異体字、入れ子、ルビ、リンク、コードと短いキャプションの除外を確認します。比較の切替は生成用クラスのCSSを変えるだけで、公開テーマや投稿の保存操作は行いません。
 
 ## 段落の字下げと間隔
 
@@ -116,7 +118,7 @@ python3 tools/emphasis_preview.py --output-dir preview/emphasis
 python3 tools/paragraph_preview.py --output-dir preview/paragraph
 ```
 
-5書体の各ページで`current`と`book`を選べます。切替時は`paragraph`クエリを付けてページを読み直し、headで表示モードを決め、図版や投票も初回から再配置します。CSSを切り替えて`resize`を送るだけでは図版の配置キャッシュが残るため、再読込みを使います。
+4書体の各ページで`current`と`book`を選べます。切替時は`paragraph`クエリを付けてページを読み直し、headで表示モードを決め、図版や投票も初回から再配置します。CSSを切り替えて`resize`を送るだけでは図版の配置キャッシュが残るため、再読込みを使います。
 
 候補は投稿本文と本文扱いの長いキャプションにある、通常の縦組み`p`です。引用・会話・リスト・話者名・質問の吹き出し・媒体UI・短い横組みキャプション、および構造で区別できる出典などは既存の書式を保ちます。普通の`p`に直接書かれた出典は、内容から推測して除外しません。段落間の余白を0にするのは候補同士が連続する場合に限り、先頭ブロックの余白、話者名と本文の間隔、見出し前後の配置は変えません。
 
@@ -150,7 +152,7 @@ python3 tools/paragraph_preview.py --output-dir preview/paragraph
 python3 tools/numbers_preview.py --output-dir preview/numbers
 ```
 
-統合見本は5書体・46ケース・5投稿です。`context`は採用済みの全域処理、`current`は追加の処理の呼出だけを止めた比較用表示で、過去のテーマ全体の再現ではありません。強調内の共有判定は両方で有効です。query付きの再読込みで初回の図版計測前から組み直します。説明文の裸Textと段落、数字入り題名、質問、出典、台詞先頭、強調内の括弧とURL、縦組み中の横組み指定、ブロック境界に加え、長い正立範囲の折返しと、リンク内に入れ子の要素がある数字も含めています。数字の作例は確認用に作成し、長文用の『茶の本』の抜粋とは区別しています。
+統合見本は4書体・46ケース・5投稿です。`context`は採用済みの全域処理、`current`は追加の処理の呼出だけを止めた比較用表示で、過去のテーマ全体の再現ではありません。強調内の共有判定は両方で有効です。query付きの再読込みで初回の図版計測前から組み直します。説明文の裸Textと段落、数字入り題名、質問、出典、台詞先頭、強調内の括弧とURL、縦組み中の横組み指定、ブロック境界に加え、長い正立範囲の折返しと、リンク内に入れ子の要素がある数字も含めています。数字の作例は確認用に作成し、長文用の『茶の本』の抜粋とは区別しています。
 
 この自動判定は長雨の保守的な方針です。[JLREQの縦組みの欧字・数字](https://www.w3.org/TR/jlreq/)は、単独1字の正立、単語や文章の横倒し、一般的な2桁の縦中横を説明しますが、唯一の自動変換規則を定めるものではありません。[CSS Writing Modes](https://www.w3.org/TR/css-writing-modes-4/#text-combine-upright)の`digits`全体指定による桁区切りの部分変換の例も踏まえ、まとまりを先に保護します。`Intl.Segmenter`と`text-combine-upright: all`に未対応なら追加処理を行いません。
 
@@ -174,7 +176,7 @@ Python 3の標準ライブラリで、テーマにサンプル投稿を当ては
 python3 tools/preview.py --font System
 ```
 
-`--font`には、明朝体の`System`・`Seiji`・`Asebi2`、またはゴシック体の`SystemGothic`・`SeijiGothic`を指定します。にじみ効果の確認には`--ink-bleed`を追加します。たとえば青磁とにじみ効果を合わせて確認する場合は、次のように実行します。
+`--font`には、明朝体の`System`・`Seiji`、またはゴシック体の`SystemGothic`・`SeijiGothic`を指定します。にじみ効果の確認には`--ink-bleed`を追加します。たとえば青磁とにじみ効果を合わせて確認する場合は、次のように実行します。
 
 ```sh
 python3 tools/preview.py --font Seiji --ink-bleed --color-mode dark
@@ -218,7 +220,7 @@ HTML側のテーマ変数は許可します。転送時の文字コードへの�
 python3 tools/settings_preview.py --output-dir preview/settings
 ```
 
-案内ページから14条件へ移動できます。各条件は同じ7投稿を使い、5書体、行長26／44、にじみ、明暗、ヘッダー各部の非表示、プロフィール画像の丸／四角、配色変更、追加CSSを確認します。四角の条件には、タイトル下の画像を表示する場合と非表示にする場合があります。全組合せの網羅検査ではありません。条件は生成先の`cases.json`に記録します。見本専用の保存キーを使うため、本番ブログの配色選択には影響しません。
+案内ページから14条件へ移動できます。各条件は同じ7投稿を使い、4書体、行長26／44、にじみ、明暗、ヘッダー各部の非表示、プロフィール画像の丸／四角、配色変更、追加CSSを確認します。四角の条件には、タイトル下の画像を表示する場合と非表示にする場合があります。全組合せの網羅検査ではありません。条件は生成先の`cases.json`に記録します。見本専用の保存キーを使うため、本番ブログの配色選択には影響しません。
 
 ## 形式ごとの比較
 

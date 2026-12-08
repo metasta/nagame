@@ -6,7 +6,8 @@
 | --- | --- |
 | 歌川広重の花鳥画2点 | `tools/fixtures/figure-flow/assets/hiroshige-jp263.jpg`・`hiroshige-jp1293.jpg`。The Metropolitan Museum of Art／Wikimedia Commons、CC0 1.0。来歴は[figure-flowの資料](../tools/fixtures/figure-flow/README.txt)。 |
 | 青空文庫の本文 | 『草枕』『茶の本』『天地有情』等の抜粋。作品・底本・入力者・校正者とリンクを各本文、[回答](../tools/fixtures/answer-ui/README.txt)・[NPF](../tools/fixtures/npf-prose/README.txt)・[リブログ](../tools/fixtures/reblog-continuous/README.txt)の資料に保存。『天地有情』の音声見本は[音声生成器](../tools/audio_preview.py)に記録。 |
-| 馬酔木明朝2のWOFF2 | 開発用assetsに無改変で同梱。IPAフォントライセンスv1.0の[原文](../tools/fixtures/figure-flow/assets/IPA_Font_License_Agreement_v1.0.txt)、[配布元の説明](../tools/fixtures/figure-flow/assets/AsebiMincho2-README.md)、[Web版と原版復元の案内](../tools/fixtures/figure-flow/assets/asebi-webfonts.txt)を同梱。 |
+| 青磁のWebフォント | 現行テーマは[配信用CSS](https://metasta.github.io/seiji-fonts/web/latest.css)を参照し、必要な明朝・ゴシックのRegular／BoldをWOFF2で読み込む。リリースに連動して更新されるため、版と使用条件は[配信ページ](https://metasta.github.io/seiji-fonts/web/)と[SIL Open Font License 1.1](https://github.com/metasta/seiji-fonts/blob/main/OFL.txt)で確認する。 |
+| 過去の比較用の馬酔木明朝2 WOFF2 | 凍結した比較資料のassetsに無改変で同梱。現行テーマの選択肢と配信参照には含めない。IPAフォントライセンスv1.0の[原文](../tools/fixtures/figure-flow/assets/IPA_Font_License_Agreement_v1.0.txt)、[配布元の説明](../tools/fixtures/figure-flow/assets/AsebiMincho2-README.md)、[Web版と原版復元の案内](../tools/fixtures/figure-flow/assets/asebi-webfonts.txt)を同梱。 |
 | 見本のアイコン | `avatar.svg`と話者のSVGは見本用に作成した図形。MITライセンス。公開ブログのプロフィール画像は本人の配信URLを参照。 |
 | TumblrのNPF用CSS | `tools/preview.py`の`NPF_DEFAULT_CSS`は標準の表示条件を再現するための抜粋。コード内に配信元を記録。テーマ独自のスタイルと区別して保持。 |
 

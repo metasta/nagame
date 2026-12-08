@@ -4,12 +4,6 @@
   font-family: YuMin;
   src: local("Yu Mincho"), local("YuMincho"), local("游明朝"), local("游明朝体");
 }
-@font-face {
-  font-family: Asebi;
-  src: url("https://metasta.github.io/back-in-type-continued/assets/fonts/AsebiMincho2-Light.woff2?v=e4c032494306") format("woff2");
-  font-weight: 300;
-  font-display: swap;
-}
 :root {
   --font-system: YuMin, "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
   --font-reading: {select:Font};
@@ -65,9 +59,7 @@ html { font-size: 100%; color: var(--ink); background: var(--paper); -webkit-tex
 body { --avatar-radius: .2rem; margin: 0; font: 1rem/1.9 var(--font-reading); overflow-wrap: anywhere; }
 body[data-avatar-shape="circle"] { --avatar-radius: 50%; }
 /* Keep the selected reading face and the UI's character forms consistent. */
-body[data-reading-font*="Asebi"], body[data-reading-font*="Nagame Seiji"] { --font-ui: var(--font-ui-seiji); }
-/* Asebi has only a Light face: retain emphasis semantics without faux bold. */
-body[data-reading-font*="Asebi"] { font-synthesis-weight: none; }
+body[data-reading-font*="Nagame Seiji"] { --font-ui: var(--font-ui-seiji); }
 a { color: var(--link); text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: .12em; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
@@ -375,7 +367,7 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
 .pagination-pages { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: .25rem; margin: 0; padding: 0; list-style: none; }
 .pagination-number { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem; border: 1px solid transparent; border-radius: 3px; font-variant-numeric: tabular-nums; }
 .pagination-number[aria-current="page"] { border-color: currentColor; color: var(--ink); }
-.oldfont, .trad, .classical, .kyuji { --font-reading: Asebi, var(--font-system); --font-ui: var(--font-ui-seiji); font-family: Asebi, var(--font-system); font-synthesis-weight: none; }
+.oldfont, .trad, .classical, .kyuji { --font-reading: "Nagame Seiji", var(--font-system); --font-ui: var(--font-ui-seiji); font-family: var(--font-reading); font-synthesis-weight: auto; }
 .newfont, .modern, .shinji { --font-reading: var(--font-system); --font-ui: var(--font-ui-system); font-family: var(--font-system); font-synthesis-weight: auto; }
 {block:IfInkBleed}
 .site-title, .typeset { text-shadow: 0 0 .06em currentColor; }

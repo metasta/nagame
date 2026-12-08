@@ -45,7 +45,7 @@ def build(output: Path) -> None:
     settings.feed(template)
     context = dict(settings.defaults)
     context.update({
-        'select:Font': preview.Raw(next(value for title, value in settings.fonts if title == 'Asebi2')),
+        'select:Font': preview.Raw(next(value for title, value in settings.fonts if title == 'Seiji')),
         'select:LineLength': '26rem', 'if:InkBleed': '0', 'if:Ink bleed': '0',
         'Title': '長雨', 'Name': 'nagame-theme', 'Description': DESCRIPTION,
         'MetaDescription': '長雨：縦組みの縦組みリンクの線と間隔を比較。',

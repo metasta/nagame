@@ -31,7 +31,6 @@ VARIABLE = re.compile(
 FONT_LABELS = {
     "System": "明朝体：端末の書体",
     "Seiji": "明朝体：青磁",
-    "Asebi2": "明朝体：馬酔木明朝2",
     "SystemGothic": "ゴシック体：端末の書体",
     "SeijiGothic": "ゴシック体：青磁",
 }

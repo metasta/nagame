@@ -101,7 +101,7 @@ def build(root: Path, fixtures: Path, output: Path) -> None:
         template=design(theme,fixtures,mode,root).replace('https://metasta.github.io/back-in-type-continued/assets/fonts/AsebiMincho2-Light.woff2','assets/AsebiMincho2-Light.woff2')
         settings=preview.MetaSettings();settings.feed(template)
         context=dict(settings.defaults)
-        context.update({'select:Font':preview.Raw(next(v for t,v in settings.fonts if t=='Asebi2')),'select:LineLength':'26rem','if:InkBleed':'0','if:Ink bleed':'0',
+        context.update({'select:Font':preview.Raw(next(v for t,v in settings.fonts if t=='Seiji')),'select:LineLength':'26rem','if:InkBleed':'0','if:Ink bleed':'0',
           'Title':'長雨','Name':'nagame-theme','Description':DESCRIPTION,'MetaDescription':'長雨：投票の表示見本。','Favicon':'assets/avatar.svg','PortraitURL-96':'assets/avatar.svg','AvatarShape':'circle','RSS':BLOG+'/rss','BlogURL':'./index.html','BlogLanguage':'ja','CopyrightYears':'2014–2026','CustomCSS':preview.Raw(''),'SearchQuery':'','_pages':[],'PreviousPost':'','NextPost':'',
           '_blocks':{'showtitle':True,'showdescription':True,'description':True,'showavatar':True,'postsummary':True,'permalinkpagination':False,'pagination':False,'indexpage':False,'permalinkpage':True}})
         dest=output/directory;dest.mkdir(parents=True,exist_ok=True)

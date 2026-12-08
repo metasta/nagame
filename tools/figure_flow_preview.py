@@ -79,9 +79,9 @@ def build(output: Path, fixtures: Path) -> None:
     settings = preview.MetaSettings()
     settings.feed(template)
     context = dict(settings.defaults)
-    asebi = next(value for title, value in settings.fonts if title == "Asebi2")
+    reading_font = next(value for title, value in settings.fonts if title == "Seiji")
     context.update({
-        "select:Font": preview.Raw(asebi), "select:LineLength": "26rem",
+        "select:Font": preview.Raw(reading_font), "select:LineLength": "26rem",
         "if:InkBleed": "0", "if:Ink bleed": "0",
         "Title": "長雨", "Name": "nagame-theme", "Description": DESCRIPTION,
         "MetaDescription": "長雨：草枕と花鳥画による図版配置の比較試作。",
@@ -111,7 +111,7 @@ def build(output: Path, fixtures: Path) -> None:
     shutil.copy2(fixtures / "README.txt", output / "README.txt")
     shutil.copy2(ROOT / "LICENSE.txt", output / "LICENSE.txt")
     css = (fixtures / "prototype.css").read_text()
-    # Package the same font as the live demo for a predictable offline preview.
+    # Keep historical comparison baselines able to use their bundled font assets.
     template = template.replace('https://metasta.github.io/back-in-type-continued/assets/fonts/AsebiMincho2-Light.woff2', 'assets/AsebiMincho2-Light.woff2')
     for mode, (filename, label, explanation) in MODES.items():
         role = mode in {"inband", "wrap"}

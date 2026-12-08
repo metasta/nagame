@@ -80,7 +80,7 @@ def build(root:Path,fixtures:Path,output:Path)->None:
     for mode,directory in [('proposed',''),('current','current')]:
         settings=preview.MetaSettings();settings.feed(templates[mode])
         context=dict(settings.defaults)
-        context.update({'select:Font':preview.Raw(next(v for t,v in settings.fonts if t=='Asebi2')),'select:LineLength':'26rem','if:InkBleed':'0','if:Ink bleed':'0',
+        context.update({'select:Font':preview.Raw(next(v for t,v in settings.fonts if t=='Seiji')),'select:LineLength':'26rem','if:InkBleed':'0','if:Ink bleed':'0',
             'Title':'長雨','Name':'nagame-theme','Description':DESCRIPTION,'MetaDescription':'長雨：NPF複合投稿の見出し・引用・会話・リスト・続きを読むの表示見本。',
             'Favicon':'assets/avatar.svg','PortraitURL-96':'assets/avatar.svg','AvatarShape':'circle','RSS':BLOG+'/rss','BlogURL':'./index.html','BlogLanguage':'ja','CopyrightYears':'2014–2026',
             'CustomCSS':preview.Raw(''),'SearchQuery':'','_pages':[],'PreviousPost':'','NextPost':'',

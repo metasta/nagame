@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <!--
- nagame v2026.12.08-rc.10
+ nagame v2026.12.09-rc.1
     A vertical-writing theme for Tumblr
     Generated from src/ with python3 tools/build_theme.py
     https://github.com/metasta/nagame
@@ -2275,7 +2275,9 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
     const roots = [...scope.querySelectorAll('.typeset,.site-title')].filter(text => !text.parentElement.closest('.typeset,.site-title'));
     roots.forEach(text => {
       [text, ...text.querySelectorAll(blocks)].forEach(unit => {
-        if (unit.closest(excluded) || !getComputedStyle(unit).writingMode.startsWith('vertical')) return;
+        // This pass only changes short ASCII digits; emphasis has its own pass.
+        if (!/[0-9]/.test(unit.textContent) || unit.closest(excluded) ||
+            !getComputedStyle(unit).writingMode.startsWith('vertical')) return;
         const entries = [];
         let value = '';
         const walker = document.createTreeWalker(unit, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
@@ -2287,8 +2289,11 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
           }
           const parent = node.parentElement;
           if (parent.closest('rt,rp')) continue;
+          if (parent.closest(excluded) || parent.closest(blocks) !== unit) {
+            value += '\ufffc'; continue;
+          }
           const style = getComputedStyle(parent);
-          if (parent.closest(excluded) || parent.closest(blocks) !== unit || !style.writingMode.startsWith('vertical') || style.textOrientation !== 'mixed') {
+          if (!style.writingMode.startsWith('vertical') || style.textOrientation !== 'mixed') {
             value += '\ufffc'; continue;
           }
           // Existing i/em has its own adopted numeric policy. Read its context,
@@ -2605,14 +2610,13 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
       part.text.style.removeProperty('column-width');
       return Math.max(1, natural);
     }
-    function sideCandidate(part, bands) {
+    function sideCandidate(part, bands, natural) {
       if (bands < 2 || part.flow.matches('.heading-flow, .read-more-flow')) return null;
       const text = part.text;
       const line = text.getBoundingClientRect().height;
       const style = getComputedStyle(text);
       const gap = parseFloat(style.columnGap) || 0;
       const extent = bands * line + (bands - 1) * gap;
-      const natural = naturalTextWidth(part);
       text.style.height = extent + 'px';
       text.style.columnCount = String(bands);
       text.style.columnWidth = line + 'px';
@@ -2655,7 +2659,7 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
         const previousBands = previous?.kind === 'poll' && !previous.noBodyNeighbours ? previous.sideBands : 1;
         const nextBands = next?.kind === 'poll' && !next.noBodyNeighbours ? next.sideBands : 1;
         const requested = Math.max(previousBands || 1, nextBands || 1);
-        const side = isBody(part) ? sideCandidate(part, requested) : null;
+        const side = isBody(part) ? sideCandidate(part, requested, natural) : null;
         const besidePrevious = row && lastKind === 'poll' && previousBands > 1 && side && side.width <= available;
         const besideNext = nextBands > 1 && side && side.width + 24 + Math.min(550, width) <= available;
         if (side && (besidePrevious || besideNext)) {

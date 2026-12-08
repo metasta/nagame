@@ -17,6 +17,7 @@ python3 tools/build_theme.py
 python3 tools/build_theme.py --check
 python3 tools/check_theme.py
 python3 tools/check_build.py
+python3 tools/check_install.py
 ```
 
 `--check`はソースと生成物が一致しない場合に失敗し、ファイルを修復しません。別の場所へ出力する場合は`--output /path/to/nagame-theme.html`を指定します。ビルドは文字列を整形・圧縮せずに結合します。`CustomCSS`はテーマのCSSの最後に置き、利用者の追加指定で上書きできる順にしています。
@@ -243,4 +244,18 @@ python3 tools/audio_design_preview.py --audio-file /path/to/kojo-no-tsuki.mp3 --
 python3 tools/package_theme.py --output-dir dist --source-ref <commit-or-tag>
 ```
 
-版番号はHTML冒頭から取得します。テーマHTML、README、ライセンス、更新履歴とSHA256SUMSを一つのフォルダーとZIPへ出力します。READMEの開発資料へのリンクは、指定したGitHubの版へ変更します。編集ソースとHTMLが一致しない場合は生成を止めます。
+版番号はHTML冒頭から取得します。テーマHTML、導入ページ`install.html`、README、ライセンス、更新履歴とSHA256SUMSを一つのフォルダーとZIPへ出力します。READMEの開発資料へのリンクは、指定したGitHubの版へ変更します。編集ソースとHTMLが一致しない場合は生成を止めます。
+
+## 導入ページ
+
+導入ページのソースは`tools/install_page/`、生成処理は`tools/build_install.py`にあります。テーマに組み込む`src/`とは分け、導入ページでテーマのJavaScriptやWebフォントを実行・読み込みしません。
+
+```sh
+python3 tools/build_theme.py
+python3 tools/build_install.py --output /path/to/install.html --source-ref <commit-or-tag>
+python3 tools/check_install.py
+```
+
+生成済みの`nagame-theme.html`と編集用ソースが一致することを確認してから、コピー・保存用の内容を内蔵します。リンク先を固定するため、`--source-ref`には配布対象のコミットまたはタグを指定します。`package_theme.py`も同じ生成HTMLから導入ページを作るため、配布ZIPの`install.html`と`nagame-theme.html`は同じ内容を提供します。
+
+コピーはClipboard APIの完了後に成功を表示し、利用できない場合はソースの手動選択へ切り替えます。保存用のHTMLは元のUTF-8バイト列から作り、改行やTumblrの変数・スクリプトを保持します。ページ内のソース表示は読み取り専用です。検査では閉じタグを含む原稿の埋込み、コピー失敗時の案内、保存内容の一致、配布ZIPとSHA256SUMS、生成物の再現性を確認します。

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>長雨 v@@VERSION@@ の導入</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<main class="page">
+  <header class="intro">
+    <p class="eyebrow">縦書きのTumblrテーマ</p>
+    <h1>長雨</h1>
+    <p class="version">v@@VERSION@@ <span>@@RELEASE_STATUS@@</span></p>
+    <p>日本語の文章を縦書きで組み、下へスクロールして読むテーマです。このページからコピーし、Tumblrに貼り付けて使えます。</p>
+    <p><a href="https://nagame-theme.tumblr.com/" target="_blank" rel="noopener">デモを見る<span class="new-window">（別のタブ）</span></a></p>
+  </header>
+
+  <div class="actions">
+    <button id="copy-theme" type="button" class="primary" disabled>テーマをコピー</button>
+    <button id="save-theme" type="button" disabled>テーマHTMLを保存</button>
+  </div>
+  <p id="copy-status" class="status" role="status" aria-live="polite">コピーした内容を、TumblrのHTML編集画面に貼り付けます。</p>
+  <noscript><p class="notice">下の「テーマのソースを表示」を開き、HTMLをすべて選択してコピーしてください。</p></noscript>
+
+  <section aria-labelledby="steps-title">
+    <h2 id="steps-title">Tumblrに設定する</h2>
+    <ol class="steps">
+      <li><strong>編集画面を開く</strong><p>Tumblrの「設定」で対象のブログを選び、「カスタムテーマを有効にする」をONにします。「テーマの編集（Edit Theme）」→「HTMLを編集（Edit HTML）」を開き、今のHTMLを別のファイルに保存しておきます。</p></li>
+      <li><strong>テーマを貼り付ける</strong><p>このページの「テーマをコピー」を押してから、編集画面のHTML全体を、コピーした長雨のHTMLに置き換えます。</p></li>
+      <li><strong>表示を確かめて保存する</strong><p>「プレビューを更新（Update Preview）」を押して表示を確認します。左矢印で戻り、「保存（Save）」を押します。</p></li>
+    </ol>
+    <p class="small"><a href="https://help.tumblr.com/knowledge-base/custom-html/" target="_blank" rel="noopener">Tumblr公式の手順</a></p>
+  </section>
+
+  <section class="notice" aria-labelledby="mobile-title">
+    <h2 id="mobile-title">スマートフォンにも使うには</h2>
+    <p>テーマ編集画面の「詳細設定（Advanced Options）」で「Use default mobile theme」をOFFにします。</p>
+    <p>表示の確認は <code>ブログ名.tumblr.com</code> で行います。Tumblr内のブログビュー（<code>tumblr.com/ブログ名</code>）にはカスタムテーマが適用されません。</p>
+  </section>
+
+  <details id="source-panel" class="source-panel">
+    <summary>テーマのソースを表示</summary>
+    <label for="theme-source">テーマHTML</label>
+    <textarea id="theme-source" readonly wrap="soft" spellcheck="false" autocapitalize="off" aria-describedby="manual-copy-hint">
+@@THEME_SOURCE@@</textarea>
+    <div class="source-actions"><button id="select-theme" type="button" disabled>すべて選択</button></div>
+    <p id="manual-copy-hint" class="small">HTMLをすべて選び、MacではCommand+C、WindowsではCtrl+Cでコピーできます。</p>
+  </details>
+
+  <footer>
+    <nav aria-label="案内">
+      <a href="@@SETTINGS_URL@@" target="_blank" rel="noopener">テーマの設定</a>
+      <a href="@@CHANGES_URL@@" target="_blank" rel="noopener">更新履歴</a>
+      <a href="@@SOURCE_URL@@" target="_blank" rel="noopener">ソース</a>
+      <a href="@@LICENSE_URL@@" target="_blank" rel="noopener">ライセンス</a>
+      <a href="https://www.tumblr.com/themes/recover" target="_blank" rel="noopener">元のテーマに戻す</a>
+    </nav>
+  </footer>
+</main>
+<script id="theme-payload" type="application/octet-stream">@@THEME_BASE64@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

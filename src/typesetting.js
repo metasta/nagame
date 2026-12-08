@@ -1127,7 +1127,9 @@
     const roots = [...scope.querySelectorAll('.typeset,.site-title')].filter(text => !text.parentElement.closest('.typeset,.site-title'));
     roots.forEach(text => {
       [text, ...text.querySelectorAll(blocks)].forEach(unit => {
-        if (unit.closest(excluded) || !getComputedStyle(unit).writingMode.startsWith('vertical')) return;
+        // This pass only changes short ASCII digits; emphasis has its own pass.
+        if (!/[0-9]/.test(unit.textContent) || unit.closest(excluded) ||
+            !getComputedStyle(unit).writingMode.startsWith('vertical')) return;
         const entries = [];
         let value = '';
         const walker = document.createTreeWalker(unit, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
@@ -1139,8 +1141,11 @@
           }
           const parent = node.parentElement;
           if (parent.closest('rt,rp')) continue;
+          if (parent.closest(excluded) || parent.closest(blocks) !== unit) {
+            value += '\ufffc'; continue;
+          }
           const style = getComputedStyle(parent);
-          if (parent.closest(excluded) || parent.closest(blocks) !== unit || !style.writingMode.startsWith('vertical') || style.textOrientation !== 'mixed') {
+          if (!style.writingMode.startsWith('vertical') || style.textOrientation !== 'mixed') {
             value += '\ufffc'; continue;
           }
           // Existing i/em has its own adopted numeric policy. Read its context,
@@ -1457,14 +1462,13 @@
       part.text.style.removeProperty('column-width');
       return Math.max(1, natural);
     }
-    function sideCandidate(part, bands) {
+    function sideCandidate(part, bands, natural) {
       if (bands < 2 || part.flow.matches('.heading-flow, .read-more-flow')) return null;
       const text = part.text;
       const line = text.getBoundingClientRect().height;
       const style = getComputedStyle(text);
       const gap = parseFloat(style.columnGap) || 0;
       const extent = bands * line + (bands - 1) * gap;
-      const natural = naturalTextWidth(part);
       text.style.height = extent + 'px';
       text.style.columnCount = String(bands);
       text.style.columnWidth = line + 'px';
@@ -1507,7 +1511,7 @@
         const previousBands = previous?.kind === 'poll' && !previous.noBodyNeighbours ? previous.sideBands : 1;
         const nextBands = next?.kind === 'poll' && !next.noBodyNeighbours ? next.sideBands : 1;
         const requested = Math.max(previousBands || 1, nextBands || 1);
-        const side = isBody(part) ? sideCandidate(part, requested) : null;
+        const side = isBody(part) ? sideCandidate(part, requested, natural) : null;
         const besidePrevious = row && lastKind === 'poll' && previousBands > 1 && side && side.width <= available;
         const besideNext = nextBands > 1 && side && side.width + 24 + Math.min(550, width) <= available;
         if (side && (besidePrevious || besideNext)) {

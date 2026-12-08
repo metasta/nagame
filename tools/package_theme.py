@@ -13,9 +13,11 @@ from urllib.parse import quote, urlsplit
 from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
 from build_theme import BuildError, ROOT, render
+from build_install import render_install, theme_version
 
 
 FILES = ('nagame-theme.html', 'README.md', 'LICENSE.txt', 'CHANGELOG.md')
+BUNDLED_FILES = frozenset((*FILES, 'install.html', 'SHA256SUMS'))
 INLINE_LINK = re.compile(r'(\]\(\s*)(<[^>\n]*>|[^\s)]+)')
 REFERENCE_LINK = re.compile(r'(?m)^([ \t]{0,3}\[[^\]\n]+\]:[ \t]*)(<[^>\n]*>|[^\s]+)')
 
@@ -31,7 +33,7 @@ def rewrite_links(readme: str, source_ref: str) -> str:
         if parts.scheme or parts.netloc or not parts.path or parts.path.startswith('/'):
             return match[0]
         path = posixpath.normpath(parts.path)
-        if path in FILES:
+        if path in BUNDLED_FILES:
             return match[0]
         if path == '..' or path.startswith('../'):
             raise ValueError('README link escapes the repository: ' + target)
@@ -51,11 +53,11 @@ def package(output_dir: Path, source_ref: str) -> Path:
     generated = render()
     if (ROOT / 'nagame-theme.html').read_bytes() != generated:
         raise ValueError('Generated HTML is stale; run python3 tools/build_theme.py first')
-    match = re.search(rb'<!--\s*nagame v([A-Za-z0-9][A-Za-z0-9._+-]*)\s', generated)
-    if not match:
-        raise ValueError('Cannot read the nagame version comment')
-    name = 'nagame-' + match[1].decode('ascii')
-    payload = {filename: (ROOT / filename).read_bytes() for filename in FILES}
+    version = theme_version(generated)
+    name = 'nagame-' + version
+    payload = {filename: (ROOT / filename).read_bytes() for filename in FILES if filename != 'nagame-theme.html'}
+    payload['nagame-theme.html'] = generated
+    payload['install.html'] = render_install(generated, version, source_ref)
     payload['README.md'] = rewrite_links(payload['README.md'].decode('utf-8'), source_ref).encode('utf-8')
     payload['SHA256SUMS'] = ''.join(
         hashlib.sha256(payload[filename]).hexdigest() + '  ' + filename + '\n'

@@ -190,6 +190,10 @@ main { grid-column: 1; grid-row: 1; min-width: 0; }
   text-align: justify; text-justify: inter-character; hanging-punctuation: allow-end;
   font-kerning: normal; font-feature-settings: "calt" 1;
 }
+/* Insert layout-only spacing at Japanese/sideways Latin and digit boundaries.
+   The default insertion mode preserves spaces already supplied by the author. */
+.typeset, .site-title, .post-date, .tags { text-autospace: normal; }
+rt, code, kbd, samp, pre { text-autospace: no-autospace; }
 /* In vertical-rl, a right-side underline puts its overline on the left.
    Use that overline: Safari can fragment columns prematurely when an
    underline is positioned on the left. Keep horizontal/print links intact. */

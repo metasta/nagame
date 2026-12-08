@@ -66,15 +66,23 @@ python3 tools/punctuation_preview.py --output-dir preview/punctuation
 
 `normal`・`trim-start`・`space-all`の違いを、5書体の縦組みで比較します。値の認識と実際の字形・送り量の変化は別に確認します。処理はフォントにも依存するため、`@supports`の成立だけでは採用を判断しません。`vpal`による全体の比例詰めは文脈に応じた約物詰めの代替にしません。値の定義は[CSS Text Level 4](https://www.w3.org/TR/css-text-4/#text-spacing-trim-property)、対応状況とフォント依存は[W3Cの解説](https://www.w3.org/International/articles/styling/inline-space.en)を参照してください。
 
-## 和文に限定した傍点
+## 語句単位の傍点と短い数字
 
-`prepareJapaneseEmphasis`は、本文の整理と短いキャプションの分類を終えたあと、最初のレイアウト計測前に実行します。本文の`.typeset`内で`i`・`em`に含まれるTextノードを調べ、仮名・漢字などの和文の連続部分だけを生成用の`span`で包みます。親の`i`・`em`は残すため、文章の意味と欧文の斜体を保てます。[TumblrのNPF仕様](https://github.com/tumblr/docs/blob/master/npf-spec.md#inline-formatting-within-a-text-block)では通常の斜体は`i`に出力されます。
+`prepareJapaneseEmphasis`は、本文の整理と短いキャプションの分類を終えたあと、最初のレイアウト計測前に実行します。本文の`.typeset`内で、外側の一つの`i`・`em`を強調単位とします。内側の`i`・`em`は同じ単位に含め、リンクやインライン要素で分かれていても本文全体から和文の有無を判定します。文字種ごとの切替で斜体と傍点が混在するのを避けるためです。[TumblrのNPF仕様](https://github.com/tumblr/docs/blob/master/npf-spec.md#inline-formatting-within-a-text-block)では通常の斜体は`i`に出力されます。
 
-文字種はUnicodeの`Script_Extensions`（Han・Hiragana・Katakana）で判定し、言語属性だけでは分けません。日本語固有の句読点もこの判定に含まれますが、半角・全角の英数字とASCII由来の全角記号は元の斜体を保ちます。漢数字は和文として扱います。`Intl.Segmenter`の書記素単位で分割するため、結合文字や異体字セレクターはその親文字と同じ部分に残します。Textノードの範囲内だけで処理し、文字列・リンク・ルビの要素構造は書き換えません。
+判定では、各書記素の先頭がUnicodeの`Script_Extensions`（Han・Hiragana・Katakana）に属し、かつ`General_Category`がLetterまたはNumberであるかを調べます。仮名・漢字などがあれば、変換対象のTextノード全体を生成用の`span`で包み、英数字も含めて通常体と傍点にします。欧文だけなら元の斜体を保ちます。括弧はLetter・Numberの条件に当たらないため、`「The Book of Tea」`も括弧だけでは和文と判定しません。ルビの読みやコード類は和文の判定からも除き、`lang`属性だけで分ける処理は行いません。親の`i`・`em`、元の文字列、リンクとルビの要素構造を保ちます。
+
+`\p{Script=Han}`などの短いプロパティ名は、Tumblrのテーマ展開で波括弧の部分が削除され、JavaScriptが構文エラーになることを確認しました。そのため、上記の長いプロパティ名による組合せを使います。ローカルでの構文検査だけでなく、実際の編集画面でプレビューを更新した後にも、正規表現が保持されることを確認してください。
+
+和文を含む単位では、`Intl.Segmenter`の書記素単位で短い数字の範囲を調べます。独立した半角数字が1桁なら正立、2桁なら縦中横にします。前後の空白を除いた文字が和文の境界か強調単位の端である場合に限り、`第12巻`と`12月12日`の先頭も同じ扱いにします。`A12/B12`・`10kg`・`10%`・`3.14`・`2026`・URLなどは欧文・数値のまとまりとして保護します。ルビの読みは本文につなげず、コードなどの除外範囲は不透明な境界として扱うため、数値がその範囲を越えて結合されません。数字全体が同じTextノードに収まる場合だけ変換し、リンクなどをまたいで一つの縦中横へ再構築することはありません。
+
+自動生成する数字要素には`.nagame-auto-number`と`.upright`または`.tcy`を付けます。既存の明示した`.tcy`・`.upright`は保ち、縦中横の内部へ新たな傍点spanを入れず、その要素自身に傍点を指定します。縦中横は傍点に対して全体を1字として扱います。[CSS Writing Modesの縦中横の配置](https://www.w3.org/TR/css-writing-modes-4/#text-combine-layout)を参照してください。数字の自動変換には`text-combine-upright: all`の対応も必要です。
 
 生成した`.nagame-japanese-emphasis`には、`font-style: normal`、`text-emphasis: filled sesame`、`text-emphasis-position: over right`を指定します。これはテーマ内部の表示用クラスで、投稿者が入力するための指定ではありません。太字は変更せず、馬酔木の合成太字禁止も保ちます。位置とルビの扱いは[CSS Text Decoration](https://www.w3.org/TR/css-text-decor-3/#emphasis-marks)に従い、印刷時に本文が横組みへ変わる場合は上側へ傍点を表示します。
 
-ルビの読み・コード類・スクリプト・テンプレート・SVG・数式・入力操作部・図版や媒体の内部・横組みの短いキャプションは、その子孫も除外します。本文扱いの長い元画像キャプション（`.speaker-original-long-caption`）は対象に含めます。生成した傍点の範囲も除外し、入れ子の強調や再実行で二重に包まないようにします。CSSの傍点指定または`Intl.Segmenter`に未対応の場合は変換せず、元の斜体を保ちます。JavaScriptが無効な場合も変換しません。
+ルビの読み・コード類・スクリプト・テンプレート・SVG・数式・入力操作部・図版や媒体の内部・横組みの短いキャプションは、その子孫も傍点への変換から除外します。本文扱いの長い元画像キャプション（`.speaker-original-long-caption`）は対象に含めます。生成した傍点の範囲も除外し、再実行で二重に包まないようにします。CSSの傍点指定または`Intl.Segmenter`に未対応の場合は変換せず、元の斜体を保ちます。JavaScriptが無効な場合も変換しません。
+
+ルビの読みの通常体は別のCSS指定です。組版済みの`.typeset`内の`rt`・`rp`とその全子孫に`font-style: normal`と`text-emphasis: none`を指定し、読みの内側の`em`などによる斜体を抑えます。`Intl.Segmenter`が使えない場合も、このCSSは有効です。
 
 `em`は文章の意味としての強調を表し、class付きの`span`は表示を指定するための要素です。比較試作にあった`.nagame-emphasis`の手動指定は本番には設けません。通常の投稿は斜体操作、HTMLで意味としての強調を記す場合は`em`で指定できます。[HTMLの`em`の定義](https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-em-element)を参照してください。
 
@@ -82,7 +90,7 @@ python3 tools/punctuation_preview.py --output-dir preview/punctuation
 python3 tools/emphasis_preview.py --output-dir preview/emphasis
 ```
 
-比較見本では、5書体ごとに`current`（元の太字・斜体）と`japanese`（和文だけ傍点）を切り替えます。本番と同じ文字種判定を使い、和欧混在、結合文字・異体字、入れ子、ルビ、リンク、コードと短いキャプションの除外を確認します。比較の切替は生成用クラスのCSSを変えるだけで、公開テーマや投稿の保存操作は行いません。
+比較見本では、5書体ごとに`current`（すべて斜体の比較用表示）と`japanese`（和文を含む語句全体を傍点）を切り替えます。本番と同じ判定を使い、和欧混在、数字の境界、結合文字・異体字、入れ子、ルビ、リンク、コードと短いキャプションの除外を確認します。比較の切替は生成用クラスのCSSを変えるだけで、公開テーマや投稿の保存操作は行いません。
 
 ## 検査の分担
 

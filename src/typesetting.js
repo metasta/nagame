@@ -978,48 +978,89 @@
     flow.classList.add('reblog-short-caption-flow');
     shortCaptions.push(text);
   });
-  // Retain i/em semantics and Latin italics; only Japanese grapheme runs
-  // receive marks. Do this after short-caption classification, before layout.
+  // A single outer i/em is an emphasis unit. Japanese-containing units use
+  // marks throughout; wholly European units keep the author's italic styling.
   function prepareJapaneseEmphasis(scope) {
     if (typeof Intl.Segmenter !== 'function' ||
         !CSS.supports('text-emphasis', 'filled sesame') ||
         !CSS.supports('text-emphasis-position', 'over right')) return;
     const segmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' });
     const japanese = /^[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}]/u;
+    // Short Script=... property names are stripped by Tumblr as theme tags.
+    const letterOrNumber = /^[\p{General_Category=Letter}\p{General_Category=Number}]/u;
+    const boundary = /^[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}]/u;
     const excluded = 'rt, rp, code, kbd, samp, pre, script, style, template, noscript, svg, math, textarea, button, figure:not(.speaker-original-figure), figcaption:not(.speaker-original-long-caption), .media-block, .speaker-inband-media, .reblog-short-caption-flow, .speaker-original-short-caption, .nagame-japanese-emphasis';
     scope.querySelectorAll('.typeset').forEach(text => {
-      const nodes = [];
-      const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT, {
-        acceptNode(node) {
-          const parent = node.parentElement;
-          return parent.closest('em, i') && !parent.closest(excluded)
-            ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-        }
+      const units = [...text.querySelectorAll('em, i')].filter(unit => {
+        if (unit.closest(excluded)) return false;
+        const outer = unit.parentElement.closest('em, i');
+        return !outer || !text.contains(outer);
       });
-      while (walker.nextNode()) nodes.push(walker.currentNode);
-      nodes.forEach(node => {
-        const fragment = document.createDocumentFragment();
-        let run = '';
-        let marked = false;
-        let changed = false;
-        function flush() {
-          if (!run) return;
-          if (marked) {
-            const span = document.createElement('span');
-            span.className = 'nagame-japanese-emphasis';
-            span.textContent = run;
-            fragment.append(span);
-            changed = true;
-          } else fragment.append(document.createTextNode(run));
-          run = '';
+      units.forEach(unit => {
+        const entries = [];
+        let value = '';
+        const walker = document.createTreeWalker(unit, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          const parent = node.parentElement;
+          // An annotation is not base text. Other excluded content is opaque:
+          // a number must not join through a code or media block.
+          if (parent.closest('rt, rp')) continue;
+          if (parent.closest(excluded)) { value += '\ufffc'; continue; }
+          entries.push({ node, offset: value.length });
+          value += node.data;
         }
-        for (const part of segmenter.segment(node.data)) {
-          const next = japanese.test(part.segment);
-          if (next !== marked) { flush(); marked = next; }
-          run += part.segment;
+        const clusters = [...segmenter.segment(value)];
+        if (!clusters.some(part => japanese.test(part.segment) && letterOrNumber.test(part.segment))) return;
+        const numbers = [];
+        let start = -1;
+        function flushNumber(end) {
+          if (start < 0) return;
+          const from = clusters[start].index;
+          const to = end < clusters.length ? clusters[end].index : value.length;
+          const run = value.slice(from, to);
+          let before = start - 1;
+          let after = end;
+          while (before >= 0 && /^\s+$/.test(clusters[before].segment)) before -= 1;
+          while (after < clusters.length && /^\s+$/.test(clusters[after].segment)) after += 1;
+          if (/^(?:[0-9]|[0-9][0-9])$/.test(run) &&
+              (before < 0 || boundary.test(clusters[before].segment)) &&
+              (after === clusters.length || boundary.test(clusters[after].segment))) {
+            numbers.push({ from, to, length: run.length });
+          }
+          start = -1;
         }
-        flush();
-        if (changed) node.replaceWith(fragment);
+        clusters.forEach((part, index) => {
+          if (boundary.test(part.segment) || /^\s+$/.test(part.segment)) flushNumber(index);
+          else if (start < 0) start = index;
+        });
+        flushNumber(clusters.length);
+        entries.forEach(entry => {
+          const node = entry.node;
+          const manual = node.parentElement.closest('.tcy, .upright');
+          if (manual && unit.contains(manual)) {
+            manual.classList.add('nagame-japanese-emphasis');
+            return;
+          }
+          const span = document.createElement('span');
+          span.className = 'nagame-japanese-emphasis';
+          let position = 0;
+          if (CSS.supports('text-combine-upright', 'all')) {
+            numbers.filter(number => number.from >= entry.offset &&
+              number.to <= entry.offset + node.data.length).forEach(number => {
+              const from = number.from - entry.offset;
+              const to = number.to - entry.offset;
+              span.append(document.createTextNode(node.data.slice(position, from)));
+              const digits = document.createElement('span');
+              digits.className = (number.length === 1 ? 'upright' : 'tcy') + ' nagame-auto-number';
+              digits.textContent = node.data.slice(from, to);
+              span.append(digits);
+              position = to;
+            });
+          }
+          span.append(document.createTextNode(node.data.slice(position)));
+          node.replaceWith(span);
+        });
       });
     });
   }

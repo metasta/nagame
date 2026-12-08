@@ -12,6 +12,7 @@ from copy import deepcopy
 from html import escape
 import importlib.util
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -36,10 +37,14 @@ CSS = '''
 .typeset [data-emphasis-case]:not([data-emphasis-case="long"]) { text-align:start; text-align-last:start; }
 .emphasis-case-label { color:var(--muted); font-family:var(--font-ui); font-size:.8125em; font-weight:400; }
 .emphasis-probe { outline:1px solid color-mix(in srgb,var(--link) 22%,transparent); }
-/* The Japanese mode uses the production CSS and text-run detection. */
+/* The Japanese mode uses production phrase detection and numeric treatment. */
 html[data-emphasis-mode="current"] .typeset .nagame-japanese-emphasis {
   font-style:inherit;
   text-emphasis:none;
+}
+html[data-emphasis-mode="current"] .typeset .nagame-auto-number {
+  text-combine-upright:none;
+  text-orientation:mixed;
 }
 @media print { .emphasis-audit { display:none; } }
 '''
@@ -53,8 +58,8 @@ SCRIPT = '''<script>
   function apply() {
     document.documentElement.dataset.emphasisMode = control.value;
     const supported = typeof Intl.Segmenter === 'function' && CSS.supports('text-emphasis', 'filled sesame') && CSS.supports('text-emphasis-position', 'over right');
-    status.textContent = supported ? '傍点の指定に対応しています。和文の傍点と欧文の斜体、行間、ルビとの位置を比較してください。'
-      : 'このブラウザでは和文だけの傍点処理を使えないため、元の太字・斜体で表示します。';
+    status.textContent = supported ? '傍点の指定に対応しています。語句全体の傍点、数字の向き、ルビとの位置を比較してください。'
+      : 'このブラウザでは語句全体の傍点処理を使えないため、元の太字・斜体で表示します。';
     status.dataset.supported = supported ? 'true' : 'false';
     requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
   }
@@ -81,6 +86,7 @@ def samples(runtime) -> tuple[list[dict], str]:
         ('bold', '太字は維持（strong・b）', 'ここに<strong id="probe-strong" class="emphasis-probe">詩人という天職</strong>が出来て、ここに<b id="probe-b" class="emphasis-probe">画家という使命</b>が降る。'),
         ('plain', '強調指定のない和文', 'ただまのあたりに見れば、そこに<span id="probe-plain" class="emphasis-probe">詩も生き、歌も湧く</span>。'),
         ('latin', '欧文の書名（i）', '<i id="probe-i-latin" class="emphasis-probe">The Book of Tea</i>'),
+        ('latin-brackets', '和文の括弧で囲んだ欧文', '<i id="probe-i-latin-brackets" class="emphasis-probe">「The Book of Tea」</i>'),
         ('latin-language', '言語を明示した欧文（i）', '<i id="probe-i-en" class="emphasis-probe" lang="en">The Book of Tea</i>'),
         ('mixed', '和欧混在の斜体（i）', '<i id="probe-i-mixed" class="emphasis-probe">草枕 Kusamakura</i>'),
         ('accented', '分解したアクセント付き欧文', '<i id="probe-i-accented" class="emphasis-probe">cafe\u0301 nai\u0308ve</i>'),
@@ -89,6 +95,17 @@ def samples(runtime) -> tuple[list[dict], str]:
         ('nested', '強調要素の入れ子', '<em id="probe-nested-em" class="emphasis-probe">詩も<i id="probe-nested-i">生き、歌も</i>湧く。<em id="probe-nested-latin">Verse</em></em>'),
         ('latin-link', 'リンクをまたぐ欧文', '<i id="probe-i-english-link" class="emphasis-probe">The <a id="probe-english-link" href="https://www.aozora.gr.jp/cards/000238/card1276.html">Book</a> of Tea</i>'),
         ('digits', '半角数字と全角数字', '<i id="probe-i-digits" class="emphasis-probe">第12巻と２０２６年、<span id="probe-fullwidth-expression">Ａ＋Ｂ</span>と<span id="probe-fullwidth-percent">１０％</span></i>'),
+        ('dates', '強調の先頭にある数字', '<i id="probe-i-dates" class="emphasis-probe">12月12日</i>'),
+        ('number-lengths', '一桁・二桁・三桁・四桁', '<i id="probe-i-number-lengths" class="emphasis-probe">第3巻、第12巻、第123巻、第2026巻</i>'),
+        ('number-tail', '強調の末尾にある数字', '<i id="probe-i-number-tail" class="emphasis-probe">第12</i>'),
+        ('protected-numbers', '型番・単位・百分率・小数・年・URL', '<i id="probe-i-protected-numbers" class="emphasis-probe">和文 A12 10kg 10% 3.14 2026 https://example.com/12</i>'),
+        ('numeric-only', '数字だけの独立した斜体指定', '第<i id="probe-i-numeric-only" class="emphasis-probe">12</i>巻'),
+        ('manual-tcy', '明示した縦中横を保持', '<i id="probe-i-manual-tcy" class="emphasis-probe">第<span id="probe-manual-tcy" class="tcy">12</span>巻</i>'),
+        ('code-barrier', 'コードを挟む数字', '<i id="probe-i-code-barrier" class="emphasis-probe">和文12<code id="probe-code-barrier">abc</code>巻</i>'),
+        ('split-number', '数字の途中にリンクがある場合', '<i id="probe-i-split-number" class="emphasis-probe">第1<a id="probe-split-number-link" href="https://example.com/2">2</a>巻</i>'),
+        ('mixed-link', '和文とリンク先の欧文を同じ指定に含む', '<i id="probe-i-mixed-link" class="emphasis-probe">草枕 <a id="probe-mixed-link" href="https://www.aozora.gr.jp/cards/000148/card776.html">Kusamakura</a></i>'),
+        ('separate-ranges', '和文と欧文を別々に指定', '<i id="probe-i-separate-japanese" class="emphasis-probe">草枕</i> <i id="probe-i-separate-latin" class="emphasis-probe">Kusamakura</i>'),
+        ('ruby-reading-only', 'ルビの読みだけに和文がある場合', '<i id="probe-i-ruby-reading-only" class="emphasis-probe"><ruby id="probe-ruby-reading-only">Tea<rt id="probe-rt-reading-only"><em id="probe-rt-em-reading-only">ちゃ</em></rt></ruby></i>'),
         ('ruby', 'ルビを含む強調', '<em id="probe-em-ruby" class="emphasis-probe">人の世を<ruby id="probe-ruby">長閑<rt id="probe-rt"><em id="probe-rt-em">のどか</em></rt></ruby>にし</em>、人の心を豊かにする。'),
         ('link', 'リンクを含む強調', '<em id="probe-em-link" class="emphasis-probe">そこに<a id="probe-link" href="https://www.aozora.gr.jp/cards/000148/card776.html">詩も生き、歌も湧く</a></em>。'),
         ('punctuation', '句読点と入力済み空白', '<em id="probe-em-punctuation" class="emphasis-probe">詩である、画である。 あるは　音楽と彫刻である。</em>'),
@@ -115,16 +132,20 @@ def controls(runtime, font: str) -> str:
     for name, filename in PAGES.items():
         label = escape(runtime.FONT_LABELS[name])
         links.append('<span aria-current="page">' + label + '</span>' if name == font else '<a href="' + filename + '">' + label + '</a>')
-    return ('<aside class="emphasis-audit shell"><h1>長雨：和文の傍点と欧文の斜体</h1>'
+    return ('<aside class="emphasis-audit shell"><h1>長雨：語句全体の傍点と数字</h1>'
         '<label for="emphasis-select">強調の表示<select id="emphasis-select">'
-        '<option value="current">従来の太字・斜体</option>'
-        '<option value="japanese" selected>和文だけ傍点・欧文は斜体</option></select></label>'
+        '<option value="current">すべて斜体（比較用）</option>'
+        '<option value="japanese" selected>和文を含む語句全体を傍点</option></select></label>'
         '<nav aria-label="書体の比較">' + ''.join(links) + '</nav>'
         '<p><output id="emphasis-status" aria-live="polite"></output></p>'
-        '<p>Tumblrの斜体ボタンはNPFではi要素になります。斜体に指定した和文には傍点を付け、'
-        '欧文の書名や語句、半角・全角の英数字は斜体を保ちます。em要素も同じ扱いです。</p>'
+        '<p>一つの斜体指定に仮名・漢字が含まれる場合は、英数字も含めた語句全体を通常体と傍点で表示します。'
+        '欧文だけを独立して指定した場合は斜体を保ちます。em要素も同じ扱いです。</p>'
+        '<p>和文を含む強調では、独立した一桁の半角数字を正立、二桁を縦中横にします。'
+        '型番・単位・小数・三桁以上の数値は自動で縦中横にしません。'
+        'ルビの読みは、比較用の斜体表示でも通常体です。</p>'
         '<p>本番テーマと同じ処理で、和欧混在、アクセント付き文字、異体字、半角カナ、'
-        'ルビ、リンク、入れ子を表示します。太字と横組キャプションは対照例です。薄い枠は計測用です。</p>'
+        'ルビ、リンク、入れ子を表示します。太字と横組キャプションは対照例です。薄い枠は計測用です。'
+        '「すべて斜体」は傍点と数字の自動処理を抑止する比較用の表示で、直前の公開版の再現ではありません。</p>'
         '<p>この見本からテーマや投稿を保存する操作はありません。<a href="cases.json">比較条件</a>／'
         '<a href="https://github.com/tumblr/docs/blob/master/npf-spec.md#inline-formatting-within-a-text-block">Tumblrの書式仕様</a>。'
         '表示用の要素を加えますが、文字列とリンク先は変えません。本文の強調は表示確認用に付けたものです。</p></aside>')
@@ -137,6 +158,9 @@ def build(source_root: Path, output_dir: Path, selected_font: str = 'Seiji') -> 
     settings.feed(template)
     stacks = runtime.font_stacks(settings)
     sample_cases, body = samples(runtime)
+    probe_ids = re.findall(r'\bid="(probe-[^"]+)"', body)
+    if len(probe_ids) != len(set(probe_ids)):
+        raise ValueError('Duplicate measurement probe ID')
     post = deepcopy(runtime.fixtures()[0])
     post.update({'Title':'傍点による強調', 'Body':runtime.Raw(body), 'PostID':'emphasis',
         'Permalink':'#post-emphasis', 'TagsAsClasses':'', '_tags':[]})
@@ -149,7 +173,7 @@ def build(source_root: Path, output_dir: Path, selected_font: str = 'Seiji') -> 
                 context[key] = '0'
         context.update({'select:Font':runtime.Raw(stacks[font]), 'select:LineLength':'26rem',
             'select:Color mode':'light', 'if:InkBleed':'0', 'Title':'長雨', 'Name':runtime.BLOG_NAME,
-            'Description':runtime.Raw('<p>和文の強調と欧文の斜体、ルビ、リンクを比較します。</p>'),
+            'Description':runtime.Raw('<p>語句全体の強調と数字の向き、ルビ、リンクを比較します。</p>'),
             'MetaDescription':'長雨の傍点と斜体を比較する見本。', 'Favicon':runtime.graphic(),
             'PortraitURL-64':runtime.graphic(width=64,height=64), 'PortraitURL-96':runtime.graphic(width=96,height=96),
             'AvatarShape':'circle', 'RSS':'#rss', 'BlogURL':'index.html', 'BlogLanguage':'ja',
@@ -165,6 +189,9 @@ def build(source_root: Path, output_dir: Path, selected_font: str = 'Seiji') -> 
         for case in sample_cases:
             if page.count('data-emphasis-case="' + case['id'] + '"') != 1:
                 raise ValueError('Sample missing or duplicated: ' + case['id'])
+        for probe in probe_ids:
+            if page.count('id="' + probe + '"') != 1:
+                raise ValueError('Measurement probe missing or duplicated: ' + probe)
         page = page.replace('nagame-color-mode', 'nagame-emphasis-preview-' + font)
         reset = '<script>try{localStorage.removeItem(' + json.dumps('nagame-emphasis-preview-' + font) + ')}catch(_){}</script>'
         page = page.replace('<script>', reset + '<script>', 1)
@@ -179,13 +206,9 @@ def build(source_root: Path, output_dir: Path, selected_font: str = 'Seiji') -> 
         'modes':list(MODES),'default_mode':'japanese','scope':'.typeset .nagame-japanese-emphasis',
         'excluded':['rt','code','kbd','samp','pre'],'cases':sample_cases,'post_id':'emphasis',
         'source_characters_unchanged':True,'uses_production_emphasis':True,'preview_has_save_action':False,
-        'probe_ids':['probe-i-japanese','probe-em-japanese','probe-strong','probe-b','probe-plain',
-            'probe-i-latin','probe-i-en','probe-i-mixed','probe-i-accented','probe-i-supplementary',
-            'probe-i-halfwidth','probe-nested-em','probe-nested-i','probe-nested-latin',
-            'probe-i-english-link','probe-english-link','probe-i-digits','probe-fullwidth-expression',
-            'probe-fullwidth-percent','probe-em-ruby','probe-ruby','probe-rt',
-            'probe-em-link','probe-link','probe-em-punctuation','probe-em-code','probe-code',
-            'probe-code-i','probe-rt-em','probe-kbd','probe-samp','probe-em-long','probe-caption-i','probe-heading-bold','probe-heading-em']}
+        'emphasis_unit':'outermost i or em; ruby readings and code excluded from language detection',
+        'number_policy':'independent ASCII one-digit upright and two-digit TCY within Japanese emphasis; manual TCY retained',
+        'ruby_reading_style':'normal', 'probe_ids':probe_ids}
     (output_dir / 'cases.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(f'PASS: five font pages + selected index; {len(sample_cases)} cases each; no unexpanded tokens')
     print(output_dir / 'index.html')

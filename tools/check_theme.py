@@ -2,7 +2,8 @@
 """Check the Tumblr template and generated JavaScript without extra packages.
 
 The Customizer has been observed to remove simple braced tokens even inside
-JavaScript (including ${name} and regex quantifiers such as {4}). Separately,
+JavaScript (including ${name}, regex quantifiers such as {4}, and the
+Script= form of Unicode property escapes). Separately,
 this project's inline scripts stay ASCII to avoid encoding-dependent transfers;
 Unicode escapes are allowed. These checks do not replace Tumblr's template engine.
 """
@@ -37,6 +38,7 @@ from check_color_mode import check_color_mode
 
 ROOT = Path(__file__).resolve().parent.parent
 BRACED_TOKEN = re.compile(r"\{[A-Za-z0-9_]+\}")
+TUMBLR_SCRIPT_PROPERTY = re.compile(r"\\[pP]\{Script=[^{}]+\}")
 NON_ASCII = re.compile(r"[^\x00-\x7f]")
 JAVASCRIPT_TYPES = {"", "module", "text/javascript", "application/javascript"}
 REACTION_FIELDS = {"コメント": "ReplyCount", "リブログ": "ReblogCount", "いいね": "LikeCount"}
@@ -210,6 +212,12 @@ def source_issues(document: str, name: str) -> list[str]:
             issues.append(
                 f"{name}:{line}:{column}: {match.group()} can be removed as a Tumblr variable; "
                 "use concatenation or an unbraced regex instead"
+            )
+        for match in TUMBLR_SCRIPT_PROPERTY.finditer(script.text):
+            line, column = script.position(match.start())
+            issues.append(
+                f"{name}:{line}:{column}: {match.group()} is stripped by Tumblr as a theme tag; "
+                "avoid Script= Unicode properties in inline scripts and verify the replacement in Tumblr"
             )
         reported_lines = set()
         for match in NON_ASCII.finditer(script.text):

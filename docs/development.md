@@ -40,7 +40,8 @@ WebフォントのURLは`src/theme.css`にまとめています。青磁は版�
 和欧文間の空きは、CSSだけで表示時に調整します。本文へJavaScriptで空白文字を挿入する処理は追加しません。適用範囲と例外は`src/theme.css`の次の指定にまとめます。
 
 ```css
-.typeset, .site-title, .post-date, .tags { text-autospace: normal; }
+.typeset, .site-title, .post-date, .tags,
+.speaker-person, .reblog-author, .answer-person { text-autospace: normal; }
 rt, code, kbd, samp, pre { text-autospace: no-autospace; }
 ```
 

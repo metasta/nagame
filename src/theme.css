@@ -192,7 +192,8 @@ main { grid-column: 1; grid-row: 1; min-width: 0; }
 }
 /* Insert layout-only spacing at Japanese/sideways Latin and digit boundaries.
    The default insertion mode preserves spaces already supplied by the author. */
-.typeset, .site-title, .post-date, .tags { text-autospace: normal; }
+.typeset, .site-title, .post-date, .tags,
+.speaker-person, .reblog-author, .answer-person { text-autospace: normal; }
 rt, code, kbd, samp, pre { text-autospace: no-autospace; }
 /* Trim opening punctuation at line heads when supported; keep autospace
    independent and leave ruby readings / code at their supplied spacing. */

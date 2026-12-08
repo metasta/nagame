@@ -28,11 +28,15 @@ html[data-source-mode="proposed"] cite {
   font-style: inherit;
 }
 
-/* An unframed figure's caption follows the image width, not the prose band. */
+/* A caption can exceed a narrow image symmetrically, without enlarging it. */
+html[data-source-mode="proposed"] { --source-caption-min-width: 18rem; }
 html[data-source-mode="proposed"] .post .media-block > figure.captioned-image {
   width: fit-content;
+  min-width: min(100%, var(--source-caption-min-width));
   max-width: 100%;
   margin-inline: auto;
+  grid-template: ". image ." auto "caption caption caption" auto /
+    minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr);
 }
 html[data-source-mode="proposed"] .post .media-block > figure.captioned-image > figcaption {
   contain: inline-size;

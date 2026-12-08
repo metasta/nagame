@@ -126,6 +126,7 @@ def build(source_root: Path, output: Path, font: str = 'Seiji') -> None:
     posts = []
     graphic = runtime.graphic(width=500,height=240)
     portrait = runtime.graphic(width=180,height=360)
+    thin = runtime.graphic(width=72,height=360)
     body_ids = []
     for case in cases:
         kind = case['kind']
@@ -133,7 +134,7 @@ def build(source_root: Path, output: Path, font: str = 'Seiji') -> None:
         ident = 'note-' + case['id']
         post.update({'PostID':ident, 'Permalink':'#post-' + ident, 'RelativePermalink':'#post-' + ident,
             'Title':case['label'] if kind == 'text' else '', 'PostSummary':case['label'],
-            'Body':runtime.Raw(case.get('body','').replace('{graphic}',graphic).replace('{portrait}',portrait)),
+            'Body':runtime.Raw(case.get('body','').replace('{graphic}',graphic).replace('{portrait}',portrait).replace('{thin}',thin)),
             'Caption':runtime.Raw(case.get('caption','')), 'Quote':runtime.Raw(case.get('quote','')),
             'Source':runtime.Raw(case.get('source','')), 'TagsAsClasses':'', '_tags':[],
             'ReplyCount':'0','ReblogCount':'0','LikeCount':'0','NoteCount':'0', 'Length':'short'})
@@ -196,9 +197,14 @@ def build(source_root: Path, output: Path, font: str = 'Seiji') -> None:
         'proposed_detection':'nonempty P whose significant text nodes are all descendants of SMALL; mixed ordinary text excluded',
         'proposed_note_class':'nagame-small-note','legacy_author_classes_not_guaranteed':True,
         'source_text_and_hrefs_unchanged':True,'preview_has_save_action':False,
+        'caption_width_policy':{'minimum':'18rem','available_width_cap':True,'unframed_only':True,'image_size_unchanged':True,
+            'probes':{'landscape':['figure-unframed-landscape','image-unframed-landscape','caption-figure'],
+                'portrait':['figure-unframed-portrait','image-unframed-portrait','caption-figure-portrait'],
+                'thin':['figure-unframed-thin','image-unframed-thin','caption-figure-thin','alt-figure-thin'],
+                'framed':['figure-framed','image-framed','caption-figure-framed']}},
         'expected_proposed_note_ids':sorted(['source-short','source-long','source-multiple-one',
             'source-multiple-two','source-multiple-three','normalized-link-one','normalized-link-two',
-            'source-figure','source-figure-portrait','source-figure-framed','source-caption-short','source-caption-long','plain-small'])}
+            'source-figure','source-figure-portrait','source-figure-thin','source-figure-framed','source-caption-short','source-caption-long','plain-small'])}
     (output/'cases.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     shutil.copy2(fixture_dir/'README.txt',output/'README.txt')
     shutil.copy2(fixture_dir/'proposal.css',output/'proposal.css')

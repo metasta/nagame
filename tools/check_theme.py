@@ -219,6 +219,12 @@ def source_issues(document: str, name: str) -> list[str]:
                 f"{name}:{line}:{column}: {match.group()} is stripped by Tumblr as a theme tag; "
                 "avoid Script= Unicode properties in inline scripts and verify the replacement in Tumblr"
             )
+        for match in re.finditer(r"\\[tn]", script.text):
+            line, column = script.position(match.start())
+            issues.append(
+                f"{name}:{line}:{column}: {match.group()} is decoded by Tumblr's preview; "
+                "use character codes for control whitespace in inline scripts"
+            )
         reported_lines = set()
         for match in NON_ASCII.finditer(script.text):
             line, column = script.position(match.start())

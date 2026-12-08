@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <!--
- nagame v2026.12.08-rc.5
+ nagame v2026.12.08-rc.6
     A vertical-writing theme for Tumblr
     Generated from src/ with python3 tools/build_theme.py
     https://github.com/metasta/nagame
@@ -271,6 +271,8 @@ rt, code, kbd, samp, pre { text-autospace: no-autospace; }
 }
 .typeset p { margin: 0; }
 .typeset p + p { margin-block-start: .75em; }
+.typeset p.nagame-prose-indent { text-indent: 1em; }
+.typeset p.nagame-prose-paragraph + p.nagame-prose-paragraph { margin-block-start: 0; }
 .typeset h1, .typeset h2, .typeset h3, .typeset h4, .typeset h5, .typeset h6 { margin: 0 0 0 1.9rem; padding-inline-start: 1em; line-height: 1.5; font-weight: 700; break-after: avoid; }
 .typeset h1, .typeset h2 { font-size: 1.4rem; }
 .typeset h3 { font-size: 1.15rem; }
@@ -488,7 +490,7 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
   line-height: 1.9;
 }
 
-/* Mark only headings originating in NPF Body; leave the post title alone. */
+/* Body headings are distinct from the legacy post title. */
 .typeset h1.npf-body-heading { font-size: 1.5rem; }
 .typeset h2.npf-body-heading { font-size: 1.25rem; }
 
@@ -515,11 +517,13 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
 
 /* A heading introduces the material on its left in vertical-rl. */
 .typeset .npf-body-heading {
+  margin: 0;
   margin-block-start: 1.9rem;
   margin-block-end: 0;
   padding-block-end: .75rem;
 }
-.typeset > .npf-body-heading:first-child { margin-block-start: 0; }
+.typeset > .npf-leading-heading:first-child,
+.typeset > :first-child .npf-leading-heading { margin-block-start: 0; }
 .typeset .npf-body-heading + :is(p, blockquote, ul, ol, div):not(.npf-inband):not(.npf-cursor) {
   margin-block-start: 0;
 }
@@ -1538,10 +1542,6 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
   document.querySelectorAll('.post a.read_more').forEach(link => {
     link.textContent = "\u3055\u3089\u306b\u8868\u793a";
   });
-  // The legacy Title field is marked in the template; style Body headings separately.
-  document.querySelectorAll('.post-content h1:not(.post-title), .post-content h2:not(.post-title)').forEach(heading => {
-    heading.classList.add('npf-body-heading');
-  });
   function npfReadMoreOnly(nodes) {
     const visible = nodes.filter(node => node.nodeType === Node.ELEMENT_NODE ? !node.matches('.answer-person[hidden]') : node.textContent.trim());
     if (visible.length !== 1 || visible[0].nodeType !== Node.ELEMENT_NODE) return false;
@@ -2226,6 +2226,51 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
     });
   }
   prepareJapaneseEmphasis(document);
+
+  // All six Body heading levels introduce the prose after them. The Title field
+  // and headings moved into media UI retain their own layout.
+  document.querySelectorAll('.post .typeset :is(h1,h2,h3,h4,h5,h6):not(.post-title)').forEach(heading => {
+    if (!heading.closest('.media-block,.speaker-inband-media,figcaption:not(.speaker-original-long-caption)')) {
+      heading.classList.add('npf-body-heading');
+    }
+  });
+  document.querySelectorAll('.post .typeset').forEach(text => {
+    let container = text;
+    while (container) {
+      const first = [...container.childNodes].find(node => node.nodeType === Node.ELEMENT_NODE ?
+        !node.matches('[hidden],script,style,link,meta,template,noscript') :
+        node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+      if (!first || first.nodeType !== Node.ELEMENT_NODE) break;
+      if (first.matches('.npf-body-heading')) {
+        first.classList.add('npf-leading-heading');
+        break;
+      }
+      container = first.matches('div,section,article,aside') ? first : null;
+    }
+  });
+  function prepareProseParagraphs(scope) {
+    const excluded = 'blockquote,li,pre,table,code,kbd,samp,button,textarea,[contenteditable],.npf_quote,.npf_chat,.npf_quirky,.source,.content-source,.read-more-flow,.reblog-author,.reblog-stream-author,.answer-person,.answer-question-text,.speaker-person,.speaker-original-short-caption,.reblog-short-caption-flow,.media-block,.speaker-inband-media,figure:not(.speaker-original-figure),figcaption:not(.speaker-original-long-caption),.nagame-preserve-paragraphs';
+    scope.querySelectorAll('.post .typeset p').forEach(paragraph => {
+      if (paragraph.closest(excluded) || paragraph.querySelector('br')) return;
+      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+      let text = '';
+      while (walker.nextNode()) {
+        if (!walker.currentNode.parentElement.closest('rt,rp,script,style,template')) text += walker.currentNode.data;
+      }
+      if (!text.trim()) return;
+      const style = getComputedStyle(paragraph);
+      if (paragraph.style.getPropertyValue('text-indent') || Number.parseFloat(style.textIndent) !== 0 ||
+          ['center','end','right'].includes(style.textAlign) || style.writingMode === 'horizontal-tb') return;
+      paragraph.classList.add('nagame-prose-paragraph');
+      // Formatting whitespace is ignored; authored visible spaces stay intact.
+      let start = 0;
+      while (start < text.length && [9,10,13,32].includes(text.charCodeAt(start))) start++;
+      if (![0x3000,0xa0].includes(text.charCodeAt(start))) {
+        paragraph.classList.add('nagame-prose-indent');
+      }
+    });
+  }
+  prepareProseParagraphs(document);
   let figureRevision = 0;
   let figureLayoutKey = '';
   function restoreFigureRows(part) {

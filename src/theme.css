@@ -216,6 +216,8 @@ rt, code, kbd, samp, pre { text-autospace: no-autospace; }
 }
 .typeset p { margin: 0; }
 .typeset p + p { margin-block-start: .75em; }
+.typeset p.nagame-prose-indent { text-indent: 1em; }
+.typeset p.nagame-prose-paragraph + p.nagame-prose-paragraph { margin-block-start: 0; }
 .typeset h1, .typeset h2, .typeset h3, .typeset h4, .typeset h5, .typeset h6 { margin: 0 0 0 1.9rem; padding-inline-start: 1em; line-height: 1.5; font-weight: 700; break-after: avoid; }
 .typeset h1, .typeset h2 { font-size: 1.4rem; }
 .typeset h3 { font-size: 1.15rem; }
@@ -433,7 +435,7 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
   line-height: 1.9;
 }
 
-/* Mark only headings originating in NPF Body; leave the post title alone. */
+/* Body headings are distinct from the legacy post title. */
 .typeset h1.npf-body-heading { font-size: 1.5rem; }
 .typeset h2.npf-body-heading { font-size: 1.25rem; }
 
@@ -460,11 +462,13 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
 
 /* A heading introduces the material on its left in vertical-rl. */
 .typeset .npf-body-heading {
+  margin: 0;
   margin-block-start: 1.9rem;
   margin-block-end: 0;
   padding-block-end: .75rem;
 }
-.typeset > .npf-body-heading:first-child { margin-block-start: 0; }
+.typeset > .npf-leading-heading:first-child,
+.typeset > :first-child .npf-leading-heading { margin-block-start: 0; }
 .typeset .npf-body-heading + :is(p, blockquote, ul, ol, div):not(.npf-inband):not(.npf-cursor) {
   margin-block-start: 0;
 }

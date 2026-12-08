@@ -377,10 +377,6 @@
   document.querySelectorAll('.post a.read_more').forEach(link => {
     link.textContent = "\u3055\u3089\u306b\u8868\u793a";
   });
-  // The legacy Title field is marked in the template; style Body headings separately.
-  document.querySelectorAll('.post-content h1:not(.post-title), .post-content h2:not(.post-title)').forEach(heading => {
-    heading.classList.add('npf-body-heading');
-  });
   function npfReadMoreOnly(nodes) {
     const visible = nodes.filter(node => node.nodeType === Node.ELEMENT_NODE ? !node.matches('.answer-person[hidden]') : node.textContent.trim());
     if (visible.length !== 1 || visible[0].nodeType !== Node.ELEMENT_NODE) return false;
@@ -1065,6 +1061,51 @@
     });
   }
   prepareJapaneseEmphasis(document);
+
+  // All six Body heading levels introduce the prose after them. The Title field
+  // and headings moved into media UI retain their own layout.
+  document.querySelectorAll('.post .typeset :is(h1,h2,h3,h4,h5,h6):not(.post-title)').forEach(heading => {
+    if (!heading.closest('.media-block,.speaker-inband-media,figcaption:not(.speaker-original-long-caption)')) {
+      heading.classList.add('npf-body-heading');
+    }
+  });
+  document.querySelectorAll('.post .typeset').forEach(text => {
+    let container = text;
+    while (container) {
+      const first = [...container.childNodes].find(node => node.nodeType === Node.ELEMENT_NODE ?
+        !node.matches('[hidden],script,style,link,meta,template,noscript') :
+        node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+      if (!first || first.nodeType !== Node.ELEMENT_NODE) break;
+      if (first.matches('.npf-body-heading')) {
+        first.classList.add('npf-leading-heading');
+        break;
+      }
+      container = first.matches('div,section,article,aside') ? first : null;
+    }
+  });
+  function prepareProseParagraphs(scope) {
+    const excluded = 'blockquote,li,pre,table,code,kbd,samp,button,textarea,[contenteditable],.npf_quote,.npf_chat,.npf_quirky,.source,.content-source,.read-more-flow,.reblog-author,.reblog-stream-author,.answer-person,.answer-question-text,.speaker-person,.speaker-original-short-caption,.reblog-short-caption-flow,.media-block,.speaker-inband-media,figure:not(.speaker-original-figure),figcaption:not(.speaker-original-long-caption),.nagame-preserve-paragraphs';
+    scope.querySelectorAll('.post .typeset p').forEach(paragraph => {
+      if (paragraph.closest(excluded) || paragraph.querySelector('br')) return;
+      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+      let text = '';
+      while (walker.nextNode()) {
+        if (!walker.currentNode.parentElement.closest('rt,rp,script,style,template')) text += walker.currentNode.data;
+      }
+      if (!text.trim()) return;
+      const style = getComputedStyle(paragraph);
+      if (paragraph.style.getPropertyValue('text-indent') || Number.parseFloat(style.textIndent) !== 0 ||
+          ['center','end','right'].includes(style.textAlign) || style.writingMode === 'horizontal-tb') return;
+      paragraph.classList.add('nagame-prose-paragraph');
+      // Formatting whitespace is ignored; authored visible spaces stay intact.
+      let start = 0;
+      while (start < text.length && [9,10,13,32].includes(text.charCodeAt(start))) start++;
+      if (![0x3000,0xa0].includes(text.charCodeAt(start))) {
+        paragraph.classList.add('nagame-prose-indent');
+      }
+    });
+  }
+  prepareProseParagraphs(document);
   let figureRevision = 0;
   let figureLayoutKey = '';
   function restoreFigureRows(part) {

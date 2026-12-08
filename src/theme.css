@@ -206,6 +206,14 @@ rt, code, kbd, samp, pre { text-autospace: no-autospace; }
     text-decoration-line: overline;
   }
 }
+/* Generated only for Japanese runs inside the author's i/em markup. */
+@supports (text-emphasis: filled sesame) and (text-emphasis-position: over right) {
+  .typeset .nagame-japanese-emphasis {
+    font-style: normal;
+    text-emphasis: filled sesame;
+    text-emphasis-position: over right;
+  }
+}
 .typeset p { margin: 0; }
 .typeset p + p { margin-block-start: .75em; }
 .typeset h1, .typeset h2, .typeset h3, .typeset h4, .typeset h5, .typeset h6 { margin: 0 0 0 1.9rem; padding-inline-start: 1em; line-height: 1.5; font-weight: 700; break-after: avoid; }

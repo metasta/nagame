@@ -56,6 +56,34 @@ python3 tools/autospace_preview.py --output-dir preview/autospace
 
 5書体の各ページに10条件を表示し、`normal`と`no-autospace`を切り替えられます。元の文字列は`cases.json`、境界の計測用要素は`alpha-before`・`alpha-latin`・`alpha-after`などのIDで参照できます。短い計測例は均等配置を解除して空き量を測り、長文の例だけ本番と同じ段組みを維持します。公開テーマと投稿は変更しません。
 
+## 約物詰めの比較
+
+句読点・括弧の約物詰めは比較試作にとどめ、本番の指定は変更していません。Chromiumでは既定の`normal`による隣接約物の調整があり、同じ値の明示だけでは改善になりません。Safariでは対応しておらず、[WebKit公式の状況表](https://webkit.org/css-status/)でも`normal`・`trim-start`などは未実装とされています（2026年12月8日確認）。
+
+```sh
+python3 tools/punctuation_preview.py --output-dir preview/punctuation
+```
+
+`normal`・`trim-start`・`space-all`の違いを、5書体の縦組みで比較します。値の認識と実際の字形・送り量の変化は別に確認します。処理はフォントにも依存するため、`@supports`の成立だけでは採用を判断しません。`vpal`による全体の比例詰めは文脈に応じた約物詰めの代替にしません。値の定義は[CSS Text Level 4](https://www.w3.org/TR/css-text-4/#text-spacing-trim-property)、対応状況とフォント依存は[W3Cの解説](https://www.w3.org/International/articles/styling/inline-space.en)を参照してください。
+
+## 和文に限定した傍点
+
+`prepareJapaneseEmphasis`は、本文の整理と短いキャプションの分類を終えたあと、最初のレイアウト計測前に実行します。本文の`.typeset`内で`i`・`em`に含まれるTextノードを調べ、仮名・漢字などの和文の連続部分だけを生成用の`span`で包みます。親の`i`・`em`は残すため、文章の意味と欧文の斜体を保てます。[TumblrのNPF仕様](https://github.com/tumblr/docs/blob/master/npf-spec.md#inline-formatting-within-a-text-block)では通常の斜体は`i`に出力されます。
+
+文字種はUnicodeの`Script_Extensions`（Han・Hiragana・Katakana）で判定し、言語属性だけでは分けません。日本語固有の句読点もこの判定に含まれますが、半角・全角の英数字とASCII由来の全角記号は元の斜体を保ちます。漢数字は和文として扱います。`Intl.Segmenter`の書記素単位で分割するため、結合文字や異体字セレクターはその親文字と同じ部分に残します。Textノードの範囲内だけで処理し、文字列・リンク・ルビの要素構造は書き換えません。
+
+生成した`.nagame-japanese-emphasis`には、`font-style: normal`、`text-emphasis: filled sesame`、`text-emphasis-position: over right`を指定します。これはテーマ内部の表示用クラスで、投稿者が入力するための指定ではありません。太字は変更せず、馬酔木の合成太字禁止も保ちます。位置とルビの扱いは[CSS Text Decoration](https://www.w3.org/TR/css-text-decor-3/#emphasis-marks)に従い、印刷時に本文が横組みへ変わる場合は上側へ傍点を表示します。
+
+ルビの読み・コード類・スクリプト・テンプレート・SVG・数式・入力操作部・図版や媒体の内部・横組みの短いキャプションは、その子孫も除外します。本文扱いの長い元画像キャプション（`.speaker-original-long-caption`）は対象に含めます。生成した傍点の範囲も除外し、入れ子の強調や再実行で二重に包まないようにします。CSSの傍点指定または`Intl.Segmenter`に未対応の場合は変換せず、元の斜体を保ちます。JavaScriptが無効な場合も変換しません。
+
+`em`は文章の意味としての強調を表し、class付きの`span`は表示を指定するための要素です。比較試作にあった`.nagame-emphasis`の手動指定は本番には設けません。通常の投稿は斜体操作、HTMLで意味としての強調を記す場合は`em`で指定できます。[HTMLの`em`の定義](https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-em-element)を参照してください。
+
+```sh
+python3 tools/emphasis_preview.py --output-dir preview/emphasis
+```
+
+比較見本では、5書体ごとに`current`（元の太字・斜体）と`japanese`（和文だけ傍点）を切り替えます。本番と同じ文字種判定を使い、和欧混在、結合文字・異体字、入れ子、ルビ、リンク、コードと短いキャプションの除外を確認します。比較の切替は生成用クラスのCSSを変えるだけで、公開テーマや投稿の保存操作は行いません。
+
 ## 検査の分担
 
 `check_theme.py`は、生成物の一致、Tumblrブロックとスクリプト、37投稿・11ページの本文とリンク、質問・回答・リブログ・投票・NPFリストの入力保持を確認します。配色切替の実スクリプトはNode.jsのVMで実行し、保存値・保存拒否・別タブからの変更を含む動作を検査します。これはブラウザでのCSS描画の代用にはなりません。

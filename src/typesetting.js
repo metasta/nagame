@@ -978,6 +978,52 @@
     flow.classList.add('reblog-short-caption-flow');
     shortCaptions.push(text);
   });
+  // Retain i/em semantics and Latin italics; only Japanese grapheme runs
+  // receive marks. Do this after short-caption classification, before layout.
+  function prepareJapaneseEmphasis(scope) {
+    if (typeof Intl.Segmenter !== 'function' ||
+        !CSS.supports('text-emphasis', 'filled sesame') ||
+        !CSS.supports('text-emphasis-position', 'over right')) return;
+    const segmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' });
+    const japanese = /^[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}]/u;
+    const excluded = 'rt, rp, code, kbd, samp, pre, script, style, template, noscript, svg, math, textarea, button, figure:not(.speaker-original-figure), figcaption:not(.speaker-original-long-caption), .media-block, .speaker-inband-media, .reblog-short-caption-flow, .speaker-original-short-caption, .nagame-japanese-emphasis';
+    scope.querySelectorAll('.typeset').forEach(text => {
+      const nodes = [];
+      const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const parent = node.parentElement;
+          return parent.closest('em, i') && !parent.closest(excluded)
+            ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+      });
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(node => {
+        const fragment = document.createDocumentFragment();
+        let run = '';
+        let marked = false;
+        let changed = false;
+        function flush() {
+          if (!run) return;
+          if (marked) {
+            const span = document.createElement('span');
+            span.className = 'nagame-japanese-emphasis';
+            span.textContent = run;
+            fragment.append(span);
+            changed = true;
+          } else fragment.append(document.createTextNode(run));
+          run = '';
+        }
+        for (const part of segmenter.segment(node.data)) {
+          const next = japanese.test(part.segment);
+          if (next !== marked) { flush(); marked = next; }
+          run += part.segment;
+        }
+        flush();
+        if (changed) node.replaceWith(fragment);
+      });
+    });
+  }
+  prepareJapaneseEmphasis(document);
   let figureRevision = 0;
   let figureLayoutKey = '';
   function restoreFigureRows(part) {

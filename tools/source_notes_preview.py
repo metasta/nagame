@@ -98,6 +98,7 @@ def controls(runtime, font: str, cases: list[dict]) -> str:
         '出典の自動推定はしません。本文の途中の small は従来通りです。</p>'
         '<p>source クラスと cite は、今回のTumblr下書き保存では残りませんでした。'
         'small とリンクは保持されました。class と cite の例は互換性確認用です。</p>'
+        '<p>提案では cite 独自の斜体を解除し、親要素の書式を継承します。外側の em などの強調は保ちます。</p>'
         '<p>このページには、テーマや投稿を保存・更新・公開する機能はありません。'
         '<a href="README.txt">条件と注意点</a>／<a href="cases.json">比較条件</a></p><ol>' + menu + '</ol></aside>')
 
@@ -106,6 +107,11 @@ def build(source_root: Path, output: Path, font: str = 'Seiji') -> None:
     runtime = load_runtime(source_root)
     fixture_dir = source_root/'tools/fixtures/source-notes'
     cases = json.loads((fixture_dir/'cases.json').read_text(encoding='utf-8'))
+    plain_case = next(case for case in cases if case['id'] == 'plain')
+    plain_case['body'] += (
+        '<p id="plain-cite-em-latin"><em id="em-cite-latin"><cite id="cite-em-latin">A Record of Gardens</cite></em></p>'
+        '<p id="plain-cite-em-japanese"><em id="em-cite-japanese">『<cite id="cite-em-japanese">庭と茶室の記録</cite>』</em></p>')
+    plain_case['description'] += ' em 内の cite は外側の強調を継承。'
     if len({case['id'] for case in cases}) != len(cases):
         raise ValueError('Duplicate case ID')
     theme = (source_root/'nagame-theme.html').read_text(encoding='utf-8')
@@ -119,6 +125,7 @@ def build(source_root: Path, output: Path, font: str = 'Seiji') -> None:
     bases = {kind:next(post for post in fixtures if post['_type'] == kind) for kind in ['text','photo','quote']}
     posts = []
     graphic = runtime.graphic(width=500,height=240)
+    portrait = runtime.graphic(width=180,height=360)
     body_ids = []
     for case in cases:
         kind = case['kind']
@@ -126,7 +133,7 @@ def build(source_root: Path, output: Path, font: str = 'Seiji') -> None:
         ident = 'note-' + case['id']
         post.update({'PostID':ident, 'Permalink':'#post-' + ident, 'RelativePermalink':'#post-' + ident,
             'Title':case['label'] if kind == 'text' else '', 'PostSummary':case['label'],
-            'Body':runtime.Raw(case.get('body','').replace('{graphic}',graphic)),
+            'Body':runtime.Raw(case.get('body','').replace('{graphic}',graphic).replace('{portrait}',portrait)),
             'Caption':runtime.Raw(case.get('caption','')), 'Quote':runtime.Raw(case.get('quote','')),
             'Source':runtime.Raw(case.get('source','')), 'TagsAsClasses':'', '_tags':[],
             'ReplyCount':'0','ReblogCount':'0','LikeCount':'0','NoteCount':'0', 'Length':'short'})
@@ -191,7 +198,7 @@ def build(source_root: Path, output: Path, font: str = 'Seiji') -> None:
         'source_text_and_hrefs_unchanged':True,'preview_has_save_action':False,
         'expected_proposed_note_ids':sorted(['source-short','source-long','source-multiple-one',
             'source-multiple-two','source-multiple-three','normalized-link-one','normalized-link-two',
-            'source-figure','source-caption-short','source-caption-long','plain-small'])}
+            'source-figure','source-figure-portrait','source-figure-framed','source-caption-short','source-caption-long','plain-small'])}
     (output/'cases.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     shutil.copy2(fixture_dir/'README.txt',output/'README.txt')
     shutil.copy2(fixture_dir/'proposal.css',output/'proposal.css')

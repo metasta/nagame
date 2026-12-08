@@ -23,8 +23,17 @@ html[data-source-mode="proposed"] :is(.typeset, .post-caption, figcaption) :is(.
 html[data-source-mode="proposed"] figcaption.source small {
   font-size: inherit;
 }
-/* A work title keeps its meaning without forcing a slanted Japanese face. */
-html[data-source-mode="proposed"] :is(.typeset, .post-caption, figcaption) :is(.source, .nagame-small-note) cite,
-html[data-source-mode="proposed"] figcaption.source cite {
-  font-style: normal;
+/* CITE supplies a title's meaning; outer explicit emphasis remains inherited. */
+html[data-source-mode="proposed"] cite {
+  font-style: inherit;
+}
+
+/* An unframed figure's caption follows the image width, not the prose band. */
+html[data-source-mode="proposed"] .post .media-block > figure.captioned-image {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+html[data-source-mode="proposed"] .post .media-block > figure.captioned-image > figcaption {
+  contain: inline-size;
 }

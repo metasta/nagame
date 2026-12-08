@@ -51,9 +51,23 @@
     "id": "figure",
     "label": "図版の注記",
     "kind": "text",
-    "description": "figcaption 内の小さい注記。図版は色面。",
+    "description": "枠なしの横長図版。提案では説明と出典を図の左端から組みます。",
     "body": "<figure class=\"tmblr-full\"><img src=\"{graphic}\" width=\"500\" height=\"240\" alt=\"表示確認用の色面\"><figcaption id=\"caption-figure\"><p>色面による図版見本。</p><p id=\"source-figure\"><small>図版：『庭の色彩記録』第12図。資料番号B03。<a href=\"https://example.invalid/image/B03\">図版目録</a>。</small></p></figcaption></figure><p id=\"body-figure\">本段落は出典の表示を確認するための短文です。本文と注記の区別、文字の大きさ、リンクの位置を比較します。</p>",
     "author_markup": "p > small; links retained"
+  },
+  {
+    "id": "figure-portrait",
+    "label": "枠なしの縦長図版",
+    "kind": "text",
+    "description": "細い図版と長い横組の注記。提案では図の幅を注記の幅とします。",
+    "body": "<figure class=\"tmblr-full\"><img src=\"{portrait}\" width=\"180\" height=\"360\" alt=\"表示確認用の縦長の色面\"><figcaption><p id=\"source-figure-portrait\"><small>図版は表示確認用の色面です。細い図版の下でも注記が段全体へ広がらず、図の幅に収まることを確認します。<a href=\"https://example.invalid/image/portrait\">資料目録</a>。</small></p></figcaption></figure><p>本段落は図版と出典の表示を確認するための短文です。</p>"
+  },
+  {
+    "id": "figure-framed",
+    "label": "枠付きのNPF図版",
+    "kind": "text",
+    "description": "保存された画像行を持つ図版。枠のある既存の配置を保ちます。",
+    "body": "<div class=\"npf_row\"><div class=\"npf_col\"><figure class=\"tmblr-full\"><img src=\"{graphic}\" width=\"500\" height=\"240\" alt=\"表示確認用の色面\"><figcaption><p id=\"source-figure-framed\"><small>図版：『庭の色彩記録』第12図。<a href=\"https://example.invalid/image/framed\">資料目録</a>。</small></p></figcaption></figure></div></div><p>本段落は図版と出典の表示を確認するための短文です。</p>"
   },
   {
     "id": "caption-short",

@@ -1176,8 +1176,25 @@
       container = first.matches('div,section,article,aside') ? first : null;
     }
   });
+  // Classify only an explicitly small whole paragraph; never infer a source
+  // from its wording. Original elements, text, breaks and links stay intact.
+  function prepareSmallNotes(scope) {
+    scope.querySelectorAll('.post-content p, .post-caption p').forEach(paragraph => {
+      if (paragraph.closest('.source, .nagame-small-note, pre, code, kbd, samp, script, style, template, noscript') ||
+          !paragraph.querySelector('small') || !paragraph.textContent.trim() ||
+          paragraph.querySelector('img, picture, audio, video, iframe, embed, object, svg, math, input, button, textarea, select')) return;
+      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        if (!walker.currentNode.data.trim()) continue;
+        const small = walker.currentNode.parentElement.closest('small');
+        if (!small || !paragraph.contains(small)) return;
+      }
+      paragraph.classList.add('nagame-small-note');
+    });
+  }
+  prepareSmallNotes(document);
   function prepareProseParagraphs(scope) {
-    const excluded = 'blockquote,li,pre,table,code,kbd,samp,button,textarea,[contenteditable],.npf_quote,.npf_chat,.npf_quirky,.source,.content-source,.read-more-flow,.reblog-author,.reblog-stream-author,.answer-person,.answer-question-text,.speaker-person,.speaker-original-short-caption,.reblog-short-caption-flow,.media-block,.speaker-inband-media,figure:not(.speaker-original-figure),figcaption:not(.speaker-original-long-caption),.nagame-preserve-paragraphs';
+    const excluded = 'blockquote,li,pre,table,code,kbd,samp,button,textarea,[contenteditable],.npf_quote,.npf_chat,.npf_quirky,.source,.content-source,.nagame-small-note,.read-more-flow,.reblog-author,.reblog-stream-author,.answer-person,.answer-question-text,.speaker-person,.speaker-original-short-caption,.reblog-short-caption-flow,.media-block,.speaker-inband-media,figure:not(.speaker-original-figure),figcaption:not(.speaker-original-long-caption),.nagame-preserve-paragraphs';
     scope.querySelectorAll('.post .typeset p').forEach(paragraph => {
       if (paragraph.closest(excluded) || paragraph.querySelector('br')) return;
       const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);

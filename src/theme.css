@@ -883,4 +883,50 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
  .post .typeset .speaker-inband-media { width:auto!important; height:auto; max-width:100%; margin:1em 0; }
 }
 
+/* nagame:source-notes:start */
+/* Full-SMALL paragraphs are small notes; their wording is not interpreted. */
+.typeset :is(.source, .nagame-small-note) {
+  font-size: .8125rem;
+  line-height: 1.8;
+  text-indent: 0;
+}
+.typeset .nagame-small-note {
+  margin-block-start: 1.9rem;
+  text-align: end;
+}
+.typeset .nagame-small-note + .nagame-small-note {
+  margin-block-start: .6em;
+}
+.typeset .source p {
+  margin: 0;
+  text-indent: 0;
+}
+.typeset .source p + p {
+  margin-block-start: .6em;
+}
+/* Source text already has a small reading size; do not shrink it twice. */
+:is(.typeset, .post-caption, figcaption) :is(.source, .nagame-small-note) small,
+figcaption.source small {
+  font-size: inherit;
+}
+/* CITE supplies a title's meaning; outer explicit emphasis remains inherited. */
+cite {
+  font-style: inherit;
+}
+
+/* A caption can exceed a narrow image symmetrically, without enlarging it. */
+:root { --source-caption-min-width: 18rem; }
+.post .media-block > figure.captioned-image {
+  width: fit-content;
+  min-width: min(100%, var(--source-caption-min-width));
+  max-width: 100%;
+  margin-inline: auto;
+  grid-template: ". image ." auto "caption caption caption" auto /
+    minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr);
+}
+.post .media-block > figure.captioned-image > figcaption {
+  contain: inline-size;
+}
+/* nagame:source-notes:end */
+
 {CustomCSS}

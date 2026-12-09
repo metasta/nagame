@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Preview small source notes through the unchanged production Nagame runtime.
+"""Compare the adopted source-note implementation with its prior behavior.
 
-Only fixture CSS and a preview-only full-SMALL paragraph detector are added.
-No production source is patched. Mode changes reload before initial layout.
+The adopted mode uses production CSS and classification. The baseline disables
+only that isolated layer. No independent note detector or proposal CSS is used.
+Mode changes reload before initial layout.
 """
 from __future__ import annotations
 
@@ -25,24 +26,7 @@ INIT = '''<script>
   document.documentElement.dataset.sourceMode = mode === 'current' ? 'current' : 'proposed';
 })();
 </script>'''
-NOTE_SCRIPT = '''<script>
-(() => {
-  'use strict';
-  if (document.documentElement.dataset.sourceMode !== 'proposed') return;
-  document.querySelectorAll('.post-content p, .post-caption p').forEach(paragraph => {
-    if (paragraph.closest('.source, pre, code, kbd, samp, script, style, template, noscript') ||
-        !paragraph.querySelector('small') || !paragraph.textContent.trim() ||
-        paragraph.querySelector('img, picture, audio, video, iframe, embed, object, svg, math, input, button, textarea, select')) return;
-    const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
-    while (walker.nextNode()) {
-      if (!walker.currentNode.data.trim()) continue;
-      const small = walker.currentNode.parentElement.closest('small');
-      if (!small || !paragraph.contains(small)) return;
-    }
-    paragraph.classList.add('nagame-small-note');
-  });
-})();
-</script>'''
+ADOPTED_STYLE_SCRIPT = '<script>if(document.documentElement.dataset.sourceMode!=="current")document.getElementById("source-notes-adopted-style").media="all";</script>'
 CONTROL_SCRIPT = '''<script>
 (() => {
   const mode = document.documentElement.dataset.sourceMode;
@@ -54,7 +38,7 @@ CONTROL_SCRIPT = '''<script>
   document.querySelectorAll('[data-source-mode-link]').forEach(link => {
     if (link.dataset.sourceModeLink === mode) link.setAttribute('aria-current', 'page');
   });
-  document.getElementById('source-mode-name').textContent = mode === 'current' ? '\u73fe\u884c' : '\u63d0\u6848';
+  document.getElementById('source-mode-name').textContent = mode === 'current' ? '\u63a1\u7528\u524d' : '\u63a1\u7528\u7248';
 })();
 </script>'''
 CONTROL_SCRIPT = CONTROL_SCRIPT.encode('ascii', 'backslashreplace').decode('ascii')
@@ -88,17 +72,17 @@ def controls(runtime, font: str, cases: list[dict]) -> str:
         for name, filename in PAGES.items())
     menu = ''.join('<li><a href="#post-note-' + case['id'] + '">' + escape(case['label']) + '</a></li>' for case in cases)
     return ('<aside class="source-audit shell"><h1>長雨：小さい注記と出典</h1>'
-        '<nav aria-label="表示の比較"><a data-source-mode-link="current" href="?sources=current">現行</a>'
-        '<a data-source-mode-link="proposed" href="?sources=proposed">提案</a></nav>'
-        '<p>現在の表示：<span id="source-mode-name">提案</span></p>'
+        '<nav aria-label="表示の比較"><a data-source-mode-link="current" href="?sources=current">採用前</a>'
+        '<a data-source-mode-link="proposed" href="?sources=proposed">採用版</a></nav>'
+        '<p>現在の表示：<span id="source-mode-name">採用版</span></p>'
         '<nav aria-label="書体の比較">' + fonts + '</nav>'
         '<p>書名・著者名・刊行事項・資料番号は、すべて表示確認用の架空データです。'
         '本文も仮の短文です。実作品の引用はありません。図版は色面です。</p>'
-        '<p>提案では、段落全体が small の場合だけ小さい注記として表示します。'
+        '<p>採用版では、段落全体が small の場合だけ小さい注記として表示します。'
         '出典の自動推定はしません。本文の途中の small は従来通りです。</p>'
         '<p>source クラスと cite は、今回のTumblr下書き保存では残りませんでした。'
         'small とリンクは保持されました。class と cite の例は互換性確認用です。</p>'
-        '<p>提案では cite 独自の斜体を解除し、親要素の書式を継承します。外側の em などの強調は保ちます。</p>'
+        '<p>採用版では cite 独自の斜体を解除し、親要素の書式を継承します。外側の em などの強調は保ちます。</p>'
         '<p>このページには、テーマや投稿を保存・更新・公開する機能はありません。'
         '<a href="README.txt">条件と注意点</a>／<a href="cases.json">比較条件</a></p><ol>' + menu + '</ol></aside>')
 
@@ -117,6 +101,15 @@ def build(source_root: Path, output: Path, font: str = 'Seiji') -> None:
     theme = (source_root/'nagame-theme.html').read_text(encoding='utf-8')
     if not theme.endswith('\n'):
         raise ValueError('Unexpected production theme')
+    match = re.search(r'/\* nagame:source-notes:start \*/(.*?)/\* nagame:source-notes:end \*/', theme, re.S)
+    if not match:
+        raise ValueError('Build the production theme with adopted source-note styles first')
+    adopted_css = match.group(1)
+    theme = theme[:match.start()] + theme[match.end():]
+    note_call = '  prepareSmallNotes(document);'
+    if theme.count(note_call) != 1:
+        raise ValueError('Expected one production source-note classification call')
+    theme = theme.replace(note_call, '  if (document.documentElement.dataset.sourceMode !== "current") prepareSmallNotes(document);')
     settings = runtime.MetaSettings()
     settings.feed(theme)
     stacks = runtime.font_stacks(settings)
@@ -153,7 +146,6 @@ def build(source_root: Path, output: Path, font: str = 'Seiji') -> None:
     if len(set(body_ids)) != len(body_ids):
         raise ValueError('Duplicate fixture probe ID')
     output.mkdir(parents=True,exist_ok=True)
-    proposal = (fixture_dir/'proposal.css').read_text(encoding='utf-8')
     for current_font, filename in PAGES.items():
         context = dict(settings.defaults)
         context.update({'select:Font':runtime.Raw(stacks[current_font]), 'select:LineLength':'26rem',
@@ -176,7 +168,8 @@ def build(source_root: Path, output: Path, font: str = 'Seiji') -> None:
         page = page.replace('<html ', '<html data-source-mode="proposed" ', 1)
         page = page.replace('<head>', '<head>' + INIT, 1)
         page = page.replace('nagame-color-mode', 'nagame-source-notes-' + current_font)
-        page = page.replace('</head>', '<style>' + runtime.NPF_DEFAULT_CSS + '</style><style>' + PREVIEW_CSS + proposal + '</style></head>', 1)
+        page = page.replace('</head>', '<style>' + runtime.NPF_DEFAULT_CSS + '</style><style>' + PREVIEW_CSS + '</style>'
+            '<style id="source-notes-adopted-style" media="not all">' + adopted_css + '</style>' + ADOPTED_STYLE_SCRIPT + '</head>', 1)
         page = page.replace('<nav class="site-nav shell"', controls(runtime,current_font,cases) + '<nav class="site-nav shell"', 1)
         for case in cases:
             needle = '<article id="post-note-' + case['id'] + '"'
@@ -184,10 +177,6 @@ def build(source_root: Path, output: Path, font: str = 'Seiji') -> None:
             if page.count(needle) != 1:
                 raise ValueError('Missing article ' + case['id'])
             page = page.replace(needle, intro + '<article data-source-case="' + case['id'] + '" id="post-note-' + case['id'] + '"', 1)
-        runtime_offset = page.rfind('<script>')
-        if runtime_offset < 0:
-            raise ValueError('Missing production runtime script')
-        page = page[:runtime_offset] + NOTE_SCRIPT + page[runtime_offset:]
         page = page.replace('</body>', CONTROL_SCRIPT + '</body>', 1)
         (output/filename).write_text(page,encoding='utf-8')
         if current_font == font:
@@ -197,6 +186,8 @@ def build(source_root: Path, output: Path, font: str = 'Seiji') -> None:
         'proposed_detection':'nonempty P whose significant text nodes are all descendants of SMALL; mixed ordinary text excluded',
         'proposed_note_class':'nagame-small-note','legacy_author_classes_not_guaranteed':True,
         'source_text_and_hrefs_unchanged':True,'preview_has_save_action':False,
+        'uses_production_note_processing':True,'baseline_disables_adopted_layer':True,
+        'mode_labels':{'current':'採用前','proposed':'採用版'},
         'caption_width_policy':{'minimum':'18rem','available_width_cap':True,'unframed_only':True,'image_size_unchanged':True,
             'probes':{'landscape':['figure-unframed-landscape','image-unframed-landscape','caption-figure'],
                 'portrait':['figure-unframed-portrait','image-unframed-portrait','caption-figure-portrait'],
@@ -209,7 +200,7 @@ def build(source_root: Path, output: Path, font: str = 'Seiji') -> None:
     shutil.copy2(fixture_dir/'README.txt',output/'README.txt')
     shutil.copy2(fixture_dir/'proposal.css',output/'proposal.css')
     shutil.copy2(source_root/'LICENSE.txt',output/'LICENSE.txt')
-    print(f'PASS: {len(cases)} cases; four font pages + selected index; production runtime unchanged')
+    print(f'PASS: {len(cases)} cases; four font pages + selected index; adopted production note processing; baseline disables adopted layer')
     print(output/'index.html')
 
 

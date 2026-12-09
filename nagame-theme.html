@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <!--
- nagame v2026.12.09-rc.2
+ nagame v2026.12.09-rc.3
     A vertical-writing theme for Tumblr
     Generated from src/ with python3 tools/build_theme.py
     https://github.com/metasta/nagame
@@ -937,6 +937,52 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
 @media print {
  .post .typeset .speaker-inband-media { width:auto!important; height:auto; max-width:100%; margin:1em 0; }
 }
+
+/* nagame:source-notes:start */
+/* Full-SMALL paragraphs are small notes; their wording is not interpreted. */
+.typeset :is(.source, .nagame-small-note) {
+  font-size: .8125rem;
+  line-height: 1.8;
+  text-indent: 0;
+}
+.typeset .nagame-small-note {
+  margin-block-start: 1.9rem;
+  text-align: end;
+}
+.typeset .nagame-small-note + .nagame-small-note {
+  margin-block-start: .6em;
+}
+.typeset .source p {
+  margin: 0;
+  text-indent: 0;
+}
+.typeset .source p + p {
+  margin-block-start: .6em;
+}
+/* Source text already has a small reading size; do not shrink it twice. */
+:is(.typeset, .post-caption, figcaption) :is(.source, .nagame-small-note) small,
+figcaption.source small {
+  font-size: inherit;
+}
+/* CITE supplies a title's meaning; outer explicit emphasis remains inherited. */
+cite {
+  font-style: inherit;
+}
+
+/* A caption can exceed a narrow image symmetrically, without enlarging it. */
+:root { --source-caption-min-width: 18rem; }
+.post .media-block > figure.captioned-image {
+  width: fit-content;
+  min-width: min(100%, var(--source-caption-min-width));
+  max-width: 100%;
+  margin-inline: auto;
+  grid-template: ". image ." auto "caption caption caption" auto /
+    minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr);
+}
+.post .media-block > figure.captioned-image > figcaption {
+  contain: inline-size;
+}
+/* nagame:source-notes:end */
 
 {CustomCSS}
 </style>
@@ -2324,8 +2370,25 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
       container = first.matches('div,section,article,aside') ? first : null;
     }
   });
+  // Classify only an explicitly small whole paragraph; never infer a source
+  // from its wording. Original elements, text, breaks and links stay intact.
+  function prepareSmallNotes(scope) {
+    scope.querySelectorAll('.post-content p, .post-caption p').forEach(paragraph => {
+      if (paragraph.closest('.source, .nagame-small-note, pre, code, kbd, samp, script, style, template, noscript') ||
+          !paragraph.querySelector('small') || !paragraph.textContent.trim() ||
+          paragraph.querySelector('img, picture, audio, video, iframe, embed, object, svg, math, input, button, textarea, select')) return;
+      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        if (!walker.currentNode.data.trim()) continue;
+        const small = walker.currentNode.parentElement.closest('small');
+        if (!small || !paragraph.contains(small)) return;
+      }
+      paragraph.classList.add('nagame-small-note');
+    });
+  }
+  prepareSmallNotes(document);
   function prepareProseParagraphs(scope) {
-    const excluded = 'blockquote,li,pre,table,code,kbd,samp,button,textarea,[contenteditable],.npf_quote,.npf_chat,.npf_quirky,.source,.content-source,.read-more-flow,.reblog-author,.reblog-stream-author,.answer-person,.answer-question-text,.speaker-person,.speaker-original-short-caption,.reblog-short-caption-flow,.media-block,.speaker-inband-media,figure:not(.speaker-original-figure),figcaption:not(.speaker-original-long-caption),.nagame-preserve-paragraphs';
+    const excluded = 'blockquote,li,pre,table,code,kbd,samp,button,textarea,[contenteditable],.npf_quote,.npf_chat,.npf_quirky,.source,.content-source,.nagame-small-note,.read-more-flow,.reblog-author,.reblog-stream-author,.answer-person,.answer-question-text,.speaker-person,.speaker-original-short-caption,.reblog-short-caption-flow,.media-block,.speaker-inband-media,figure:not(.speaker-original-figure),figcaption:not(.speaker-original-long-caption),.nagame-preserve-paragraphs';
     scope.querySelectorAll('.post .typeset p').forEach(paragraph => {
       if (paragraph.closest(excluded) || paragraph.querySelector('br')) return;
       const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);

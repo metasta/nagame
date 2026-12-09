@@ -1,7 +1,5 @@
 'use strict';
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
 const vm = require('node:vm');
 
 // Minimal DOM doubles exercise node creation and identity. Browser layout and
@@ -36,11 +34,12 @@ class Element {
   }
 }
 class Document {
-  constructor() { this.created = []; }
+  constructor() { this.created = []; this.walkers = 0; }
   createTextNode(text) { return new Text(text, this); }
   createElement(tag) { this.created.push(tag); return new Element(tag, this); }
   createDocumentFragment() { return new Element('#fragment', this); }
   createTreeWalker(root, _what, filter) {
+    this.walkers += 1;
     const nodes = [];
     const walk = node => node.children.forEach(child => { if (child.nodeType === 3) { if (filter.acceptNode(child) === 1) nodes.push(child); } else walk(child); });
     walk(root); let index = 0; return { nextNode: () => nodes[index++] || null };
@@ -48,12 +47,13 @@ class Document {
 }
 const context = { NodeFilter: { SHOW_TEXT: 4, FILTER_ACCEPT: 1, FILTER_REJECT: 2 } };
 vm.createContext(context);
-vm.runInContext(fs.readFileSync(path.join(__dirname, 'aozora-ruby.js'), 'utf8'), context);
-const { parseNotation, convert } = context.NagameAozoraRubyPreview;
+const { productionCode } = require('./aozora-ruby.js');
+vm.runInContext(productionCode() + '\nglobalThis.productionRubyTest = aozoraRuby;', context);
+const { parseNotation, convert } = context.productionRubyTest;
 const plain = value => JSON.parse(JSON.stringify(value));
 assert.deepEqual(plain(parseNotation('前｜山《やま》と｜HTML《エイチティーエムエル》後')), ['前', { base: '山', reading: 'やま' }, 'と', { base: 'HTML', reading: 'エイチティーエムエル' }, '後']);
 assert.deepEqual(plain(parseNotation('｜春ABC《はるエービーシー》')), [{ base: '春ABC', reading: 'はるエービーシー' }]);
-for (const value of ['作品《題》', '｜山《', '｜山', '｜《やま》', '｜山《》', '｜外《｜花《はな》》', '｜外｜花《はな》', '｜山《やま》》', '｜山\n《やま》', '｜山《や\nま》', '｜山《やま》と｜花《']) assert.equal(parseNotation(value), null, value);
+for (const value of ['作品《題》', '｜山《', '｜山', '｜《やま》', '｜山《》', '｜外《｜花《はな》》', '｜外｜花《はな》', '｜山《やま》》', '｜山\n《やま》', '｜山《や\nま》', '｜山\r《やま》', '｜山《や\rま》', '｜山\r\n《やま》', '｜山《やま》と｜花《']) assert.equal(parseNotation(value), null, value);
 const document = new Document();
 const text = value => document.createTextNode(value);
 const element = (tag, children = [], attrs = {}) => { const result = new Element(tag, document, attrs); result.append(...children); return result; };
@@ -93,4 +93,8 @@ assert.equal(convert(invalidRoot).converted, 0);
 assert.equal(serial(invalidRoot), invalidBefore);
 const nestedSkip = element('pre', [element('p', [text('｜山《やま》')])]);
 assert.equal(convert(nestedSkip).converted, 0);
-console.log('PASS: explicit grammar; incomplete/empty/nested/boundary rejection; links and protected-node identity; text-only HTML; idempotence');
+const plainParagraph = element('p', [text('作品《題》はそのまま。')]);
+const walkersBefore = document.walkers;
+assert.equal(convert(plainParagraph).converted, 0);
+assert.equal(document.walkers, walkersBefore, 'paragraph without explicit marker must skip parsing');
+console.log('PASS: actual production functions; explicit grammar; incomplete/empty/nested/boundary rejection; links and protected-node identity; text-only HTML; idempotence');

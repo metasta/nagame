@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Preview a small explicit Aozora-ruby notation subset through the current theme.
 
-No production source or Tumblr post is changed. Runtime conversion lives in
-fixtures/aozora-ruby/aozora-ruby.js and runs before the theme's first layout.
+No production source or Tumblr post is changed. The compiled current theme
+performs conversion exactly once; the preview script audits its result.
 """
 from __future__ import annotations
 
@@ -36,15 +36,15 @@ def introduction(runtime, selected: str) -> str:
         label = escape(runtime.FONT_LABELS[font])
         links.append('<span aria-current="page">' + label + '</span>' if font == selected else
                      '<a href="' + filename + '">' + label + '</a>')
-    return ('<aside class="aozora-intro shell"><h1>長雨：明示型ルビ記法の試作</h1>'
-            '<p>本文に<code>｜親文字《よみ》</code>と記し、表示時にルビへ変換する試作です。'
-            '対象は青空文庫形式の一部だけです。全仕様には対応しません。本番への採用は未定です。</p>'
+    return ('<aside class="aozora-intro shell"><h1>長雨：明示型ルビ記法の表示確認</h1>'
+            '<p>本文に<code>｜親文字《よみ》</code>と記し、表示時にルビへ変換します。'
+            '対象は青空文庫形式の一部だけです。全仕様には対応しません。この見本は本体の処理を検証します。</p>'
             '<p>入力と結果を交互に示します。書式の見本は架空の短文です。文学作品の引用ではありません。</p>'
             '<p>Tumblrの標準画面・アプリ・別テーマでは、記号を含む原稿のまま表示します。JavaScript無効の環境も同じです。</p>'
             '<p>同じテキストノード内で完結する指定だけを変換します。記法に不備がある段落は、そのまま保ちます。</p>'
             '<nav aria-label="書体の比較">' + ''.join(links) + '</nav>'
             '<p id="aozora-status" role="status" aria-live="polite">検査を準備します。</p>'
-            '<p><a href="cases.json">比較条件</a> · <a href="README.txt">試作の範囲</a></p></aside>')
+            '<p><a href="cases.json">比較条件</a> · <a href="README.txt">対応する記法</a></p></aside>')
 
 
 def build(source_root: Path, output_dir: Path, selected_font: str = 'Seiji') -> None:
@@ -66,7 +66,7 @@ def build(source_root: Path, output_dir: Path, selected_font: str = 'Seiji') -> 
                      'LikeCount': '0', 'NoteCount': '0', 'NoteCountWithLabel': '0', '_tags': [], '_reblogs': []})
         posts.append(post)
     output_dir.mkdir(parents=True, exist_ok=True)
-    for filename in ('aozora-ruby.js', 'preview.js', 'style.css', 'README.txt', 'cases.json'):
+    for filename in ('preview.js', 'style.css', 'README.txt', 'cases.json'):
         shutil.copyfile(FIXTURES / filename, output_dir / filename)
     nodes = runtime.parse(template)
     for font, filename in PAGES.items():
@@ -99,7 +99,7 @@ def build(source_root: Path, output_dir: Path, selected_font: str = 'Seiji') -> 
         encoded = json.dumps(cases, ensure_ascii=True, separators=(',', ':')).replace('<', chr(92) + 'u003c')
         assert json.loads(encoded) == cases, 'Case metadata JSON did not round-trip'
         boot = ('<script type="application/json" id="aozora-cases">' + encoded + '</script>'
-                '<script src="aozora-ruby.js"></script><script src="preview.js"></script>')
+                '<script src="preview.js"></script>')
         page = page.replace('</main>', '</main>' + boot, 1)
         page = page.replace('</head>', '<link rel="stylesheet" href="style.css"></head>', 1)
         page = page.replace('<nav class="site-nav shell"', introduction(runtime, font) + '<nav class="site-nav shell"', 1)
@@ -111,12 +111,14 @@ def build(source_root: Path, output_dir: Path, selected_font: str = 'Seiji') -> 
     manifest = {'theme': 'nagame-theme.html', 'theme_version': re.search(r'nagame v([^\s]+)', template)[1],
                 'pages': PAGES, 'default_font': selected_font, 'case_count': len(cases),
                 'expected_new_ruby': sum(case['converted'] for case in cases),
-                'production_source_changed': False, 'tumblr_posts_changed': False,
+                'generator_modifies_production_source': False, 'tumblr_posts_changed': False,
                 'syntax': 'explicit U+FF5C base U+300A reading U+300B only',
                 'scope': 'p; complete notation in a single eligible text node; invalid paragraph unchanged',
                 'runtime': 'DOM DocumentFragment; no HTML parsing or source-node cloning',
                 'before_initial_theme_layout': True, 'auto_detect_kanji_base': False,
-                'all_aozora_annotations_supported': False, 'production_adoption_decided': False}
+                'all_aozora_annotations_supported': False, 'production_adoption_decided': True,
+                'converter_source': 'src/typesetting.js via compiled nagame-theme.html',
+                'independent_preview_converter': False, 'idempotence_test': 'Node extracts actual production functions'}
     (output_dir / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'PASS: {len(cases)} cases, four font pages and selected index; standalone preview only')
     print(output_dir / 'index.html')

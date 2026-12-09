@@ -83,6 +83,17 @@ python3 tools/punctuation_preview.py --output-dir preview/punctuation
 
 `normal`・`trim-start`・`space-first`・`space-all`の違いを、4書体の縦組みで比較します。値は初回のレイアウト計測前に選び、切替時はページを読み直します。値の認識と実際の字形・送り量の変化は別に確認します。採用時のIAB比較では端末明朝・端末ゴシック・青磁ゴシックで行頭の開き括弧や連続する約物の空きが縮まり、青磁明朝では値による差がありませんでした。当時の比較に含めた馬酔木明朝2の結果は検証記録に残しています。処理はフォントにも依存するため、`@supports`の成立だけで実際に詰まるとは判断しません。`vpal`による全体の比例詰めは代替にしません。値とフォント依存の定義は[CSS Text Level 4](https://www.w3.org/TR/css-text-4/#text-spacing-trim-property)、比較の結果は[検証記録](verification.md)を参照してください。
 
+## 明示型ルビ
+
+本文段落の`｜親文字《よみ》`は、`src/typesetting.js`でNPFの元テキスト照合後・長短の分類前に変換します。全角の開始記号を必須とし、同じTextノードで完結する指定だけを対象とします。無効な記法を含む段落は全体を保持します。既存のruby・コード・操作部品は除外し、文字列からHTMLを解釈する処理はありません。
+
+`tools/fixtures/aozora-ruby/test_notation.js`は、本体のマーカー間の実関数を抽出して検査します。見本側に変換処理の複製はありません。見本は本体の変換後に、ルビ数・元のリンク・保護対象を検査します。
+
+```sh
+node tools/fixtures/aozora-ruby/test_notation.js
+python3 tools/aozora_ruby_preview.py --output-dir /path/to/output
+```
+
 ## 語句単位の傍点と短い数字
 
 `prepareJapaneseEmphasis`は、本文の整理と短いキャプションの分類を終えたあと、最初のレイアウト計測前に実行します。本文の`.typeset`内で、外側の一つの`i`・`em`を強調単位とします。内側の`i`・`em`は同じ単位に含め、リンクやインライン要素で分かれていても本文全体から和文の有無を判定します。文字種ごとの切替で斜体と傍点が混在するのを避けるためです。[TumblrのNPF仕様](https://github.com/tumblr/docs/blob/master/npf-spec.md#inline-formatting-within-a-text-block)では通常の斜体は`i`に出力されます。

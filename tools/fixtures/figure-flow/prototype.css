@@ -1,0 +1,24 @@
+.figure-comparison { margin: 0 auto 1rem; padding: 1rem 0 .75rem; font: .8125rem/1.7 var(--font-ui); color: var(--muted); border-bottom: 1px solid var(--rule); }
+.figure-comparison h2 { margin: 0 0 .4rem; font: 600 .875rem/1.6 var(--font-ui); color: var(--ink); }
+.figure-comparison nav { display: flex; flex-wrap: wrap; gap: .4rem .5rem; }
+.figure-comparison nav a { display: block; padding: .25rem .65rem; border: 1px solid var(--rule); border-radius: 3px; color: inherit; text-decoration: none; }
+.figure-comparison nav a[aria-current] { color: var(--ink); border-color: var(--ink); background: #f3f3f0; }
+.figure-comparison p { margin: .6rem 0 0; }
+.figure-comparison .role-label { display: inline-block; margin-right: .5rem; color: var(--ink); }
+body[data-figure-mode]:not([data-figure-mode="current"]) .post-content > .text-flow { margin-bottom: 1.25rem; }
+body[data-figure-mode]:not([data-figure-mode="current"]) .post-content > .text-flow:last-child { margin-bottom: 0; }
+body[data-figure-mode]:not([data-figure-mode="current"]) .post .media-block { margin-block-end: 1.25rem; }
+body[data-figure-mode]:not([data-figure-mode="current"]) .post .media-block > .npf-gallery { min-height: 0; }
+/* The outer box follows the prose writing mode. Only the native image row is horizontal. */
+.figure-inset { writing-mode: inherit; float: left; display: block; width: var(--figure-width); height: var(--figure-height); margin: 0 1rem 1rem; padding: 0; break-inside: avoid; }
+body[data-figure-mode="inband"] .figure-inset { float: none; height: var(--line-length); margin-bottom: 0; }
+.post .figure-inset > .npf-gallery { display: flex; flex-direction: column; align-items: center; justify-content: start; gap: .5rem; writing-mode: horizontal-tb; width: 100%; height: var(--figure-height); min-height: 0; padding: 1.5rem; border: 1px solid #888; border-radius: 3px; }
+.post .figure-inset .npf-gallery > .npf_row { width: 100%; height: auto; gap: .5rem; margin: 0; align-items: start; }
+.post .figure-inset .npf-gallery .npf_row > .npf_col { display: block; flex: var(--photo-weight, 1) 1 0; min-width: 0; height: auto; margin: 0; padding: 0; }
+.post .figure-inset .npf-gallery .npf_col > figure { position: relative; display: block; width: 100%; height: auto; margin: 0; padding: 0; }
+.post .figure-inset .npf-gallery .npf_col > figure > a { display: block; width: 100%; height: auto; }
+.post .figure-inset .npf-gallery .npf_col > figure img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
+.figure-comparison-footer { padding-top: 1rem; border-top: 1px solid var(--rule); font: .75rem/1.8 var(--font-ui); color: var(--muted); }
+.figure-comparison-footer p { margin: .5rem 0; }
+@media (max-width: 38rem) { .figure-comparison { margin-bottom: .5rem; } .figure-comparison nav { gap: .4rem; } .figure-comparison nav a { padding: .3rem .5rem; } }
+@media print { .figure-comparison { display: none; } }

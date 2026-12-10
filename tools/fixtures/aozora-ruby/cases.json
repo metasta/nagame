@@ -1,0 +1,96 @@
+[
+  {
+    "id": "basic",
+    "title": "短いルビ",
+    "html": "<p>｜長雨《ながめ》の見本です。</p>",
+    "converted": 1,
+    "note": "明示した親文字だけをルビにします。"
+  },
+  {
+    "id": "multiple",
+    "title": "複数のルビ",
+    "html": "<p>｜山《やま》に｜花《はな》が咲く。</p>",
+    "converted": 2,
+    "note": "一つの段落に複数のルビを指定できます。"
+  },
+  {
+    "id": "latin",
+    "title": "英字を含む親文字",
+    "html": "<p>｜HTML《エイチティーエムエル》と｜春ABC《はるエービーシー》。</p>",
+    "converted": 2,
+    "note": "親文字の範囲は漢字に限定しません。"
+  },
+  {
+    "id": "strong",
+    "title": "太字の中のルビ",
+    "html": "<p><strong>｜花《はな》</strong>の色。</p>",
+    "converted": 1,
+    "note": "太字の要素を保ちます。"
+  },
+  {
+    "id": "link",
+    "title": "リンクの中のルビ",
+    "html": "<p><a href=\"https://example.com/?q=｜月《つき》#sample\">｜月《つき》</a>の写真。</p>",
+    "converted": 1,
+    "note": "リンク先とリンク要素はそのままです。"
+  },
+  {
+    "id": "existing",
+    "title": "既存のルビ",
+    "html": "<p><ruby>雨<rt>あめ</rt></ruby>と｜星《ほし》。</p>",
+    "converted": 1,
+    "existing_ruby": 1,
+    "note": "既存のルビはそのままです。新たな指定だけを処理します。"
+  },
+  {
+    "id": "code",
+    "title": "コードを保護",
+    "html": "<p><code>｜山《やま》</code>と｜花《はな》。</p><pre>｜月《つき》</pre>",
+    "converted": 1,
+    "note": "codeとpreの記法は変換しません。"
+  },
+  {
+    "id": "literal",
+    "title": "HTMLの文字列",
+    "html": "<p>｜&lt;img src=x onerror=alert(1)&gt;《&lt;b&gt;はな&lt;/b&gt;》</p>",
+    "converted": 1,
+    "note": "HTMLの文字列は文字として処理します。画像や太字の要素にはしません。"
+  },
+  {
+    "id": "ordinary",
+    "title": "明示指定のない括弧",
+    "html": "<p>作品《題》はそのまま。</p>",
+    "converted": 0,
+    "note": "｜のない記法は対象外です。"
+  },
+  {
+    "id": "invalid",
+    "title": "未完・空・入れ子",
+    "html": "<p>｜花《はな</p><p>｜《はな》</p><p>｜花《》</p><p>｜外《｜花《はな》》</p><p>｜山《やま》と｜花《</p><p>｜山《やま》》</p>",
+    "converted": 0,
+    "unchanged": true,
+    "note": "不備のある記法を含む段落は、段落全体を保ちます。"
+  },
+  {
+    "id": "boundaries",
+    "title": "要素や段落の境界",
+    "html": "<p>｜<strong>花</strong>《はな》</p><p>｜月<a href=\"https://example.com/\">の光</a>《つきのひかり》</p><p>｜山</p><p>《やま》</p><p>｜花<br>《はな》</p>",
+    "converted": 0,
+    "unchanged": true,
+    "note": "要素や段落をまたぐ記法は変換しません。"
+  },
+  {
+    "id": "ui",
+    "title": "操作部品を保護",
+    "html": "<p><button type=\"button\">｜花《はな》</button><textarea readonly>｜山《やま》</textarea><script type=\"application/json\">{\"sample\":\"｜星《ほし》\"}</script>｜月《つき》。</p>",
+    "converted": 1,
+    "note": "ボタン・入力欄・スクリプトの内容は保護します。"
+  },
+  {
+    "id": "combined",
+    "title": "縦中横・強調とルビ",
+    "html": "<p>第12巻の<i>｜春雨《はるさめ》</i>。</p>",
+    "converted": 1,
+    "note": "縦中横と強調の処理も含む見本です。"
+  }
+]

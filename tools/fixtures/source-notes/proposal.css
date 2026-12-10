@@ -1,0 +1,43 @@
+/* Preview-only: a full SMALL paragraph is a small note, not inferred citation. */
+html[data-source-mode="proposed"] .typeset :is(.source, .nagame-small-note) {
+  font-size: .8125rem;
+  line-height: 1.8;
+  text-indent: 0;
+}
+html[data-source-mode="proposed"] .typeset .nagame-small-note {
+  margin-block-start: 1.9rem;
+  text-align: end;
+}
+html[data-source-mode="proposed"] .typeset .nagame-small-note + .nagame-small-note {
+  margin-block-start: .6em;
+}
+html[data-source-mode="proposed"] .typeset .source p {
+  margin: 0;
+  text-indent: 0;
+}
+html[data-source-mode="proposed"] .typeset .source p + p {
+  margin-block-start: .6em;
+}
+/* Source text already has a small reading size; do not shrink it twice. */
+html[data-source-mode="proposed"] :is(.typeset, .post-caption, figcaption) :is(.source, .nagame-small-note) small,
+html[data-source-mode="proposed"] figcaption.source small {
+  font-size: inherit;
+}
+/* CITE supplies a title's meaning; outer explicit emphasis remains inherited. */
+html[data-source-mode="proposed"] cite {
+  font-style: inherit;
+}
+
+/* A caption can exceed a narrow image symmetrically, without enlarging it. */
+html[data-source-mode="proposed"] { --source-caption-min-width: 18rem; }
+html[data-source-mode="proposed"] .post .media-block > figure.captioned-image {
+  width: fit-content;
+  min-width: min(100%, var(--source-caption-min-width));
+  max-width: 100%;
+  margin-inline: auto;
+  grid-template: ". image ." auto "caption caption caption" auto /
+    minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr);
+}
+html[data-source-mode="proposed"] .post .media-block > figure.captioned-image > figcaption {
+  contain: inline-size;
+}

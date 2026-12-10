@@ -1,0 +1,9 @@
+/* Polls keep their horizontal controls within the available reading area. */
+.post .media-block > .poll-post { min-width: 0; }
+.post .media-block .poll-post :is(.poll-question, .poll-row, .poll-open) {
+  white-space: normal; overflow-wrap: anywhere;
+}
+.post .media-block .poll-post .poll-open {
+  width: fit-content; max-width: 100%; text-decoration-line: underline;
+  text-underline-position: auto; text-underline-offset: .15em;
+}

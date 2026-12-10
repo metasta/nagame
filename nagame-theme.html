@@ -1,816 +1,3088 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja" data-default-color-mode="{select:Color mode}" data-color-mode="{select:Color mode}">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <!--
- nagame v2016.04.23
-    A vertica-writing theme for Tumblr
+ nagame v2026.12.09-rc.4
+    A vertical-writing theme for Tumblr
+    Generated from src/ with python3 tools/build_theme.py
     https://github.com/metasta/nagame
- 
+
     Copyright 2014, 2016 Yoichiro MATSUMOTO
     Released under the MIT license
     https://github.com/metasta/nagame/blob/master/LICENSE.txt
 -->
-<meta name="color:Text" content="#222">
-<meta name="color:Link" content="#752">
-<meta name="select:Font" content="YuMin,'Hiragino Mincho ProN',serif" title="YuMin">
-<meta name="select:Font" content="Asebi,YuMin,'Hiragino Mincho ProN',serif" title="Asebi">
-<meta name="select:LineLength" content="26rem" title="26">
-<meta name="select:LineLength" content="28rem" title="28">
-<meta name="select:LineLength" content="30rem" title="30">
-<meta name="select:LineLength" content="32rem" title="32">
-<meta name="select:LineLength" content="34rem" title="34">
-<meta name="select:LineLength" content="36rem" title="36">
-<meta name="select:LineLength" content="38rem" title="38">
-<meta name="select:LineLength" content="40rem" title="40">
-<meta name="select:LineLength" content="42rem" title="42">
-<meta name="select:LineLength" content="44rem" title="44">
-<title>{block:PostSummary}{PostSummary} | {/block:PostSummary}{block:DayPage}{Year}-{MonthNumberWithZero}-{DayOfMonthWithZero} | {/block:DayPage}{block:TagPage}{lang:Tagged with}{Tag} | {/block:TagPage}{block:SearchPage}{lang:SearchResultCount results for SearchQuery}{block:NoSearchResults}{lang:No posts containing SearchQuery}{/block:NoSearchResults} | {/block:SearchPage}{Title}</title>
-<link rel="shortcut icon" href="{Favicon}">
-<link rel="alternate" type="application/rss+xml" href="{RSS}">
-<link href="https://ss1.xrea.com/metasta.s602.xrea.com/Asebi.css" id="webfont"><!-- delay loading -->
-<link href="https://ss1.xrea.com/metasta.s602.xrea.com/EmojiSymbols.css" rel="stylesheet"><!-- not delay -->
+<meta name="color:Background" content="#ffffff">
+<meta name="color:Text" content="#222222">
+<meta name="color:Link" content="#775533">
+<meta name="color:Dark background" content="#1d211f">
+<meta name="color:Dark text" content="#d8dbd5">
+<meta name="color:Dark link" content="#c6aa7b">
+<meta name="select:Color mode" content="auto" title="自動（端末に合わせる）">
+<meta name="select:Color mode" content="light" title="明るい">
+<meta name="select:Color mode" content="dark" title="暗い">
+<!-- Keep ASCII setting keys and saved values; display choices in Japanese. -->
+<meta name="select:Font" content="YuMin,'Hiragino Mincho ProN',serif" title="明朝体：端末の書体">
+<meta name="select:Font" content="'Nagame Seiji',YuMin,'Hiragino Mincho ProN',serif" title="明朝体：青磁">
+<meta name="select:Font" content="'Yu Gothic','Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans CJK JP',sans-serif" title="ゴシック体：端末の書体">
+<meta name="select:Font" content="'Nagame Seiji Sans','Yu Gothic','Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans CJK JP',sans-serif" title="ゴシック体：青磁">
+<meta name="select:LineLength" content="26rem" title="26字">
+<meta name="select:LineLength" content="28rem" title="28字">
+<meta name="select:LineLength" content="30rem" title="30字">
+<meta name="select:LineLength" content="32rem" title="32字">
+<meta name="select:LineLength" content="34rem" title="34字">
+<meta name="select:LineLength" content="36rem" title="36字">
+<meta name="select:LineLength" content="38rem" title="38字">
+<meta name="select:LineLength" content="40rem" title="40字">
+<meta name="select:LineLength" content="42rem" title="42字">
+<meta name="select:LineLength" content="44rem" title="44字">
+<meta name="if:Ink bleed" content="0">
+<title>{block:PostSummary}{PostSummary} | {/block:PostSummary}{block:TagPage}{Tag} | {/block:TagPage}{block:SearchPage}{lang:Search results for SearchQuery} | {/block:SearchPage}{Title}</title>
 {block:Description}<meta name="description" content="{MetaDescription}">{/block:Description}
+<link rel="icon" href="{Favicon}">
+<link rel="alternate" type="application/rss+xml" href="{RSS}">
 <script>
-function adjHeights(t){
- var l = document.getElementsByTagName(t);
- for(var i = 0; i < l.length; i++){
-  l[i].style.height = l[i].scrollHeight + 'px';
- }
-}
-function printDate(id){
- var e = document.getElementById(id);
- var s = e.getAttribute('data-time').split('-');
- e.innerHTML = n2k(s[0])+'年'+n2k_num(s[1])+'月'+n2k_num(s[2])+'日';
-}
-function n2k(n){
- var a = new Array('〇','一','二','三','四','五','六','七','八','九');
- var r = '';
- for(var i=0;i<n.length;i++){r += a[parseInt(n.charAt(i),10)];}
- return r;
-}
-function n2k_num(n){ /* '01' - '99' */
- var a = new Array('〇','一','二','三','四','五','六','七','八','九');
- var i = parseInt(n.charAt(0),10);
- var j = parseInt(n.charAt(1),10);
- return ((i>1)?a[i]:'')+((i>0)?'十':'')+((j>0)?a[j]:'');
-}
-function adjPagination(){
- var f = document.getElementsByClassName('page_first');
- if (document.getElementsByClassName('page_1').length){
-  for(var i = 0; i < f.length; i++){
-   f[i].style.display = 'none';
-  }
- }
- var l = document.getElementsByClassName('page_last');
- if (document.getElementsByClassName('page_{TotalPages}').length){
-  for(var i = 0; i < l.length; i++){
-   l[i].style.display = 'none';
-  }
- }
-}
+// Apply a saved preference before the first styled paint; CSS handles OS changes.
+(() => {
+  try {
+    const mode = localStorage.getItem('nagame-color-mode');
+    if (['auto', 'light', 'dark'].includes(mode)) document.documentElement.dataset.colorMode = mode;
+  } catch (_) { /* Reading remains available when storage is blocked. */ }
+})();
 </script>
+<link rel="stylesheet" href="https://metasta.github.io/seiji-fonts/web/latest.css">
 <style>
-@charset 'utf-8';
+/* Font files are fetched only when their faces are used. */
 @font-face {
- font-family: 'YuMin';
- src: local('游明朝'), local('游明朝体'),
-      local('YuMincho'), local('Yu Mincho');}
-@font-face {
- font-family: 'YuGo';
- src: local('游ゴシック'), local('游ゴシック体'),
-      local('YuGothic'), local('Yu Gothic');}
- 
-/* Arrangement */
-.t__title,
-.t__description,
-article.t__text,
-aside {
-         writing-mode: tb-rl; /* IE */
- -webkit-writing-mode: vertical-rl; /* Safari */
-         writing-mode: vertical-rl;
+  font-family: YuMin;
+  src: local("Yu Mincho"), local("YuMincho"), local("游明朝"), local("游明朝体");
 }
-body {
- display: flex;
- flex-direction: column;
- height:100%;
- margin:0 auto 5em auto;
+:root {
+  --font-system: YuMin, "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+  --font-reading: {select:Font};
+  --font-ui-system: system-ui, -apple-system, "Yu Gothic", sans-serif;
+  --font-ui-seiji: "Nagame Seiji Sans", var(--font-ui-system);
+  --font-ui: var(--font-ui-system);
+  --line-length: max(384px, 24rem, min({select:LineLength}, 70svh));
+  --column-gap: 3rem;
+  --ink: {color:Text};
+  --paper: {color:Background};
+  --link: {color:Link};
+  color-scheme: light;
+  --dark-ink: {color:Dark text};
+  --dark-paper: {color:Dark background};
+  --dark-link: {color:Dark link};
+  --media-rule: #888;
+  --speaker-question-paper: #f3f0e8;
+  --avatar-paper: #eeeae2;
+  --avatar-ink: #a5a39b;
+  --liked: #b45b65;
+  --muted: color-mix(in srgb, var(--ink) 66%, var(--paper));
+  --rule: color-mix(in srgb, var(--ink) 18%, var(--paper));
 }
-#menu,
-#footer {
- flex:none;
+/* Automatic mode follows OS changes without JavaScript or a reload. */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-color-mode="light"]):not([data-color-mode="dark"]) {
+  color-scheme: dark;
+  --ink: var(--dark-ink);
+  --paper: var(--dark-paper);
+  --link: var(--dark-link);
+  --media-rule: color-mix(in srgb, var(--ink) 50%, var(--paper));
+  --speaker-question-paper: color-mix(in srgb, var(--link) 8%, var(--paper));
+  --avatar-paper: color-mix(in srgb, var(--ink) 12%, var(--paper));
+  --avatar-ink: color-mix(in srgb, var(--ink) 55%, var(--paper));
+  --liked: #d18b92;
+  }
 }
-#menu {
- width: 960px;
- margin: 0 auto;
+@media screen {
+  :root[data-color-mode="dark"] {
+  color-scheme: dark;
+  --ink: var(--dark-ink);
+  --paper: var(--dark-paper);
+  --link: var(--dark-link);
+  --media-rule: color-mix(in srgb, var(--ink) 50%, var(--paper));
+  --speaker-question-paper: color-mix(in srgb, var(--link) 8%, var(--paper));
+  --avatar-paper: color-mix(in srgb, var(--ink) 12%, var(--paper));
+  --avatar-ink: color-mix(in srgb, var(--ink) 55%, var(--paper));
+  --liked: #d18b92;
+  }
 }
-#container {
- flex: 1 0 auto;
- width:960px;
- margin: 0 auto;
- display:flex;
- flex-direction: row-reverse;
+* { box-sizing: border-box; }
+html { font-size: 100%; color: var(--ink); background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { --avatar-radius: .2rem; margin: 0; font: 1rem/1.9 var(--font-reading); overflow-wrap: anywhere; }
+body[data-avatar-shape="circle"] { --avatar-radius: 50%; }
+/* Keep the selected reading face and the UI's character forms consistent. */
+body[data-reading-font*="Nagame Seiji"] { --font-ui: var(--font-ui-seiji); }
+a { color: var(--link); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .12em; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+button, input { font: inherit; color: inherit; }
+img, video { max-width: 100%; height: auto; }
+iframe { max-width: 100%; border: 0; }
+.skip-link { position: absolute; top: .5rem; left: .5rem; z-index: 10; padding: .5rem 1rem; background: var(--paper); transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+.shell { width: min(100% - 3rem, 68rem); margin-inline: auto; }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; min-height: 5rem; padding-block: 1rem; font: .8125rem/1.6 var(--font-ui); color: var(--muted); }
+/* Tumblr adds its own fixed toolbar after the theme has loaded. */
+body:has(.tmblr-iframe--unified-controls) .site-nav { padding-block-start: 3.5rem; }
+.site-nav a, .site-footer a { color: inherit; }
+.color-mode { position: relative; display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; margin-inline-start: auto; border-radius: 3px; cursor: pointer; }
+.color-mode[hidden] { display: none; }
+.color-mode:hover { color: var(--ink); }
+.color-mode:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.color-mode select { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; margin: 0; border: 0; opacity: 0; cursor: pointer; }
+.color-mode-icon { display: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+:root:not([data-color-mode="light"]):not([data-color-mode="dark"]) .color-mode-icon-auto,
+:root[data-color-mode="light"] .color-mode-icon-light,
+:root[data-color-mode="dark"] .color-mode-icon-dark { display: block; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; margin: 0; list-style: none; }
+.search { display: flex; align-items: center; max-width: 100%; border-bottom: 1px solid var(--rule); }
+.search input { width: 9rem; max-width: 100%; min-width: 0; border: 0; padding: .5rem .25rem; background: transparent; border-radius: 0; }
+.search button { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border: 0; padding: .5rem; background: transparent; cursor: pointer; }
+.search button:hover { color: var(--ink); }
+.search-icon { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.site-layout { display: grid; grid-template-columns: minmax(0, 1fr) 8rem; gap: 3rem; align-items: start; }
+.site-header { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 2rem; min-width: 0; text-align: center; padding-block: 2rem; }
+.site-header:not(:has(> .site-title, > .avatar, > .site-description)) { display: none; }
+.site-title { writing-mode: vertical-rl; margin: 0; font-size: 3.5rem; line-height: 1.3; letter-spacing: .1em; font-weight: 700; max-width: 100%; }
+.site-title a { color: inherit; text-decoration: none; }
+.site-header > .avatar { display: block; margin: 0; width: 4rem; height: 4rem; }
+.site-header > .avatar { border-radius: var(--avatar-radius); }
+.site-description { width: 100%; min-width: 0; font-size: .8125rem; text-align: justify; }
+.site-description .text-flow { margin: 0; }
+.site-description .typeset { column-width: auto; height: max-content; max-height: var(--line-length); width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+.site-description > :first-child { margin-top: 0; }
+main { grid-column: 1; grid-row: 1; min-width: 0; }
+.page-context { margin: 1rem 0 2rem; font: .875rem/1.7 var(--font-ui); }
+.post { margin-block: 2rem 5rem; font-family: var(--font-reading); }
+.post-layout { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; }
+.post-reading { grid-column: 2; grid-row: 1; min-width: 0; }
+.post-content { min-width: 0; }
+.post-caption { width: calc(100% - 24px); margin: 8px auto 0; font: .8125rem/1.55 var(--font-ui); color: var(--ink); writing-mode: horizontal-tb; line-break: strict; }
+.post-caption p { margin: 0; }
+.post-caption:not(.is-body) p + p { margin-top: .6em; }
+.post-caption a { color: var(--link); }
+.post-caption.is-centered { text-align: center; }
+.post-caption.is-body { width: 100%; margin: 1.5rem 0 0; font: .875rem/1.9 var(--font-reading); }
+.post-caption .text-flow:last-child { margin-bottom: 0; }
+.post-colophon { grid-column: 1; grid-row: 1; align-self: end; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 32px; width: 22px; height: var(--line-length); writing-mode: horizontal-tb; color: var(--muted); }
+.post-date { flex: none; margin: 0; writing-mode: vertical-rl; white-space: nowrap; font: .8125rem/1.7 var(--font-reading); }
+.post-date a { color: inherit; text-decoration: none; }
+.post-date a:hover { text-decoration: underline; }
+.post-actions { display: flex; flex: none; flex-direction: column; gap: 10px; width: 22px; padding: 0; margin: 0; list-style: none; writing-mode: horizontal-tb; }
+.post-actions > li { display: flex; flex: none; flex-direction: column; align-items: center; gap: 0; width: 22px; padding: 0; margin: 0; }
+.post-actions a { color: inherit; text-decoration: none; }
+.action-control, .post-permalink { position: relative; display: grid; place-items: center; flex: none; width: 22px; height: 22px; }
+.action-symbol { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.action-control > .like_button, .action-control > .reblog_button { position: absolute; inset: 2px; z-index: 1; width: 18px; height: 18px; opacity: 0; }
+.post-actions .like_button iframe { display: block; width: 18px; height: 18px; }
+.action-control:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.action-control:hover, .post-actions a:hover { color: var(--ink); }
+.like_button.liked + .action-symbol { color: var(--liked); fill: currentColor; }
+.action-reply { display: flex; flex-direction: column; align-items: center; gap: 0; width: 22px; }
+.count-link { display: grid; place-items: center; width: 22px; padding: 0; }
+.action-count { display: block; width: 22px; writing-mode: horizontal-tb; white-space: nowrap; text-align: center; font: 11px/14px Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.action-count.is-wide { font-size: 8.5px; }
+.post-actions [hidden] { display: none; }
+.post-meta { min-width: 0; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font: .75rem/1.8 var(--font-ui); color: var(--muted); }
+.post-meta:not(:has(.tags, .content-source)) { display: none; }
+.post-meta a { color: inherit; }
+.tags { display: flex; flex-direction: row-reverse; flex-wrap: wrap; align-items: flex-start; gap: 20px 0; padding: 0; margin: 0; list-style: none; }
+.tags li { flex: none; margin: 0; padding: 0; writing-mode: vertical-rl; }
+.tags a { display: block; writing-mode: inherit; text-orientation: mixed; inline-size: max-content; max-inline-size: 144px; min-inline-size: 44px; padding-inline: 1em 0; padding-block: 0; text-indent: -1em; text-decoration: none; line-break: strict; overflow-wrap: anywhere; }
+.tags a:hover { text-decoration: underline; }
+.tag-digits { text-orientation: upright; }
+.tag-tcy { text-combine-upright: all; }
+.content-source { margin: 1rem 0 0; }
+.content-source .text-flow { margin: 0; }
+.content-source .typeset { --line-length: 144px; line-height: 1.8; text-align: start; }
+/* Independent vertical runs between media. Without JS posts remain readable horizontally. */
+.text-flow { margin-block: 0 2.5rem; overflow: auto; }
+.post-content > .text-flow:last-child { margin-bottom: 0; }
+.text-flow.is-paginated { overflow: visible; }
+.text-flow.heading-flow { display: flex; justify-content: flex-end; margin-bottom: 1.5rem; }
+.heading-flow > .typeset { width: max-content; max-width: 100%; height: max-content; max-height: var(--line-length); column-width: auto; }
+.typeset {
+  writing-mode: vertical-rl; text-orientation: mixed;
+  width: 100%; height: var(--line-length);
+  column-width: var(--line-length); column-gap: var(--column-gap); column-fill: auto;
+  line-height: 1.9; letter-spacing: 0;
+  line-break: strict; word-break: normal; overflow-wrap: anywhere;
+  text-align: justify; text-justify: inter-character; hanging-punctuation: allow-end;
+  font-kerning: normal; font-feature-settings: "calt" 1;
 }
-#header {
- flex: none;
- width:129px;
- margin: 0 0 1rem 0;
+/* Insert layout-only spacing at Japanese/sideways Latin and digit boundaries.
+   The default insertion mode preserves spaces already supplied by the author. */
+.typeset, .site-title, .post-date, .tags,
+.speaker-person, .reblog-author, .answer-person { text-autospace: normal; }
+rt, code, kbd, samp, pre { text-autospace: no-autospace; }
+/* Trim opening punctuation at line heads when supported; keep autospace
+   independent and leave ruby readings / code at their supplied spacing. */
+@supports (text-spacing-trim: trim-start) {
+  .typeset { text-spacing-trim: trim-start; }
+  .typeset :is(rt, code, kbd, samp), pre { text-spacing-trim: space-all; }
 }
-#header > * {
- display:block;
- margin-left: auto;
- margin-right: auto;
+/* In vertical-rl, a right-side underline puts its overline on the left.
+   Use that overline: Safari can fragment columns prematurely when an
+   underline is positioned on the left. Keep horizontal/print links intact. */
+@media screen {
+  .typeset a, .site-title a, .post-date a, .tags a {
+    text-underline-position: right;
+    text-decoration-thickness: .06em;
+  }
+  .typeset a, .post-date a:hover, .tags a:hover {
+    text-decoration-line: overline;
+  }
 }
-/* Firefox */
-@-moz-document url-prefix() {
- #header {
-  display:table-cell;
-  text-align:center;
- }
- #header > .t__description {
-  text-align:left;
-  display:inline;
- }
+/* A Japanese-containing i/em unit uses one consistent emphasis style. */
+@supports (text-emphasis: filled sesame) and (text-emphasis-position: over right) {
+  .typeset .nagame-japanese-emphasis {
+    font-style: normal;
+    text-emphasis: filled sesame;
+    text-emphasis-position: over right;
+  }
 }
-/* IE, Edge */
-_:-ms-lang(x), #header {
- display:table-cell;
- text-align:center;
-} 
-_:-ms-lang(x), #header > .t__title {
- display:inline-block;
- margin:0;
+.typeset p { margin: 0; }
+.typeset p + p { margin-block-start: .75em; }
+.typeset p.nagame-prose-indent { text-indent: 1em; }
+.typeset p.nagame-prose-paragraph + p.nagame-prose-paragraph { margin-block-start: 0; }
+.typeset h1, .typeset h2, .typeset h3, .typeset h4, .typeset h5, .typeset h6 { margin: 0 0 0 1.9rem; padding-inline-start: 1em; line-height: 1.5; font-weight: 700; break-after: avoid; }
+.typeset h1, .typeset h2 { font-size: 1.4rem; }
+.typeset h3 { font-size: 1.15rem; }
+.typeset h4, .typeset h5, .typeset h6 { font-size: 1rem; }
+.typeset h1 a, .typeset h2 a { color: inherit; text-decoration: none; }
+.typeset blockquote { margin: 1em 1.9rem; padding-inline-start: 1em; border-inline-start: 1px solid var(--rule); }
+.typeset blockquote p + p { margin-block-start: .5em; }
+.typeset ul:not(.tags):not(.post-actions), .typeset ol { margin: 0 1.9rem; padding-inline-start: 2em; }
+.typeset ul:not(.tags):not(.post-actions) { list-style-type: "一、"; }
+.typeset ol { list-style-type: cjk-ideographic; }
+.typeset li { padding-inline-start: .25em; }
+.typeset li + li { margin-block-start: 0; }
+.typeset .source { margin-block-start: 1.9rem; text-align: end; font-size: .8125em; }
+.post-quote:is(.quote-short, .quote-medium) .post-content .text-flow > .typeset { width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+.post-quote:is(.quote-short, .quote-medium) .typeset > blockquote { margin-block: 0; }
+.post-quote .post-content .typeset > blockquote { border: 0; padding-inline-start: 0; }
+.typeset ruby { ruby-position: over; }
+.typeset rt { font-size: .5em; font-weight: 400; }
+.typeset :is(rt, rp), .typeset :is(rt, rp) * { font-style: normal; text-emphasis: none; }
+/* Keep numeric units atomic: WebKit otherwise inserts autospace before
+   upright/combined digits. Reset inherited paragraph indent inside the box. */
+.nagame-auto-number, .nagame-vertical-number,
+.nagame-numeric-box, .tag-digits, .tag-tcy {
+  display: inline-block;
+  text-indent: 0;
+  text-decoration: inherit;
 }
-_:-ms-lang(x), #header > .t__description {
- display:inline;
- text-align:left;
-} 
+.tcy { text-combine-upright: all; }
+.upright { text-orientation: upright; }
+.typeset code, .typeset kbd, .typeset samp { font-size: .875em; font-family: ui-monospace, monospace; }
+.typeset .nagame-inline-image { display: inline; width: 1em; height: 1em; object-fit: contain; vertical-align: middle; }
+.mixed-flow { min-width: 0; }
+blockquote.mixed-flow { margin: 0 0 2.5rem; padding-inline-start: 1rem; border-inline-start: 1px solid var(--rule); }
+.mixed-flow > .text-flow:last-child, .mixed-flow > .media-block:last-child { margin-bottom: 0; }
+pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1rem; font: .875rem/1.6 ui-monospace, monospace; border: 1px solid var(--rule); }
+.media-block { writing-mode: horizontal-tb; min-width: 0; margin-block: 0 2.5rem; text-align: center; overflow-x: auto; }
+.media-block > * { max-width: 100%; margin-inline: auto; }
+.media-block figure { margin: 0; }
+.media-block img { display: block; margin-inline: auto; object-fit: contain; }
+.media-block figcaption { text-align: start; margin-top: .75rem; font: 400 .8125rem/1.55 var(--font-ui); writing-mode: horizontal-tb; }
+.legacy-media { display: grid; place-items: center; width: 100%; margin: 0; }
+.legacy-media > a { display: grid; place-items: center; width: 100%; }
+/* Match the original common frame; only the contained medium changes size. */
+.post-media .post-content, .post-link .post-content {
+  --media-limit: calc(var(--line-length) - 2px);
+  display: grid; place-items: center; align-content: center; align-self: start;
+  writing-mode: horizontal-tb; min-height: var(--line-length);
+  border: 1px solid var(--media-rule); border-radius: 3px;
+}
+.post-media .post-content > .media-block, .post-link .post-content > .media-block {
+  display: grid; place-items: center; width: 100%; margin: 0;
+}
+.legacy-media img, .legacy-media video, .legacy-media iframe { display: block; margin: 0; }
+.post-media:not(.post-photoset) .legacy-media img { width: min(100%, calc(var(--media-limit) * var(--image-ratio, 1))); height: auto; aspect-ratio: var(--image-ratio, 1); max-height: var(--media-limit); }
+.post-photoset .post-content { padding: 1.5rem; }
+.photoset-grid { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; width: min(100%, 31.25rem); }
+.photoset-row { display: flex; width: 100%; gap: .5rem; align-items: start; }
+.photoset-row > figure { flex: var(--photo-weight, 1) 1 0; min-width: 0; }
+.photoset-row a { display: block; }
+.photoset-row img { width: 100%; height: auto; }
+.tumblr_video_container { display: grid; place-items: center; width: 100% !important; height: auto !important; }
+.legacy-video video, .tumblr_video_container video { width: auto !important; height: auto !important; max-width: 100%; max-height: var(--media-limit, var(--line-length)); }
+.legacy-video iframe, .tumblr_video_container iframe { width: min(100%, calc(var(--media-limit, var(--line-length)) * var(--video-ratio, 16 / 9))) !important; height: auto !important; aspect-ratio: var(--video-ratio, 16 / 9); }
+.legacy-audio iframe { width: 100%; }
+.legacy-audio audio { display: block; max-width: 100%; }
+.audio-player-fallback { display: grid; place-items: center; width: 100%; min-width: 0; }
+.npf_row { display: flex; gap: .25rem; margin-block: .25rem; }
+.npf_row .tmblr-full { flex: 1 1 0; min-width: 0; margin: 0; }
+.npf_row img { width: 100%; }
+/* ALT is Tumblr's image-description control, independent of prose typography. */
+.post span.tmblr-alt-text-helper {
+  width: max-content; margin: 0; padding: 0 3px; border-radius: 3px;
+  background: #000a; color: #fff; font: 400 10px/1.5 var(--font-ui);
+  writing-mode: horizontal-tb; text-orientation: mixed; text-indent: 0;
+  white-space: nowrap; overflow-wrap: normal; opacity: 1;
+}
+.post figure.tmblr-full span.tmblr-alt-text-helper { left: 4px; bottom: 4px; }
+.post .media-block > .npf-gallery {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .5rem; width: 100%; min-height: var(--line-length); padding: 1.5rem;
+  border: 1px solid var(--media-rule); border-radius: 3px;
+}
+.post .media-block .npf-gallery > .npf_row { width: min(100%, 31.25rem); height: auto; gap: .5rem; margin: 0; align-items: start; }
+.post .media-block .npf-gallery .npf_row > .npf_col { display: block; flex: var(--photo-weight, 1) 1 0; min-width: 0; height: auto; margin: 0; padding: 0; }
+.post .media-block .npf-gallery .npf_col > figure { position: relative; display: block; width: 100%; height: auto; margin: 0; }
+.post .media-block .npf-gallery .npf_col > figure > a { display: block; width: 100%; height: auto; }
+.post .media-block .npf-gallery .npf_col > figure img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
+/* Keep ALT on the image row, outside the caption, without moving controls. */
+.post figure.captioned-image,
+.post .media-block .npf-gallery .npf_col > figure.captioned-image {
+  display: grid; grid-template: "image" auto "caption" auto / minmax(0, 1fr);
+}
+.post figure.captioned-image > :is(img, picture, a) { grid-area: image; }
+.post figure.captioned-image > figcaption { grid-area: caption; min-width: 0; }
+.post figure.captioned-image > span.tmblr-alt-text-helper {
+  position: static; grid-area: image; align-self: end; justify-self: start;
+  margin: 0 0 4px 4px; z-index: 1;
+}
+/* An accepted native gallery takes a whole vertical line; prose continues left. */
+.npf-inband { display: block; writing-mode: inherit; width: var(--figure-width); height: var(--line-length); margin: 0 24px; padding: 0; break-inside: avoid; break-inside: avoid-column; }
+.npf-cursor { display: block; width: 0; height: var(--line-length); margin: 0; padding: 0; break-inside: avoid; }
+.post .text-flow[hidden], .post .media-block[hidden] { display: none; }
+.text-flow.ends-reading { margin-bottom: 0; }
+.post .npf-inband > .npf-gallery { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; writing-mode: horizontal-tb; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 24px; border: 1px solid var(--media-rule); border-radius: 3px; }
+.post .npf-inband .npf-gallery > .npf_row { max-width: 100%; height: auto; gap: 8px; margin: 0; align-items: start; }
+.post .npf-inband .npf-gallery .npf_row > .npf_col { display: block; flex: var(--photo-weight, 1) 1 0; min-width: 0; height: auto; margin: 0; padding: 0; }
+.post .npf-inband .npf-gallery .npf_col > figure { position: relative; display: block; width: 100%; height: auto; margin: 0; padding: 0; }
+.post .npf-inband .npf-gallery .npf_col > figure > a { display: block; width: 100%; height: auto; }
+.post .npf-inband .npf-gallery .npf_col > figure img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
+.post .media-block audio { display: block; width: 100%; max-width: 100%; }
+.post .media-block > figure:is(.npf-audio, :has(> audio)) { display: grid; justify-items: center; align-content: center; width: 100%; min-width: 0; min-height: var(--line-length); padding: 1.5rem; border: 1px solid var(--media-rule); border-radius: 3px; }
+.post .media-block > figure:is(.npf-audio, :has(> audio)) > figcaption { width: 100%; min-width: 0; margin: 0 0 .75rem; text-align: center; }
+.post .media-block .audio-caption .audio-details { flex: 1 1 0; min-width: 0; max-width: 100%; align-items: center; padding: 0; }
+.post .media-block .audio-details > span { max-width: 100%; }
+/* Keep each provider's control height; only constrain its available width. */
+.post .media-block > figure.npf-audio > iframe { display: block; width: min(100%, 31.25rem); }
+.post .media-block > .npf-link-block {
+  display: grid; place-items: center; width: 100%; min-height: var(--line-length);
+  margin: 0 auto; padding: 1.5rem; border: 1px solid var(--media-rule); border-radius: 3px;
+  writing-mode: horizontal-tb; text-align: start;
+}
+.post .media-block .npf-link-block > a { display: block; width: min(100%, 31.25rem); color: inherit; text-decoration: none; }
+.post .media-block .npf-link-block .poster { display: flex; align-items: flex-end; justify-content: center; height: 12rem; min-height: 12rem; padding: 0; background-size: contain; background-position: center; background-repeat: no-repeat; }
+.post .media-block .npf-link-block .poster::before { content: none; }
+.post .media-block .npf-link-block:not(.has-poster) .poster { min-height: 0; }
+.post .media-block .npf-link-block .title { position: relative; width: 100%; max-height: none; overflow: visible; padding: .5rem; color: var(--ink); background: var(--paper); font: 700 1.25rem/1.6 var(--font-reading); text-align: center; text-shadow: none; }
+.post .media-block .npf-link-block .bottom { padding: .75rem 0 0; font: .8125rem/1.8 var(--font-ui); }
+.post .media-block .npf-link-block .description { max-height: none; overflow: visible; font: inherit; }
+.post .media-block .npf-link-block .site-name { margin-top: .5rem; color: var(--muted); text-transform: none; }
+.post .media-block > .poll-post { width: min(100%, 31.25rem); padding: 1.5rem; border: 1px solid var(--rule); border-radius: 3px; writing-mode: horizontal-tb; text-align: start; font: 1rem/1.7 var(--font-ui); }
+.post .media-block .poll-post .poll-question { margin: 0 0 1rem; font: 600 1.125rem/1.7 var(--font-ui); }
+.post .media-block .poll-post .poll-row { display: block; width: 100%; height: auto; min-height: 44px; margin: .5rem 0; padding: .5rem .75rem; border: 1px solid var(--rule); border-radius: 3px; color: var(--link); background: transparent; font: 400 1rem/1.7 var(--font-ui); text-decoration: none; }
+.post .media-block .poll-post .poll-row p { margin: 0; }
+.post .media-block .poll-post .poll-row:hover { border-color: currentColor; }
+.post .media-block .poll-post .poll-open { display: block; margin-top: 1rem; font-size: .8125rem; }
+.link-card { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-height: var(--media-limit); padding: 1.5rem; text-align: center; text-decoration: none; }
+.link-card strong { display: block; font-size: 1.25rem; }
+.link-card small { font: .8125rem/1.6 var(--font-ui); }
+.link-card img { width: auto; max-height: min(12rem, 30svh); margin-bottom: 1rem; }
+.reblog-entry { margin-bottom: 2.5rem; }
+.reblog-author { margin: 0 0 1rem; font: .8125rem/1.6 var(--font-ui); }
+.typeset .chat-turn + .chat-turn { margin-block-start: 0; }
+.typeset .chat-turn.has-speaker { padding-inline-start: 2em; text-indent: -2em; }
+.chat-speaker { font-weight: 400; margin-inline-end: 1em; }
+.chat-line::before { content: "「"; }
+.chat-line::after { content: "」"; }
+.chat-line.is-quoted::before, .chat-line.is-quoted::after,
+.chat-line.is-empty::before, .chat-line.is-empty::after { content: none; }
+.post-notes { min-width: 0; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); writing-mode: horizontal-tb; text-align: start; font: .8125rem/1.8 var(--font-ui); overflow-wrap: anywhere; }
+.post-notes-title { margin: 0 0 .5rem; color: var(--muted); font: inherit; font-weight: 600; }
+.post-notes .notes { list-style: none; margin: 0; padding: 0; }
+.post-notes .notes > li.note { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: .75rem; align-items: start; margin: 0; padding: .75rem 0; }
+.post-notes .notes > li.note + li.note { border-top: 1px solid var(--rule); }
+.post-notes .note > .avatar_frame { grid-column: 1; grid-row: 1; display: block; float: none; width: 20px; height: 20px; margin: .1rem 0 0; padding: 0; line-height: 0; }
+.post-notes .avatar { display: block; float: none; width: 20px; height: 20px; margin: 0; border-radius: 3px; object-fit: cover; }
+.post-notes .note > .action { grid-column: 2; grid-row: 1; display: block; min-width: 0; margin: 0; padding: 0; text-align: start; }
+.post-notes .note > blockquote { grid-column: 2; min-width: 0; margin: .5rem 0 0; padding: .25rem 0 .25rem .75rem; border-left: 2px solid var(--rule); }
+.post-notes blockquote p { margin: 0; }
+.post-notes blockquote p + p { margin-top: .5em; }
+.post-notes .note > .clear { display: none; }
+.post-notes .more_notes_link_container { margin: .75rem 0 0; padding: 0; list-style: none; }
+.post-notes .more_notes_link { display: inline-block; padding: .5rem 0; }
+/* Use the same columns as the post area, so navigation shares its center. */
+.site-footer { display: grid; grid-template-columns: minmax(0, 1fr) 8rem; column-gap: 3rem; padding-block: 1rem 3rem; border-top: 1px solid var(--rule); font: .8125rem/1.7 var(--font-ui); color: var(--muted); }
+.site-footer > * { grid-column: 1; min-width: 0; }
+.pagination { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 1rem; width: min(100%, 32rem); margin: .5rem auto 2rem; writing-mode: horizontal-tb; }
+.pagination a { text-decoration: none; }
+.pagination a:hover { background: color-mix(in srgb, var(--ink) 5%, var(--paper)); }
+.pagination-older, .pagination-newer { display: flex; align-items: center; gap: .5em; min-height: 2.75rem; padding: .25rem .5rem; border-radius: 3px; white-space: nowrap; grid-row: 1; }
+.pagination-older { grid-column: 1; justify-self: start; }
+.pagination-newer { grid-column: 3; justify-self: end; }
+.pagination-pages { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.pagination-number { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem; border: 1px solid transparent; border-radius: 3px; font-variant-numeric: tabular-nums; }
+.pagination-number[aria-current="page"] { border-color: currentColor; color: var(--ink); }
+.oldfont, .trad, .classical, .kyuji { --font-reading: "Nagame Seiji", var(--font-system); --font-ui: var(--font-ui-seiji); font-family: var(--font-reading); font-synthesis-weight: auto; }
+.newfont, .modern, .shinji { --font-reading: var(--font-system); --font-ui: var(--font-ui-system); font-family: var(--font-system); font-synthesis-weight: auto; }
+{block:IfInkBleed}
+.site-title, .typeset { text-shadow: 0 0 .06em currentColor; }
+{/block:IfInkBleed}
+@media (max-width: 55rem) {
+  .site-layout { display: flex; flex-direction: column; gap: 1rem; }
+  .site-header { gap: 1.5rem; width: 100%; padding-block: 2rem 2.5rem; border-bottom: 1px solid var(--rule); }
+  .site-title { font-size: 3rem; max-height: 6em; }
+  .site-header > .avatar { width: 3rem; height: 3rem; }
+  .site-description { max-width: 24rem; }
+  .site-description .typeset { --line-length: 16em; }
+  main { width: 100%; }
+  .site-footer { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+}
+@media (max-width: 38rem) {
+  :root { --line-length: max(384px, 24rem, min({select:LineLength}, 65svh)); --column-gap: 2.5rem; }
+  .shell { width: calc(100% - 2rem); }
+  .site-nav { gap: .5rem 1rem; min-height: 4rem; padding-top: 3.5rem; }
+  .skip-link:focus { top: 3.5rem; }
+  .site-header { padding-block: 1.5rem 2rem; }
+  .site-title { font-size: 2.75rem; }
+  .post { margin-block: 2rem 3.5rem; }
+  .pagination { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem 1rem; }
+  .pagination-newer { grid-column: 2; }
+  .pagination-pages { grid-column: 1 / -1; justify-self: center; }
+  .pagination-index > .pagination-older, .pagination-index > .pagination-newer { grid-row: 2; }
+  .post-caption { width: calc(100% - 12px); }
+  .post-caption.is-body { width: 100%; }
+  .link-card { padding: .75rem; }
+  .link-card strong { font-size: 1rem; }
+  .link-card small { font-size: .6875rem; }
+  .link-card img { max-height: 8rem; }
+}
+/* Adopted typography: audio, answers and NPF. */
+/* NPF prose keeps the selected reading font and authored inline markup. */
+.typeset p.npf_quote {
+  margin: 1em 1.9rem;
+  padding-inline-start: 1em;
+  border-inline-start: 1px solid var(--rule);
+  font-family: var(--font-reading);
+  font-size: inherit;
+  line-height: 1.9;
+}
 
-main {
- flex: none;
- width:831px;
- display:flex;
- flex-direction:row-reverse;
- flex-wrap:wrap;
-}
-article {
- flex:none;
- height:{select:LineLength}; /* often overridden */
- width:702px;
-}
-aside {
- flex:none;
- height:{select:LineLength};
- width:129px;
- align-self:flex-end;
-}
-#footer {
- width: 702px; /* the same as article */
- margin: 2em auto;
-}
-article.t__block {
- min-height: {select:LineLength};
-}
-/* Video, Audio centering */
-article.t__block {
- position:relative;
-}
-article.t__block > * {
- display:block;
- position:absolute;
- left:0; top:0; right:0; bottom:0;
- margin:auto;
-}
-/* Photoset centering */
-article.t__block {
- text-align: center;
-}
-/* Photo, Panorama centering */
-article.t__block {
- background-repeat: no-repeat;
- background-position: center center;
- background-size: contain;
-}
-/* Link centering */
-article.t__link > a {
- display:table;
- width: 100%;
- height:100%;
-}
-article.t__link > a > * {
- display: table-cell;
- vertical-align: middle;
-}
-/* Quote centering */
-article.t__shortquote,
-article.t__mediumquote {
-         writing-mode: lr-tb; /* IE */
- -webkit-writing-mode: horizontal-tb; /* Safari */
-         writing-mode: horizontal-tb;
-}
-article.t__shortquote > blockquote,
-article.t__mediumquote > blockquote {
-         writing-mode: tb-rl; /* IE */
- -webkit-writing-mode: vertical-rl; /* Safari */
-         writing-mode: vertical-rl;
- margin: 0 auto;
-}
-/* Firefox */
-@-moz-document url-prefix() {
- article.t__shortquote,
- article.t__mediumquote {
-  display:table-cell;
-  text-align:center;
-  border-top: 3em solid rgba(0,0,0,0);
- }
- article.t__shortquote > blockquote,
- article.t__mediumquote > blockquote {
-  text-align:left;
-  display:inline;
-  height: {select:LineLength};
- }
-}
-/* IE, Edge */
-_:-ms-lang(x), article.t__shortquote,
-               article.t__mediumquote {
-  display:table-cell;
-  text-align:center;
-  border-top: 3em solid rgba(0,0,0,0);
-}
-_:-ms-lang(x), article.t__shortquote > blockquote,
-               article.t__mediumquote > blockquote {
-  text-align:left;
-  display:inline;
-  height: {select:LineLength};
+.typeset p.npf_chat {
+  font-family: var(--font-reading);
+  font-size: inherit;
+  line-height: 1.9;
 }
 
-article.t__message {
- display:flex;
- justify-content:center;
- align-items:center;
+/* Body headings are distinct from the legacy post title. */
+.typeset h1.npf-body-heading { font-size: 1.5rem; }
+.typeset h2.npf-body-heading { font-size: 1.25rem; }
+
+/* A run containing only the continuation link takes its natural length. */
+.text-flow.read-more-flow {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-end: 1.5rem;
+}
+.read-more-flow > .typeset {
+  width: max-content;
+  max-width: 100%;
+  height: max-content;
+  max-height: var(--line-length);
+  column-width: auto;
+  text-align: start;
 }
 
-/* Typesetting - basic rule */
-html {
- font: normal 12pt/1.9 {select:Font};
- letter-spacing: -.03em;
- text-align: justify;
- text-shadow: 0 0 .1em rgba(0,0,0,.4);
- color: {color:Text};
+
+
+
+/* Consecutive turns follow the adopted Japanese chat spacing. */
+.typeset p.npf_chat + p.npf_chat { margin-block-start: 0; }
+
+/* A heading introduces the material on its left in vertical-rl. */
+.typeset .npf-body-heading {
+  margin: 0;
+  margin-block-start: 1.9rem;
+  margin-block-end: 0;
+  padding-block-end: .75rem;
 }
-/* IE, Edge */
-_:-ms-lang(x), html {
- text-shadow: 0 0 2px rgba(0,0,0,.4);
+.typeset > .npf-leading-heading:first-child,
+.typeset > :first-child .npf-leading-heading { margin-block-start: 0; }
+.typeset .npf-body-heading + :is(p, blockquote, ul, ol, div):not(.npf-inband):not(.npf-cursor) {
+  margin-block-start: 0;
 }
-a {
- text-decoration: none;
- color: {color:Link};
- transition: color .2s linear;}
-a:hover,a:active {
- color: {color:Text};}
-h1 a,
-h2 a,
-h3 a,
-h4 a,
-h5 a,
-h6 a {
- color: {color:Text};
+/* A quiet, aligned label and the browser's original controls form one unit. */
+.post .media-block > figure.npf-audio > figcaption {
+  display: block; width: min(100%, 31.25rem); min-width: 0;
+  margin: 0 0 .75rem; padding: 0 .875rem;
+  writing-mode: horizontal-tb; text-align: start;
+  font: 400 .8125rem/1.65 var(--font-ui);
 }
-article h1,
-article h2,
-article h3,
-article h4,
-article h5,
-article h6 {
- line-height: 1.9rem;
+.post .media-block > figure.npf-audio .audio-heading {
+  margin: 0; padding: 0; color: var(--ink);
+  font: 400 1.125rem/1.5 var(--font-ui);
+  overflow-wrap: anywhere; text-align: start;
 }
-article h1 {
- font-size: 1.6rem;
- font-weight: bold;
- margin: 4rem 2.85rem 0 2.85rem; /* 1.9 [rem/line] x (4 - 1) [lines] = 5.7 [rem] */
+.post .media-block > figure.npf-audio .audio-heading a { color: inherit; text-decoration: none; }
+.post .media-block > figure.npf-audio .audio-heading + .audio-details { margin-top: .25rem; }
+.post .media-block .audio-caption .audio-details {
+  display: flex; flex-direction: column; flex: 1 1 0; gap: .125rem;
+  min-width: 0; max-width: 100%; padding: 0; align-items: flex-start;
+  color: var(--muted); text-align: start;
+  font: 400 .8125rem/1.65 var(--font-ui);
 }
-article h2 {
- font-size: 1.35rem;
- font-weight: bold;
- margin: 6rem 1.9rem 0 1.9rem; /* 1.9 [rem/line] x (3 - 1) [lines] = 3.8 [rem] */
+.post .media-block .audio-details > .title { color: var(--ink); font: 500 1rem/1.5 var(--font-ui); }
+.post .media-block .audio-details > [hidden],
+.post .media-block .audio-details > :empty { display: none; }
+.post .media-block > figure.npf-audio > audio,
+.post .legacy-audio audio { width: min(100%, 31.25rem); }
+/* Names identify a speaker; they are not post headings. */
+.typeset .answer-person {
+  margin: 0 0 0 .5rem; padding: 0;
+  color: var(--muted); font: 400 .8125rem/1.9 var(--font-ui);
+  text-align: start; break-after: avoid;
 }
-article h3 {
- font-size: 1.15rem;
- font-weight: normal;
- margin: 8rem 0.95rem 0 0.95rem; /* 1.9 [rem/line] x (2 - 1) [lines] = 1.9 [rem] */
+.answer-role { margin-inline-end: 1em; }
+.answer-name a { color: inherit; }
+.answer-question-text { padding-inline-start: 1em; }
+.typeset .answer-person.answer-section-start { margin-block-start: 1.5rem; }
+.answer-block.mixed-flow + .answer-block,
+.post-content > .answer-block + .answer-block { margin-top: 2rem; }
+.answer-block[hidden], .answer-person[hidden] { display: none; }
+
+.answer-single-image > p { margin: 0; }
+
+/* A figure with its own caption stays independent, retaining that caption. */
+.post .media-block .npf-gallery .npf_col figure.answer-single-image:has(figcaption) img {
+  width: auto; height: auto; max-width: 100%;
+  max-height: calc(var(--line-length) - 3rem); margin-inline: auto;
 }
-article h4,
-article h5,
-article h6 {
- font-size: 1rem;
- font-weight: normal;
- margin: 10rem 0.95rem 0 0.95rem; /* 1.9 [rem/line] x (2 - 1) [lines] = 1.9 [rem] */
-}
-article p {
- display:inline;
- margin:0;
-}
-article p:after {
- content: '\A';
- white-space: pre;
-}
-article ol,
-article ul {
- margin: 0;
- list-style-type:none;
- padding-top:2em;
-}
-article ol {
- counter-reset:ol;
-}
-article li {
- text-indent:-2em;
-}
-article ol > li:before {
- counter-increment: ol;
- content: counter(ol, cjk-ideographic) "　";
-}
-article ul > li:before {
-    content: "一　"; /* hitotsu */
-}
-article blockquote {
- margin: 2em 1.9rem 0 1.9rem;
-}
-code,kbd,samp,tt,var {
- font-family: monospace;
- font-size: .84rem;
-}
-rt {
- font-size: 50%;
- line-height: 0;
+.answer-single-image figcaption {
+  max-width: 31.25rem; font: 400 .8125rem/1.7 var(--font-ui);
 }
 
-/* specific rules */
-#menu,article.t__message,aside,#footer {
- font: normal 9pt/1.9 YuGo,sans-serif;
- letter-spacing:0;
- text-shadow:none;
- color:#888;
+@media (prefers-reduced-motion: no-preference) { a { transition: color .15s; } }
+@media print {
+  :root { color-scheme: only light; --ink: #222; --paper: #fff; --link: #333; --media-rule: #888; --speaker-question-paper: #f3f0e8; --avatar-paper: #eeeae2; --avatar-ink: #a5a39b; }
+  .site-nav, .site-header, .post-actions, .pagination { display: none; }
+  .site-layout, .post-layout { display: block; }
+  .post-colophon { display: block; width: auto; height: auto; }
+  .post-date { writing-mode: horizontal-tb; }
+  .shell { width: 100%; }
+  .text-flow { height: auto !important; overflow: visible; }
+  .typeset { writing-mode: horizontal-tb; height: auto; columns: auto; }
+  .read-more-flow > .typeset { width: 100%; height: auto; max-height: none; }
+  .npf-inband { width: auto; height: auto; margin: 1rem 0; }
+  .post .npf-inband > .npf-gallery { height: auto; }
+  .post-meta { border-top: 1px solid; }
 }
-#menu a,
-aside a,
-#footer a {
-    color: #888;
+/* Adopted reblog typography. */
+/* Reblog authors belong beside their content; retain a boundary per author. */
+.reblog-entry {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem; align-items: start; margin: 0 0 2.5rem;
 }
-#menu a:hover,
-#menu a:active,
-aside a:hover,
-aside a:active,
-#footer .t__copyright a:hover,
-#footer .t__copyright a:active {
- color: {color:Text};
+.reblog-entry:last-child { margin-bottom: 0; }
+.reblog-entry > .reblog-author {
+  grid-column: 2; grid-row: 1; margin: 0; padding: 0;
+  writing-mode: vertical-rl; text-orientation: mixed;
+  inline-size: max-content; max-inline-size: var(--line-length);
+  font: 400 .8125rem/1.7 var(--font-ui); color: var(--muted);
+  text-align: start; overflow-wrap: anywhere; line-break: strict;
 }
-#menu {
- height: 5rem;
+.reblog-author a { color: inherit; text-decoration: none; }
+.reblog-author a:hover { text-decoration-line: overline; text-underline-position: right; }
+.reblog-role, .reblog-state { margin-inline-end: 1em; }
+.reblog-state { margin-inline-start: 1em; margin-inline-end: 0; }
+.reblog-body { grid-column: 1; grid-row: 1; min-width: 0; }
+.reblog-body > :nth-last-child(1 of :not([hidden])) { margin-bottom: 0; }
+.reblog-entry[hidden] { display: none; }
+.reblog-caption { text-align: start; }
+.reblog-caption .reblog-long { font: .875rem/1.9 var(--font-reading); }
+.reblog-caption .reblog-short { display: block; }
+.reblog-caption .reblog-short > .reblog-author {
+  writing-mode: horizontal-tb; inline-size: auto; max-inline-size: none;
+  margin-bottom: .5rem; font: .75rem/1.7 var(--font-ui); text-align: center;
 }
-#menu ul {
- list-style-type: none;
- margin:0;
- padding:0 5px;
+.reblog-caption .reblog-short .reblog-role { margin-inline-end: .75em; }
+.reblog-caption .reblog-short .reblog-state { margin-inline-start: .75em; }
+.reblog-short > .reblog-body { font: .8125rem/1.55 var(--font-ui); }
+.reblog-short > .reblog-body:not(.is-centered) { text-align: start; }
+.reblog-short > .reblog-body.is-centered { text-align: center; }
+.reblog-short > .reblog-body p + p { margin-top: .6em; }
+.reblog-compact-flow > .typeset {
+  height: max-content; max-height: var(--line-length); column-width: auto;
 }
-#menu li {
- display:inline-block;
- height:2rem;
- line-height:2rem;
- padding: 0;
-}
-#menu li:after {
-    content: "    |    ";
-    white-space:pre;
-}
-#menu li:last-child:after {
- content:none;
-}
-#menu form {
- display:inline-block;
- position:relative;
-}
-#menu input[type=text] {
-    margin:0;
-    height:20px;
-    border:1px solid #bbb;
-    border-radius:3px;
-    padding-left:5px;
-    padding-right:20px;
-    font-size:9pt;
-    color:#888;
-}
-#menu input[type=submit] {
- width:20px;
- height:20px;
- border:0;
- background:transparent;
- cursor:pointer;
- Font-family:EmojiSymbols;
- position: absolute;
- margin: auto;
- right:0; top:0; bottom:0;
- color: #bbb;
- line-height:0;
- font-size:8pt;
-}
-#menu input:focus {
- outline:none;
-}
-#menu .arrow {
- font-size: 6pt;
-}
-.t__title {
- font-size: 4rem;
- font-weight: bold;
- white-space: nowrap;
- padding-top:4rem;
- padding-bottom: 4rem;
-}
-.t__avatar {
- display:block;
- margin-bottom:3rem;
-}
-.t__avatar.circle {
- border-radius:50%;
-}
-.t__avatar.square {
- border-radius:3px;
-}
-.t__description {
- height: 40em;
- font-size: .84rem;
-}
-article {
- margin-top: 3em;
-}
-article.t__text {
- /* Chrome, Opera */
- -webkit-column-width: {select:LineLength};
- -webkit-column-gap: 3em;
- -webkit-column-fill: auto;
- /* Firefox */
- -moz-column-width: {select:LineLength};
- -moz-column-gap: 3em;
- -moz-column-fill: auto;
 
- column-width: {select:LineLength};
- column-gap: 3em;
- column-fill: auto;
+.reblog-author-link:empty { display: none; }
+
+.reblog-caption:has(> .reblog-trail > :is(.reblog-entry:not([hidden]), .reblog-reading-stream)) > .reblog-fallback,
+.reblog-fallback[hidden], .reblog-trail:not(.reblog-stream):not(:has(> .reblog-entry:not([hidden]), > .reblog-reading-stream)) { display: none; }
+.reblog-legacy-body { width: 100%; margin: 1.5rem 0 0; font: .875rem/1.9 var(--font-reading); }
+.reblog-fallback.is-centered { text-align: center; }
+@media print {
+  .reblog-entry { display: block; }
+  .reblog-entry > .reblog-author { writing-mode: horizontal-tb; max-inline-size: none; margin-bottom: .5rem; }
+  .reblog-compact-flow > .typeset { height: auto; max-height: none; }
 }
-article.t__block {
- border: 1px solid #888;
- border-radius:3px;
- box-sizing:border-box;
+
+.reblog-caption .reblog-long .typeset p + p,
+.reblog-legacy-body .typeset p + p { margin-top: 0; }
+
+/* Plain short caption runs stay horizontal even beside an embedded player. */
+.reblog-short-caption-flow > .typeset {
+  writing-mode: horizontal-tb; width: 100%; height: auto; max-height: none;
+  columns: auto; font: .8125rem/1.55 var(--font-ui); text-align: start;
 }
-article.t__quote .source {
- margin: 4em 0 0 1.9rem;
- text-align: right;
- font-size: .84rem;
- line-height: 1.9rem;
+.reblog-short-caption-flow > .typeset.is-centered { text-align: center; }
+.reblog-short-caption-flow > .typeset p + p { margin: .6em 0 0; }
+.reblog-body > .media-block > iframe,
+.reblog-fallback > .media-block > iframe { display: block; }
+
+@media screen {
+  .reblog-short-caption-flow > .typeset a {
+    text-decoration-line: underline; text-underline-position: auto;
+  }
 }
-article.t__quote .source:before {content: '\FF08'}
-article.t__quote .source:after {content: '\FF09'}
-article.t__chat .item {
- display:list-item;
- list-style-type:none;
- margin-top:1em;
- text-indent: -1em;
+
+/* Legacy reblog attribution is explicitly marked inside the preserved prose. */
+.post-reading .tumblr_blog {
+  font: 400 .8125rem/1.7 var(--font-ui); color: var(--muted);
+  text-decoration: none;
 }
-article.t__link > a {
- font-family: YuGo,sans-serif;
- font-size: 1.35rem;
- color: {color:Text};
- text-shadow: 0 0 1px {color:Text}, 0 0 5px #fff, 0 0 10px #fff;
- background: linear-gradient(to bottom, rgba(160,160,160,.5), rgba(255,255,255,.5), rgba(255,255,255,.5));
+.post-reading a.tumblr_blog:hover { text-decoration-line: underline; }
+@media screen {
+  .typeset a.tumblr_blog:hover {
+    text-decoration-line: overline; text-underline-position: right;
+  }
+  .reblog-short-caption-flow > .typeset a.tumblr_blog:hover,
+  .reblog-caption .reblog-short > .reblog-author a:hover {
+    text-decoration-line: underline; text-underline-position: auto;
+  }
 }
-article.t__chat .line {quotes: "「" "」" "『" "』"}
-article.t__chat .line:before {content: open-quote}
-article.t__chat .line:after { content:close-quote}
-aside {
- text-align: right;
- vertical-align: middle;
+
+/* Adopted continuous reblog typography. */
+/* A native trail can share columns without losing its visible author labels. */
+.reblog-reading-stream { font: .875rem/1.9 var(--font-reading); }
+.reblog-caption .reblog-reading-stream .typeset p + p { margin-top: 0; }
+.reblog-caption .reblog-reading-stream .reblog-short-caption-flow > .typeset p + p { margin-top: .6em; }
+:is(.typeset, .reblog-inline-trail) > .reblog-stream-author {
+  margin: 0; padding: 0; inline-size: auto; max-inline-size: none;
+  font: 400 .8125rem/1.7 var(--font-ui); color: var(--muted);
+  text-align: start; break-after: avoid; break-after: avoid-column;
 }
-aside .t__pubdata {
- display: block;
- font-family: {select:Font};
- font-size:.84rem;
- text-shadow: 0 0 .1em rgba(0,0,0,.4);
- color: {color:Text};
+:is(.typeset, .reblog-inline-trail) > .reblog-stream-author:not(:first-child) { margin-block-start: 1.5rem; }
+:is(.typeset, .reblog-inline-trail) > .reblog-stream-author + * { margin-block-start: .5rem; }
+.reblog-stream > .text-flow:last-child { margin-bottom: 0; }
+.reblog-caption > .reblog-trail > .reblog-reading-stream + *,
+.reblog-caption > .reblog-trail > * + .reblog-reading-stream { margin-top: 2.5rem; }
+.reblog-credited-media {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start; gap: 1rem; width: 100%; writing-mode: horizontal-tb;
 }
-aside .t__pubdata a {
- color: {color:Text};
+.reblog-credited-media > .reblog-author {
+  grid-column: 2; grid-row: 1; margin: 0; padding: 0;
+  writing-mode: vertical-rl; text-orientation: mixed;
+  inline-size: max-content; max-inline-size: var(--line-length);
+  font: 400 .8125rem/1.7 var(--font-ui); color: var(--muted);
+  text-align: start; overflow-wrap: anywhere; line-break: strict;
 }
-aside .t__permalink:empty:before {
-/* content:'{lang:Permalink for this post}'; */
- content:'無題';
+.reblog-credited-media > .media-block { grid-column: 1; grid-row: 1; width: 100%; margin: 0; }
+.reblog-stream .media-block > iframe { display: block; }
+@media print {
+  .reblog-credited-media { display: block; }
+  .reblog-credited-media > .reblog-author { writing-mode: horizontal-tb; max-inline-size: none; margin-bottom: .5rem; }
 }
-aside .t__time {white-space: nowrap;}
-aside .t__time:before {content:'（'}
-aside .t__time:after {content:'）'}
-aside .t__list {
- display: inline-block;
- list-style-type:none;
- padding: 0;
+
+/* A nested text trail is an indented group within the same column flow. */
+.typeset .reblog-inline-trail {
+  display: block; writing-mode: inherit;
+  margin: 0; margin-block-start: 1.5rem;
+  padding-inline-start: 1em; border-inline-start: 1px solid var(--rule);
+  break-inside: auto;
 }
-aside .t__list > li {
- display: inline-block;
- padding-top: 1em;
+.typeset .reblog-inline-trail > .reblog-stream-author:first-child { margin-block-start: 0; }
+
+/* Keep text and controls at their original sizes; only reflow the panel width. */
+.post .poll-post.poll-figure {
+  display: grid; place-items: center; width: 100%; min-width: 0;
+  min-height: var(--line-length); margin: 0; padding: 24px;
+  border: 1px solid var(--media-rule); border-radius: 3px;
+  writing-mode: horizontal-tb; text-align: start;
+  font: 1rem/1.7 var(--font-ui);
 }
-aside .t__list.buttons > li {
- line-height:18px;
- transition: opacity .2s linear;
- opacity: .5;
+.poll-figure-panel { width: min(100%, 500px); min-width: 0; }
+.post .poll-post.poll-figure .poll-question {
+  margin: 0 0 1rem; font: 600 1.125rem/1.7 var(--font-ui);
 }
-aside .t__list.buttons > li:hover {
-    opacity:1
+.post .poll-post.poll-figure .poll-row {
+  display: block; width: 100%; height: auto; min-height: 44px;
+  margin: .5rem 0; padding: .5rem .75rem;
+  border: 1px solid var(--rule); border-radius: 3px;
+  color: var(--link); background: transparent;
+  font: 400 1rem/1.7 var(--font-ui); text-decoration: none;
 }
-.t__permalink * {
- display:inline;
+.post .poll-post.poll-figure .poll-row p { margin: 0; }
+.post .poll-post.poll-figure .poll-row:hover { border-color: currentColor; }
+.post .poll-post.poll-figure :is(.poll-question, .poll-row, .poll-open) {
+  white-space: normal; overflow-wrap: anywhere;
 }
-#footer hr {
- border: 0;
- height: 1px;
- background: linear-gradient(to right, rgba(0,0,0,0), rgba(0,0,0,.75), rgba(0,0,0,0));
+.post .poll-post.poll-figure .poll-open {
+  display: block; width: fit-content; max-width: 100%; margin-top: 1rem;
+  font: .8125rem/1.7 var(--font-ui); text-decoration-line: underline;
+  text-underline-position: auto; text-underline-offset: .15em;
 }
-#footer nav ul {
- padding:0;
- display:flex;
- flex-direction: row-reverse;
- justify-content:center;
- list-style-type:none;
+.post .poll-figure-unit > .media-block { margin-bottom: 0; }
+.post .poll-figure-unit > .poll-description:not(.is-body) { text-align: start; }
+.post .poll-figure-unit > .poll-description.is-centered { text-align: center; }
+.poll-figure-unit + :not(.post-caption) { margin-top: 2.5rem; }
+.post .poll-post.poll-measuring {
+  width: var(--poll-measure-width); min-height: 0; height: auto;
 }
-#footer nav li {
- flex:none;
- min-width:1.2rem;
- height:1.2rem;
- line-height:1.2rem;
- margin: 2px;
- padding: 0;
- text-align:center;
- vertical-align: middle;
+.post .poll-inband > .poll-post.poll-figure {
+  width: 100%; height: 100%; min-height: 0;
 }
-#footer nav .current_page,
-#footer nav .jump_page {
- font-size:8pt;
+@media print {
+  .poll-inband { width: auto; height: auto; margin: 1rem 0; }
+  .post .poll-inband > .poll-post.poll-figure { height: auto; }
 }
-#footer nav li.current_page {
- color: #fff;
- background: #aaa;
+
+.post .poll-band {
+  display: flex; flex-direction: row-reverse; align-items: flex-start;
+  width: 100%; min-width: 0; margin: 0 0 40px; padding: 0;
+  writing-mode: horizontal-tb; direction: ltr;
 }
-#footer nav a {
- display:block;
- transition:color .2s linear;
- color: #888;
+.post .poll-band > .poll-band-cell {
+  flex: none; min-width: 0; max-width: 100%; margin-top: 0; margin-bottom: 0;
 }
-#footer nav a:hover {
- color: #000;
+.post .poll-band > .text-flow { overflow: visible; }
+.post .poll-band > .text-flow:not(.heading-flow):not(.read-more-flow) > .typeset {
+  width: 100%; height: var(--line-length);
+  column-width: var(--line-length); column-gap: var(--column-gap);
 }
-#footer nav .t__nextprev_page {
- visibility: hidden;
- font-size: 6pt;
+.post .poll-band > .media-block { overflow: visible; text-align: start; }
+.post .poll-band .poll-post.poll-figure {
+  width: 100%; height: auto; min-height: var(--line-length);
 }
-#footer .t__copyright {
- margin: 0 1em;
+.post .poll-last-part { margin-bottom: 0; }
+.post .poll-prefix-band { position: relative; display: block; }
+.post .poll-prefix-band > .poll-prefix-flow { position: relative; margin-right: 0; }
+
+/* Adopted poll typography. */
+/* Local speaker identity prototype v2. */
+/* Native answer commentary speaker prototype. */
+/* Local speaker cues; preserve the accepted prose and caption flow. */
+.speaker-person {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  font: 400 .8125rem/1.7 var(--font-ui);
+  overflow-wrap: anywhere;
+  line-break: strict;
 }
-ol.notes {
- flex:none;
- width: 702px;
- padding: 20px 60px;
- list-style:none;
- font: normal 8pt/1.9 Yugo,sans-serif;
- text-shadow:none;
- color: #222;
- background: #eee;
- border-radius:3px;
- box-sizing:border-box;
- text-align: right;
+.typeset .speaker-person {
+  text-align: start;
+  text-indent: 0;
+  break-after: avoid-column;
+  break-inside: avoid;
+  break-inside: avoid-column;
 }
-ol.notes img {
- display:none;
+.speaker-person > :is(.answer-name, .answer-role, .reblog-name, .reblog-author-link, .reblog-state):not(.speaker-role-semantic) {
+  max-inline-size: 100%;
 }
-.t__emoji {
- font-family: EmojiSymbols;
+.speaker-person > :is(.answer-name, .reblog-name, .reblog-author-link) {
+  flex: 0 1 auto;
+  min-inline-size: 0;
 }
-.oldfont, .trad, .classical, .kyuji {
- font-family: Asebi,YuMin,serif !important;
+.speaker-person > :is(.speaker-avatar, .speaker-symbol, .answer-role, .reblog-state) {
+  flex: none;
 }
-.newfont, .modern, .shinji {
- font-family: YuMin,serif !important;
+.reblog-caption .reblog-short > .speaker-person {
+  justify-content: center;
 }
+.speaker-avatar {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  inline-size: 24px;
+  block-size: 24px;
+  margin-inline-end: .5em;
+  border: 1px solid var(--rule);
+  border-radius: var(--avatar-radius);
+  box-sizing: border-box;
+  writing-mode: inherit;
+  vertical-align: middle;
+  background-color: var(--avatar-paper);
+  background-image: var(--speaker-avatar-image, none),
+    radial-gradient(circle at 50% 34%, var(--avatar-ink) 0 3px, transparent 3.4px),
+    radial-gradient(ellipse at 50% 100%, var(--avatar-ink) 0 8px, transparent 8.4px);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.speaker-symbol {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  inline-size: 12px;
+  block-size: 12px;
+  margin-inline-end: .35em;
+  writing-mode: inherit;
+  vertical-align: middle;
+  color: var(--muted);
+}
+.speaker-symbol svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: none;
+}
+.speaker-symbol-reblog.is-original { display: none; }
+.speaker-person > .speaker-answer-suffix { margin: 0; padding: 0; }
+.speaker-person .speaker-role-semantic {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.speaker-unattributed > .speaker-owner-avatar,
+.speaker-unattributed > .speaker-owner-name,
+.speaker-unattributed > .speaker-answer-suffix { display: none; }
+.speaker-owner-name:empty { display: none; }
+
+/* Keep a question distinct without wrapping every contribution in a card. */
+.answer-question-text {
+  position: relative;
+  margin: 0;
+  padding-inline: .75em;
+  padding-block: .65em;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--speaker-question-paper);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  break-inside: auto;
+}
+.answer-question-text::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: -4px;
+  width: 6px;
+  height: 6px;
+  background: var(--speaker-question-paper);
+  border-top: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  transform: rotate(45deg);
+}
+@media print {
+  .answer-question-text { background: transparent; }
+  .answer-question-text::before { display: none; }
+}
+
+/* Original reblog image cells prototype. */
+/* Source images occupy full-height cells in the same vertical prose flow. */
+.post.speaker-original-image-post .post-content {
+  display:block; writing-mode:horizontal-tb; min-height:0; padding:0; border:0;
+}
+.post .typeset .speaker-inband-media {
+  display: flex; flex-direction: column; align-items: stretch; justify-content: center;
+  writing-mode: horizontal-tb; width: 190px; height: var(--line-length);
+  margin: 0 12px; padding: 0; max-width: none; min-width: 0;
+  border: 0; break-inside: avoid; break-inside: avoid-column;
+  vertical-align: top; box-sizing: border-box;
+}
+.post .speaker-inband-media .speaker-image-frame {
+  display: grid; place-items: center; flex: 0 0 auto;
+  width: 100%; min-width: 0; min-height: 0; margin: 0; padding: 24px;
+  writing-mode: horizontal-tb; border: 1px solid var(--media-rule); border-radius: 3px;
+  box-sizing: border-box; overflow: visible;
+}
+.post .speaker-image-frame > :is(a,picture) { display: grid; place-items: center; width: 100%; max-height: 100%; }
+.post .speaker-image-frame img { display: block; width: auto; height: auto; max-width: 100%; object-fit: contain; margin: 0 auto; }
+.post .speaker-image-frame .npf-gallery,
+.post .speaker-image-frame .photoset-grid { display:flex; flex-direction:column; align-items:stretch; width:100%; min-height:0; gap:8px; margin:0; padding:0; border:0; }
+.post .speaker-image-frame :is(.npf_row,.photoset-row) { display:flex; width:100%; gap:8px; margin:0; align-items:start; }
+.post .speaker-image-frame :is(.npf_col,.photoset-row > figure) { flex:var(--photo-weight,1) 1 0; min-width:0; margin:0; }
+.post .speaker-image-frame :is(figure,figure > a) { display:block; position:relative; width:100%; height:auto; margin:0; padding:0; }
+.post .speaker-inband-media > .speaker-original-short-caption {
+  flex:0 0 auto; width:100%; min-width:0; max-width:none; margin:8px 0 0; padding:0;
+  writing-mode:horizontal-tb; font:400 13px/1.7 var(--font-ui); text-align:center;
+  color:var(--ink); overflow-wrap:anywhere;
+}
+.post .speaker-original-short-caption p { margin:0; }
+.post .speaker-original-short-caption p + p { margin-top:.6em; }
+.post .typeset .speaker-original-short-caption a { text-decoration-line:underline; text-underline-position:auto; }
+.post figure.speaker-original-figure {
+  display:block; writing-mode:inherit; margin:0; padding:0; border:0;
+  width:auto; max-width:none; height:auto; break-inside:auto;
+}
+.post .typeset .speaker-original-long-caption {
+  display:block; writing-mode:inherit; margin:0; padding:0;
+  font:400 14px/1.9 var(--font-reading); text-align:start;
+}
+@media print {
+ .post .typeset .speaker-inband-media { width:auto!important; height:auto; max-width:100%; margin:1em 0; }
+}
+
+/* nagame:source-notes:start */
+/* Full-SMALL paragraphs are small notes; their wording is not interpreted. */
+.typeset :is(.source, .nagame-small-note) {
+  font-size: .8125rem;
+  line-height: 1.8;
+  text-indent: 0;
+}
+.typeset .nagame-small-note {
+  margin-block-start: 1.9rem;
+  text-align: end;
+}
+.typeset .nagame-small-note + .nagame-small-note {
+  margin-block-start: .6em;
+}
+.typeset .source p {
+  margin: 0;
+  text-indent: 0;
+}
+.typeset .source p + p {
+  margin-block-start: .6em;
+}
+/* Source text already has a small reading size; do not shrink it twice. */
+:is(.typeset, .post-caption, figcaption) :is(.source, .nagame-small-note) small,
+figcaption.source small {
+  font-size: inherit;
+}
+/* CITE supplies a title's meaning; outer explicit emphasis remains inherited. */
+cite {
+  font-style: inherit;
+}
+
+/* A caption can exceed a narrow image symmetrically, without enlarging it. */
+:root { --source-caption-min-width: 18rem; }
+.post .media-block > figure.captioned-image {
+  width: fit-content;
+  min-width: min(100%, var(--source-caption-min-width));
+  max-width: 100%;
+  margin-inline: auto;
+  grid-template: ". image ." auto "caption caption caption" auto /
+    minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr);
+}
+.post .media-block > figure.captioned-image > figcaption {
+  contain: inline-size;
+}
+/* nagame:source-notes:end */
+
 {CustomCSS}
 </style>
 </head>
-<body>
-<nav id="menu">
- <ul>
-  <li><form action="/search" method="get">
-   <input type="text" name="q" value="{SearchQuery}" placeholder="{Title}"><input type="submit" value="&#x1F50D;"></form>
-  <li><a href="/archive/">{lang:Archive}</a>
-  {block:PostSummary}
-  <li><a href="{Permalink}">{PostSummary}</a>
-  {/block:PostSummary}
-  {block:DayPage}
-  <li>日付：{Year}年{MonthNumber}月{DayOfMonth}日
-  {/block:DayPage}
-  {block:TagPage}
-   <li><a href="{TagURLChrono}">タグ：{Tag}</a>
-  {/block:TagPage}
-  {block:SearchPage}
-   <li>検索：{SearchQuery}
-  {/block:SearchPage}
- </ul>
+<body data-blog-name="{Name}" data-avatar-shape="{AvatarShape}" data-reading-font="{select:Font}">
+<a class="skip-link" href="#posts">本文へ</a>
+<nav class="site-nav shell" aria-label="ブログのメニュー">
+  <form class="search" action="/search" method="get" role="search">
+    <input type="search" name="q" value="{SearchQuery}" placeholder="{lang:Search}" aria-label="{lang:Search}">
+    <button type="submit" aria-label="{lang:Search}" title="{lang:Search}"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg></button>
+  </form>
+  <ul>
+    <li><a href="/archive">{lang:Archive}</a></li>
+    {block:HasPages}{block:Pages}<li><a href="{URL}">{Label}</a></li>{/block:Pages}{/block:HasPages}
+    {block:AskEnabled}<li><a href="/ask">{AskLabel}</a></li>{/block:AskEnabled}
+    {block:SubmissionsEnabled}<li><a href="/submit">{SubmitLabel}</a></li>{/block:SubmissionsEnabled}
+  </ul>
+  <label class="color-mode" hidden title="配色を変更">
+    <svg class="color-mode-icon color-mode-icon-auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg>
+    <svg class="color-mode-icon color-mode-icon-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+    <svg class="color-mode-icon color-mode-icon-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.5 6.5 0 0 0 9.7 9.7Z"/></svg>
+    <select id="color-mode-select" aria-label="ページの配色">
+      <option value="auto">自動</option><option value="light">明るい</option><option value="dark">暗い</option>
+    </select>
+  </label>
 </nav>
-<div id="container">
-<header id="header">
- {block:ShowTitle}
- <h1 class="t__title" title="{Title}"><a href="/">{Title}</a></h1>
- {/block:ShowTitle}
- {block:ShowAvatar}
- <img class="t__avatar {AvatarShape}" src="{PortraitURL-96}" width="96" height="96" alt="avatar">
- {/block:ShowAvatar}
- {block:ShowDescription}
- {block:Description}
- <p class="t__description">{Description}</p>
- {/block:Description}
- {/block:ShowDescription}
-</header>
-<main>
-{block:Posts inlineMediaWidth="700"}
-{block:Text}
- <article id="post-{PostID}" class="t__text {TagsAsClasses}">
-  {block:Title}<h1><a href="{Permalink}">{Title}</a></h1>{/block:Title}
-  {Body}
-{/block:Text}{block:Photo}
- <article id="post-{PostID}"
-          class="t__block t__photo {TagsAsClasses}"
-          style="background-image:url('{PhotoURL-1280}')">
-  <a href="{PhotoURL-HighRes}" onclick="Tumblr.Lightbox.init([{
-     'width'   : '{PhotoWidth-Highres}',
-     'height'  : '{PhotoHeight-Highres}',
-     'low_res' : '{PhotoURL-500}',
-     'high_res': '{PhotoURL-HighRes}' }]); return false;">
-  </a>
-{/block:Photo}{block:Panorama}
- <article id="post-{PostID}"
-          class="t__block t__panorama {TagsAsClasses}"
-          style="background-image:url('{PhotoURL-1280}')">
-  {LinkOpenTag}
-  {LinkCloseTag}
-{/block:Panorama}{block:Photoset}
- <article id="post-{PostID}" class="t__block t__photoset {TagsAsClasses}">
-  {Photoset-500}
-{/block:Photoset}{block:Quote}
- <article id="post-{PostID}" class="t__text t__quote t__{Length}quote {TagsAsClasses}">
-  <blockquote>
-   {Quote}
-   {block:Source}<footer class="source">{Source}</footer>{/block:Source}
-  </blockquote>
-{/block:Quote}{block:Link}
- <article id="post-{PostID}"
-          class="t__block t__link {TagsAsClasses}"
-          {block:Thumbnail}style="background-image:url('{Thumbnail-HighRes}')"{/block:Thumbnail}>
-  <a href="{URL}" {Target}><span>{Name}{block:Host}<br>{Host}{/block:Host}</span></a>
-{/block:Link}{block:Chat}
- <article id="post-{PostID}" class="t__text t__chat {TagsAsClasses}">
-  {block:Title}<h1><a href="{Permalink}">{Title}</a></h1>{/block:Title}
-  {block:Lines}<p class="item">{block:Name}<b class="speaker">{Name}</b>{/block:Name}<span class="line">{Line}</span></p>{/block:Lines}
-{/block:Chat}{block:Audio}
- <article id="post-{PostID}" class="t__block t__audio {TagsAsClasses}">
-  {block:AudioEmbed}{AudioEmbed-400}{/block:AudioEmbed}
-  {block:AudioPlayer}{AudioPlayer width="600" height="80"}{/block:AudioPlayer}
-{/block:Audio}{block:Video}
- <article id="post-{PostID}" class="t__block t__video {TagsAsClasses}">
-  {Video-700}
- </article>
-{/block:Video}{block:Answer}
- <article id="post-{PostID}" class="t__text t__answer {TagsAsClasses}">
-  <h1>{Asker}</h1>
-  <blockquote>{Question}</blockquote>
-  {Answer}
-{/block:Answer}
- </article>
-  <aside>
-   <div class="t__pubdata">
-    <a class="t__permalink" href="{Permalink}" title="{lang:Permalink for this post}"
-{block:Text}
-     >{block:Title}{Title}{/block:Title}</a
-{/block:Text}{block:Photo}
-     >{block:Caption}{Caption}{/block:Caption}</a
-{/block:Photo}{block:Panorama}
-     >{block:Caption}{Caption}{/block:Caption}</a
-{/block:Panorama}{block:Photoset}
-     >{block:Caption}{Caption}{/block:Caption}</a
-{/block:Photoset}{block:Quote}
-     ></a
-{/block:Quote}{block:Link}
-     >{block:Description}{Description}{/block:Description}</a
-{/block:Link}{block:Chat}
-     >{block:Title}{Title}{/block:Title}</a
-{/block:Chat}{block:Audio}
-     >{block:Caption}{Caption}{/block:Caption}</a
-{/block:Audio}{block:Video}
-     >{block:Caption}{Caption}{/block:Caption}</a
-{/block:Video}{block:Answer}
-     ></a
-{/block:Answer}
-     ><wbr>
-   {block:Date}
-   <a href="/day/{Year}/{MonthNumberWithZero}/{DayOfMonthWithZero}"
-      title="{Year}年{MonthNumber}月{DayOfMonth}日の投稿"><!-- {lang:Posted on Month DayOfMonth Year} -->
-    <span class="t__time" id="time-{PostID}" data-time="{Year}-{MonthNumberWithZero}-{DayOfMonthWithZero}">{Year}.{MonthNumberWithZero}.{DayOfMonthWithZero}</span>
-   </a>
-   <script>printDate('time-{PostID}')</script>{/block:Date}
-   </div><!-- /.t__pubdata -->
-   {block:HasTags}
-    <ul class="t__list tags">{block:Tags}<li><a class="t__tag" href="{TagURL}">#{Tag}</a>{/block:Tags}</ul>
-   {/block:HasTags}
-   <ul class="t__list buttons"><li>{ReblogButton size="18" color="black"}<li>{LikeButton size="18" color="black"}</ul>
-   {block:NoteCount}
-   <div><a href="{Permalink}">{NoteCountWithLabel}</a></div>
-   {/block:NoteCount}
-   {block:ContentSource}
-   <div><a href="{SourceURL}">{lang:Source}: {SourceTitle}</a></div>
-   {/block:ContentSource}
-  </aside>
- {block:PostNotes}{PostNotes}{/block:PostNotes}
-{/block:Posts}
-{block:NoSearchResults}
- <article class="t__message">
-  <span>{lang:No posts found}</span>
- </article>
-{/block:NoSearchResults}
-</main>
-</div><!-- /container -->
-<footer id="footer">
- <hr>
- <nav>
-{block:IndexPage}
- {block:Pagination}
-   <ul class="t__jumppagination">
-    <li class="t__button jump_page page_first"><a href="/page/1">1</a>
-  {block:JumpPagination length="5"}
-   {block:CurrentPage}
-    <li class="t__button current_page page_{PageNumber}">{PageNumber}
-   {/block:CurrentPage}
-   {block:JumpPage}
-    <li class="t__button jump_page page_{PageNumber}"><a href="{URL}">{PageNumber}</a>
-   {/block:JumpPage}
-  {/block:JumpPagination}
-    <li class="t__button jump_page page_last"><a href="/page/{TotalPages}">{TotalPages}</a>
-   </ul>
-   <script>adjPagination();</script>
- {/block:Pagination}
-{/block:IndexPage}
-{block:PostSummary}
-  <ul class="t__permalinkpagination">
-    <li class="t__button t__nextprev_page"
-   {block:PermalinkPagination}{block:NextPost}
-    style="visibility:visible"><a href="{NextPost}" title="{lang:Next}"><span class="arrow">&#x25B6;</span></a
-   {/block:NextPost}{/block:PermalinkPagination}
-    >
-    <li>{PostSummary}
-    <li class="t__button t__nextprev_page"
-   {block:PermalinkPagination}{block:PreviousPost}
-    style="visibility:visible"><a href="{PreviousPost}" title="{lang:Prev}"><span class="arrow">&#x25C0;</span></a
-   {/block:PreviousPost}{/block:PermalinkPagination}
-    >
-  </ul>
-{/block:PostSummary}
-{block:DayPage}
-  <ul class="t__daypagination">
-    <li class="t__button t__nextprev_page"
-   {block:DayPagination}{block:NextDayPage}
-    style="visibility:visible"><a href="{NextDayPage}" title="{lang:Newer}"><span class="arrow">&#x25B6;</span></a
-   {/block:NextDayPage}{/block:DayPagination}
-    >
-    <li>日付：{Year}年{MonthNumber}月{DayOfMonth}日
-    <li class="t__button t__nextprev_page"
-   {block:DayPagination}{block:PreviousDayPage}
-    style="visibility:visible"><a href="{PreviousDayPage}" title="{lang:Older}"><span class="arrow">&#x25C0;</span></a
-   {/block:PreviousDayPage}{/block:DayPagination}
-    >
-  </ul>
-{/block:DayPage}
-{block:TagPage}
-  <ul class="t__tagpage">
-   <li>タグ：{Tag}
-  </ul>
-{/block:TagPage}
-{block:SearchPage}
-  <ul class="t__searchpage">
-   <li>検索：{SearchQuery}
-  </ul>
-{/block:SearchPage}
- </nav>
- <span class="t__copyright">&copy; {CopyrightYears} {Title}・<a href="https://github.com/metasta/nagame">長雨</a></span>
+<script>
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const select = document.getElementById('color-mode-select');
+  const modes = ['auto', 'light', 'dark'];
+  const labels = {"auto": "\u81ea\u52d5\uff08\u7aef\u672b\u306b\u5408\u308f\u305b\u308b\uff09", "light": "\u660e\u308b\u3044", "dark": "\u6697\u3044"};
+  const initial = modes.includes(root.dataset.defaultColorMode) ? root.dataset.defaultColorMode : 'auto';
+  function apply(mode) {
+    root.dataset.colorMode = modes.includes(mode) ? mode : initial;
+    select.value = root.dataset.colorMode;
+    select.closest('label').title = '\u914d\u8272\uff1a' + labels[root.dataset.colorMode];
+  }
+  apply(root.dataset.colorMode);
+  select.closest('label').hidden = false;
+  select.addEventListener('change', () => {
+    apply(select.value);
+    try { localStorage.setItem('nagame-color-mode', select.value); } catch (_) { /* Keep this page usable. */ }
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === 'nagame-color-mode' || event.key === null) apply(event.newValue);
+  });
+})();
+</script>
+<div class="site-layout shell">
+  <header class="site-header">
+    {block:ShowTitle}<h1 class="site-title"><a href="/">{Title}</a></h1>{/block:ShowTitle}
+    {block:ShowAvatar}<img class="avatar {AvatarShape}" src="{PortraitURL-96}" width="96" height="96" alt="">{/block:ShowAvatar}
+    {block:ShowDescription}{block:Description}<div class="site-description">{Description}</div>{/block:Description}{/block:ShowDescription}
+  </header>
+<template class="speaker-owner-source" data-name="{Name}" data-avatar="{PortraitURL-64}"></template>
+  <main id="posts" tabindex="-1">
+    {block:TagPage}<p class="page-context">タグ：{Tag}</p>{/block:TagPage}
+    {block:SearchPage}<p class="page-context">検索：{SearchQuery}</p>{/block:SearchPage}
+    {block:DayPage}<p class="page-context">{Year}年{MonthNumber}月{DayOfMonth}日</p>{/block:DayPage}
+    {block:Posts inlineMediaWidth="700" inlineNestedMediaWidth="700"}
+    <article id="post-{PostID}" class="post {TagsAsClasses} {block:Photo}post-media{/block:Photo}{block:Panorama}post-media{/block:Panorama}{block:Photoset}post-media post-photoset{/block:Photoset}{block:Audio}post-media{/block:Audio}{block:Video}post-media{/block:Video}{block:Quote}post-quote quote-{Length}{/block:Quote}{block:Link}post-link{/block:Link}">
+        {block:Text}{block:NotReblog}<template class="npf-list-source" data-npf="{URLEncodedNPF}"></template>{/block:NotReblog}{/block:Text}
+      <div class="post-layout">
+        <div class="post-reading">
+        <div class="post-content">
+          {block:Text}
+            {block:Title}<h2 class="post-title"><a href="{Permalink}">{Title}</a></h2>{/block:Title}
+            {block:NotReblog}{Body}{/block:NotReblog}
+            {block:RebloggedFrom}<div class="reblog-trail">
+{block:Reblogs}<section class="reblog-entry{block:isOriginalEntry} is-original{/block:isOriginalEntry}">
+<p class="reblog-author speaker-person"><span class="speaker-avatar" aria-hidden="true" data-avatar="{PortraitURL-64}"></span><span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span><span class="reblog-role speaker-role-semantic">投稿</span><span class="reblog-name">{Username}</span>{block:IsActive}{block:HasPermalink}<a class="reblog-author-link" href="{Permalink}" aria-label="{Username}の投稿"></a>{/block:HasPermalink}{/block:IsActive}{block:IsDeactivated}<span class="reblog-state">退会済み</span>{/block:IsDeactivated}</p>
+<div class="reblog-body">{Body}</div>
+</section>{/block:Reblogs}
+</div>{/block:RebloggedFrom}
+          {/block:Text}
+          {block:Photo}
+            <figure class="legacy-media">{LinkOpenTag}<img src="{PhotoURL-1280}" alt="{PhotoAlt}" width="{PhotoWidth-1280}" height="{PhotoHeight-1280}" loading="lazy">{LinkCloseTag}</figure>
+          {/block:Photo}
+          {block:Panorama}
+            <figure class="legacy-media">{LinkOpenTag}<img src="{PhotoURL-1280}" alt="{PhotoAlt}" width="{PhotoWidth-1280}" height="{PhotoHeight-1280}" loading="lazy">{LinkCloseTag}</figure>
+          {/block:Panorama}
+          {block:Photoset}
+            <div class="legacy-media photoset-grid" data-layout="{PhotosetLayout}">
+              {block:Photos}<figure><a href="{PhotoURL-HighRes}"><img src="{PhotoURL-1280}" alt="{PhotoAlt}" width="{PhotoWidth-1280}" height="{PhotoHeight-1280}" loading="lazy"></a></figure>{/block:Photos}
+            </div>
+          {/block:Photoset}
+          {block:Quote}<blockquote>{Quote}{block:Source}<footer class="source">{Source}</footer>{/block:Source}</blockquote>{/block:Quote}
+          {block:Link}
+            <a class="link-card" href="{URL}" {Target}>{block:Thumbnail}<img src="{Thumbnail-HighRes}" alt="" loading="lazy">{/block:Thumbnail}<strong>{Name}</strong>{block:Host}<small>{Host}</small>{/block:Host}</a>
+          {/block:Link}
+          {block:Chat}
+            {block:Title}<h2 class="post-title">{Title}</h2>{/block:Title}
+            {block:Lines}<p class="chat-turn">{block:Label}<span class="chat-speaker">{Label}</span>{/block:Label}<span class="chat-line">{Line}</span></p>{/block:Lines}
+          {/block:Chat}
+          {block:Audio}
+            <div class="legacy-media legacy-audio">{block:AudioEmbed}{AudioEmbed-640}{/block:AudioEmbed}{block:AudioPlayer}<div class="audio-player-fallback">{AudioPlayer}</div>{/block:AudioPlayer}</div>
+          {/block:Audio}
+          {block:Video}
+            <div class="legacy-media legacy-video">{Video-700}</div>
+          {/block:Video}
+          {block:Answer}
+            <div class="answer-block answer-question">
+              <p class="answer-person speaker-person speaker-question"><span class="speaker-avatar" aria-hidden="true" data-avatar="{AskerPortraitURL-64}"></span><span class="answer-name">{Asker}</span><span class="answer-role speaker-answer-suffix">からの質問</span></p>
+              <div class="answer-question-text">{Question}</div>
+            </div>
+            {block:Answerer}<div class="answer-block answer-original">
+              <p class="answer-person speaker-person speaker-answer"><span class="speaker-avatar" aria-hidden="true" data-avatar="{AnswererPortraitURL-64}"></span><span class="answer-name">{Answerer}</span><span class="answer-role speaker-answer-suffix">の回答</span></p>
+              {Answer}
+            </div>{/block:Answerer}
+            {block:NotReblog}<div class="answer-block answer-replies">
+              <p class="answer-person speaker-person speaker-answer speaker-owner-person{block:Answerer} speaker-unattributed{/block:Answerer}"><span class="speaker-avatar speaker-owner-avatar" aria-hidden="true"></span>{block:Answerer}<span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span>{/block:Answerer}<span class="answer-name speaker-owner-name"></span><span class="answer-role speaker-answer-suffix">の回答</span>{block:Answerer}<span class="speaker-role-semantic">回答への追記</span>{/block:Answerer}</p>
+              {Replies}
+            </div>{/block:NotReblog}
+            {block:RebloggedFrom}<div class="reblog-trail answer-native-trail">
+{block:Reblogs}<section class="reblog-entry{block:isOriginalEntry} is-original{/block:isOriginalEntry}">
+<p class="reblog-author speaker-person"><span class="speaker-avatar" aria-hidden="true" data-avatar="{PortraitURL-64}"></span><span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span><span class="reblog-role speaker-role-semantic">投稿</span><span class="reblog-name">{Username}</span>{block:IsActive}{block:HasPermalink}<a class="reblog-author-link" href="{Permalink}" aria-label="{Username}の回答への追記"></a>{/block:HasPermalink}{/block:IsActive}{block:IsDeactivated}<span class="reblog-state">退会済み</span>{/block:IsDeactivated}</p>
+<div class="reblog-body">{Body}</div>
+</section>{/block:Reblogs}
+</div>
+<template class="answer-native-fallback-source"><div class="answer-block answer-replies">
+              <p class="answer-person speaker-person speaker-answer speaker-owner-person{block:Answerer} speaker-unattributed{/block:Answerer}"><span class="speaker-avatar speaker-owner-avatar" aria-hidden="true"></span>{block:Answerer}<span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span>{/block:Answerer}<span class="answer-name speaker-owner-name"></span><span class="answer-role speaker-answer-suffix">の回答</span>{block:Answerer}<span class="speaker-role-semantic">回答への追記</span>{/block:Answerer}</p>
+              {Replies}
+            </div></template><noscript><style>.answer-native-trail{display:none}</style><div class="answer-block answer-replies">
+              <p class="answer-person speaker-person speaker-answer speaker-owner-person{block:Answerer} speaker-unattributed{/block:Answerer}"><span class="speaker-avatar speaker-owner-avatar" aria-hidden="true"></span>{block:Answerer}<span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span>{/block:Answerer}<span class="answer-name speaker-owner-name"></span><span class="answer-role speaker-answer-suffix">の回答</span>{block:Answerer}<span class="speaker-role-semantic">回答への追記</span>{/block:Answerer}</p>
+              {Replies}
+            </div></noscript>{/block:RebloggedFrom}
+          {/block:Answer}
+        </div>
+          {block:Photo}{block:NotReblog}{block:Caption}<div class="post-caption">{Caption}</div>{/block:Caption}{/block:NotReblog}{block:RebloggedFrom}<div class="post-caption reblog-caption"><div class="reblog-trail">
+{block:Reblogs}<section class="reblog-entry{block:isOriginalEntry} is-original{/block:isOriginalEntry}">
+<p class="reblog-author speaker-person"><span class="speaker-avatar" aria-hidden="true" data-avatar="{PortraitURL-64}"></span><span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span><span class="reblog-role speaker-role-semantic">投稿</span><span class="reblog-name">{Username}</span>{block:IsActive}{block:HasPermalink}<a class="reblog-author-link" href="{Permalink}" aria-label="{Username}の投稿"></a>{/block:HasPermalink}{/block:IsActive}{block:IsDeactivated}<span class="reblog-state">退会済み</span>{/block:IsDeactivated}</p>
+<div class="reblog-body">{Body}</div>
+</section>{/block:Reblogs}
+</div><template class="reblog-fallback-source">{Caption}</template></div>{/block:RebloggedFrom}{/block:Photo}
+          {block:Panorama}{block:NotReblog}{block:Caption}<div class="post-caption">{Caption}</div>{/block:Caption}{/block:NotReblog}{block:RebloggedFrom}<div class="post-caption reblog-caption"><div class="reblog-trail">
+{block:Reblogs}<section class="reblog-entry{block:isOriginalEntry} is-original{/block:isOriginalEntry}">
+<p class="reblog-author speaker-person"><span class="speaker-avatar" aria-hidden="true" data-avatar="{PortraitURL-64}"></span><span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span><span class="reblog-role speaker-role-semantic">投稿</span><span class="reblog-name">{Username}</span>{block:IsActive}{block:HasPermalink}<a class="reblog-author-link" href="{Permalink}" aria-label="{Username}の投稿"></a>{/block:HasPermalink}{/block:IsActive}{block:IsDeactivated}<span class="reblog-state">退会済み</span>{/block:IsDeactivated}</p>
+<div class="reblog-body">{Body}</div>
+</section>{/block:Reblogs}
+</div><template class="reblog-fallback-source">{Caption}</template></div>{/block:RebloggedFrom}{/block:Panorama}
+          {block:Photoset}{block:NotReblog}{block:Caption}<div class="post-caption">{Caption}</div>{/block:Caption}{/block:NotReblog}{block:RebloggedFrom}<div class="post-caption reblog-caption"><div class="reblog-trail">
+{block:Reblogs}<section class="reblog-entry{block:isOriginalEntry} is-original{/block:isOriginalEntry}">
+<p class="reblog-author speaker-person"><span class="speaker-avatar" aria-hidden="true" data-avatar="{PortraitURL-64}"></span><span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span><span class="reblog-role speaker-role-semantic">投稿</span><span class="reblog-name">{Username}</span>{block:IsActive}{block:HasPermalink}<a class="reblog-author-link" href="{Permalink}" aria-label="{Username}の投稿"></a>{/block:HasPermalink}{/block:IsActive}{block:IsDeactivated}<span class="reblog-state">退会済み</span>{/block:IsDeactivated}</p>
+<div class="reblog-body">{Body}</div>
+</section>{/block:Reblogs}
+</div><template class="reblog-fallback-source">{Caption}</template></div>{/block:RebloggedFrom}{/block:Photoset}
+          {block:Audio}{block:NotReblog}{block:Caption}<div class="post-caption">{Caption}</div>{/block:Caption}{/block:NotReblog}{block:RebloggedFrom}<div class="post-caption reblog-caption"><div class="reblog-trail">
+{block:Reblogs}<section class="reblog-entry{block:isOriginalEntry} is-original{/block:isOriginalEntry}">
+<p class="reblog-author speaker-person"><span class="speaker-avatar" aria-hidden="true" data-avatar="{PortraitURL-64}"></span><span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span><span class="reblog-role speaker-role-semantic">投稿</span><span class="reblog-name">{Username}</span>{block:IsActive}{block:HasPermalink}<a class="reblog-author-link" href="{Permalink}" aria-label="{Username}の投稿"></a>{/block:HasPermalink}{/block:IsActive}{block:IsDeactivated}<span class="reblog-state">退会済み</span>{/block:IsDeactivated}</p>
+<div class="reblog-body">{Body}</div>
+</section>{/block:Reblogs}
+</div><template class="reblog-fallback-source">{Caption}</template></div>{/block:RebloggedFrom}{/block:Audio}
+          {block:Video}{block:NotReblog}{block:Caption}<div class="post-caption">{Caption}</div>{/block:Caption}{/block:NotReblog}{block:RebloggedFrom}<div class="post-caption reblog-caption"><div class="reblog-trail">
+{block:Reblogs}<section class="reblog-entry{block:isOriginalEntry} is-original{/block:isOriginalEntry}">
+<p class="reblog-author speaker-person"><span class="speaker-avatar" aria-hidden="true" data-avatar="{PortraitURL-64}"></span><span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span><span class="reblog-role speaker-role-semantic">投稿</span><span class="reblog-name">{Username}</span>{block:IsActive}{block:HasPermalink}<a class="reblog-author-link" href="{Permalink}" aria-label="{Username}の投稿"></a>{/block:HasPermalink}{/block:IsActive}{block:IsDeactivated}<span class="reblog-state">退会済み</span>{/block:IsDeactivated}</p>
+<div class="reblog-body">{Body}</div>
+</section>{/block:Reblogs}
+</div><template class="reblog-fallback-source">{Caption}</template></div>{/block:RebloggedFrom}{/block:Video}
+          {block:Link}{block:NotReblog}{block:Description}<div class="post-caption">{Description}</div>{/block:Description}{/block:NotReblog}{block:RebloggedFrom}<div class="post-caption reblog-caption"><div class="reblog-trail">
+{block:Reblogs}<section class="reblog-entry{block:isOriginalEntry} is-original{/block:isOriginalEntry}">
+<p class="reblog-author speaker-person"><span class="speaker-avatar" aria-hidden="true" data-avatar="{PortraitURL-64}"></span><span class="speaker-symbol speaker-symbol-reblog" aria-hidden="true"><svg class="speaker-reblog" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5h9l-2.5-2.5M12 5l-2.5 2.5M13 11H4l2.5 2.5M4 11l2.5-2.5M3 5v3M13 11V8"/></svg></span><span class="reblog-role speaker-role-semantic">投稿</span><span class="reblog-name">{Username}</span>{block:IsActive}{block:HasPermalink}<a class="reblog-author-link" href="{Permalink}" aria-label="{Username}の投稿"></a>{/block:HasPermalink}{/block:IsActive}{block:IsDeactivated}<span class="reblog-state">退会済み</span>{/block:IsDeactivated}</p>
+<div class="reblog-body">{Body}</div>
+</section>{/block:Reblogs}
+</div><template class="reblog-fallback-source">{Description}</template></div>{/block:RebloggedFrom}{/block:Link}
+        </div>
+        <div class="post-colophon">
+          <ul class="post-actions" aria-label="投稿の操作">
+            <li><a class="action-reply" href="{Permalink}" data-post-id="{PostID}" aria-label="Tumblrでコメントする" title="Tumblrでコメントする"><span class="action-control"><svg class="action-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11a9 9 0 0 1-9 9c-1.8 0-3.5-.5-4.9-1.4L4 20l.9-3.5A9 9 0 1 1 21 11Z"/></svg></span><span class="action-count" data-count="{ReplyCount}" data-label="コメント">{ReplyCount}</span></a></li>
+            <li><span class="action-control" title="リブログする">{ReblogButton size="18" color="grey"}<svg class="action-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 4 4-4 4M4 11V9a2 2 0 0 1 2-2h14M8 21l-4-4 4-4m12 0v2a2 2 0 0 1-2 2H4"/></svg></span><a class="count-link" href="{Permalink}#notes"><span class="action-count" data-count="{ReblogCount}" data-label="リブログ">{ReblogCount}</span></a></li>
+            <li><span class="action-control" title="いいね">{LikeButton size="18" color="grey"}<svg class="action-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 20-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z"/></svg></span><a class="count-link" href="{Permalink}#notes"><span class="action-count" data-count="{LikeCount}" data-label="いいね">{LikeCount}</span></a></li>
+            <li><a class="post-permalink" href="{Permalink}" aria-label="{lang:Permalink for this post}" title="{lang:Permalink for this post}"><svg class="action-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 7H7a5 5 0 0 0 0 10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg></a></li>
+          </ul>
+          {block:Date}<p class="post-date"><a href="/day/{Year}/{MonthNumberWithZero}/{DayOfMonthWithZero}"><time datetime="{Year}-{MonthNumberWithZero}-{DayOfMonthWithZero}">{Year}.{MonthNumberWithZero}.{DayOfMonthWithZero}</time></a></p>{/block:Date}
+        </div>
+      </div>
+      <footer class="post-meta">
+        {block:HasTags}<ul class="tags">{block:Tags}<li><a href="{TagURL}">#{Tag}</a></li>{/block:Tags}</ul>{/block:HasTags}
+        {block:ContentSource}<div class="content-source"><p><a href="{SourceURL}">{lang:Source}: {SourceTitle}</a></p></div>{/block:ContentSource}
+      </footer>
+      {block:PostNotes}<section class="post-notes" id="notes" aria-labelledby="notes-title"><h2 class="post-notes-title" id="notes-title">リアクション</h2>{PostNotes}</section>{/block:PostNotes}
+    </article>
+    {/block:Posts}
+    {block:NoSearchResults}<p class="page-context">{lang:No posts found}</p>{/block:NoSearchResults}
+  </main>
+</div>
+<footer class="site-footer shell">
+  {block:Pagination}<nav class="pagination pagination-index" aria-label="投稿一覧のページ送り">
+    {block:NextPage}<a class="pagination-older" href="{NextPage}"><span aria-hidden="true">←</span>古い投稿</a>{/block:NextPage}
+    <ol class="pagination-pages" aria-label="ページ番号">
+    {block:JumpPagination length="5"}
+      {block:CurrentPage}<li data-page="{PageNumber}"><span class="pagination-number" aria-current="page" aria-label="{PageNumber}ページ、現在のページ">{PageNumber}</span></li>{/block:CurrentPage}
+      {block:JumpPage}<li data-page="{PageNumber}"><a class="pagination-number" href="{URL}" aria-label="{PageNumber}ページ">{PageNumber}</a></li>{/block:JumpPage}
+    {/block:JumpPagination}
+    </ol>
+    {block:PreviousPage}<a class="pagination-newer" href="{PreviousPage}">新しい投稿<span aria-hidden="true">→</span></a>{/block:PreviousPage}
+  </nav>{/block:Pagination}
+  {block:PermalinkPagination}<nav class="pagination pagination-post" aria-label="投稿の新旧で移動">
+    <!-- Observed on the demo: PreviousPost is older, opposite to the theme docs. -->
+    {block:PreviousPost}<a class="pagination-older" href="{PreviousPost}"><span aria-hidden="true">←</span>古い投稿</a>{/block:PreviousPost}
+    {block:NextPost}<a class="pagination-newer" href="{NextPost}">新しい投稿<span aria-hidden="true">→</span></a>{/block:NextPost}
+  </nav>{/block:PermalinkPagination}
+  {block:DayPagination}<nav class="pagination pagination-day" aria-label="投稿のある日付で移動">
+    {block:PreviousDayPage}<a class="pagination-older" href="{PreviousDayPage}"><span aria-hidden="true">←</span>以前の日</a>{/block:PreviousDayPage}
+    {block:NextDayPage}<a class="pagination-newer" href="{NextDayPage}">以後の日<span aria-hidden="true">→</span></a>{/block:NextDayPage}
+  </nav>{/block:DayPagination}
+  <p>テーマ：<a href="https://github.com/metasta/nagame">長雨</a></p>
 </footer>
 <script>
-(function(){
- adjHeights('article');
-})();
-(function(){
- document.getElementById('webfont').rel = 'stylesheet';
+(() => {
+  'use strict';
+
+  // Read owner identity outside Posts, where Name cannot be a Link post title.
+  const speakerOwner = document.querySelector('template.speaker-owner-source');
+  function prepareSpeakerIdentity(scope) {
+    scope.querySelectorAll('.speaker-owner-person:not(.speaker-unattributed)').forEach(person => {
+      const name = person.querySelector('.speaker-owner-name');
+      const portrait = person.querySelector('.speaker-owner-avatar');
+      if (name) name.textContent = speakerOwner?.dataset.name || '';
+      if (portrait) portrait.dataset.avatar = speakerOwner?.dataset.avatar || '';
+    });
+    // CSS backgrounds never enter the theme's media or caption classification.
+    scope.querySelectorAll('.speaker-avatar[data-avatar]').forEach(portrait => {
+      const value = portrait.dataset.avatar.trim();
+      if (!value) return;
+      try {
+        const url = new URL(value, document.baseURI);
+        if (!['https:', 'http:', 'file:', 'data:'].includes(url.protocol)) return;
+        portrait.style.setProperty('--speaker-avatar-image', 'url(' + JSON.stringify(url.href) + ')');
+      } catch (error) { /* The neutral portrait remains when the source is absent. */ }
+    });
+  }
+  prepareSpeakerIdentity(document);
+
+  // Keep date labels independent of the source file's character encoding.
+  const digits = '\u3007\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d';
+  const kanjiNumber = number => (number >= 20 ? digits[Math.floor(number / 10)] : '') +
+    (number >= 10 ? '\u5341' : '') + (number % 10 ? digits[number % 10] : '');
+  document.querySelectorAll('time[datetime]').forEach(time => {
+    // Braced regex quantifiers are interpreted as theme variables by Tumblr.
+    const match = /^([0-9][0-9][0-9][0-9])-([0-9][0-9])-([0-9][0-9])$/.exec(time.dateTime);
+    if (!match) return;
+    time.textContent = [...match[1]].map(n => digits[Number(n)]).join('') + '\u5e74' +
+      kanjiNumber(Number(match[2])) + '\u6708' + kanjiNumber(Number(match[3])) + '\u65e5';
+  });
+  // Capture the blog name outside Posts: inside Link posts, Name is the link title.
+  document.querySelectorAll('.action-reply').forEach(link => {
+    const nativeLike = link.closest('.post').querySelector('.like_button');
+    const name = nativeLike?.dataset.blogName || document.body.dataset.blogName;
+    if (name) link.href = 'https://www.tumblr.com/' + encodeURIComponent(name) + '/' + link.dataset.postId;
+  });
+  document.querySelectorAll('.action-count').forEach(label => {
+    const count = Math.max(0, Math.floor(Number(label.dataset.count.replace(/,/g, '')) || 0));
+    const units = [[1e15, 'Q'], [1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
+    const unit = units.find(pair => count >= pair[0]);
+    label.textContent = unit ? String(Math.floor(count / unit[0])) + unit[1] : String(count);
+    label.classList.toggle('is-wide', label.textContent.length > 3);
+    label.hidden = count === 0;
+    const link = label.closest('a');
+    if (link.classList.contains('count-link')) link.hidden = count === 0;
+    const exact = label.dataset.label + ': ' + count.toLocaleString('ja-JP') + '\u4ef6';
+    link.title = exact;
+    link.setAttribute('aria-label', exact + (link.classList.contains('action-reply') ? ' \u2014 Tumblr\u3067\u30b3\u30e1\u30f3\u30c8\u3059\u308b' : ' \u2014 \u30ea\u30a2\u30af\u30b7\u30e7\u30f3\u4e00\u89a7'));
+  });
+  // The native controls handle authentication and likes; these labels name their targets.
+  document.querySelectorAll('.post-actions .reblog_button').forEach(button => button.setAttribute('aria-label', '\u30ea\u30d6\u30ed\u30b0\u3059\u308b'));
+  document.querySelectorAll('.post-actions .like_button iframe').forEach(frame => frame.title = '\u3044\u3044\u306d');
+  function chatIsQuoted(value) {
+    const open = value[0];
+    const close = open === '\u300c' ? '\u300d' : open === '\u300e' ? '\u300f' : '';
+    if (!close || !value.endsWith(close)) return false;
+    let depth = 0;
+    for (let i = 0; i < value.length; i += 1) {
+      if (value[i] === open) depth += 1;
+      if (value[i] === close) depth -= 1;
+      if (depth === 0) return i === value.length - 1;
+    }
+    return false;
+  }
+  document.querySelectorAll('.chat-turn').forEach(turn => {
+    const speaker = turn.querySelector('.chat-speaker');
+    if (speaker) {
+      // Label contains Tumblr's delimiter; keep punctuation inside the name.
+      const name = speaker.textContent.replace(/[:\uff1a]\s*$/, '').trim();
+      if (name) speaker.textContent = name;
+      else speaker.remove();
+    }
+    turn.classList.toggle('has-speaker', !!turn.querySelector('.chat-speaker'));
+    const line = turn.querySelector('.chat-line');
+    if (!line) return;
+    const nodes = [];
+    const walker = document.createTreeWalker(line, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+        if (element.closest('rt, rp, script, style, template, noscript')) return NodeFilter.FILTER_REJECT;
+        const svg = element.closest('svg');
+        if (svg && svg !== node) return NodeFilter.FILTER_REJECT;
+        if (node.nodeType === Node.TEXT_NODE || node.matches('br, img, svg')) return NodeFilter.FILTER_ACCEPT;
+        return NodeFilter.FILTER_SKIP;
+      }
+    });
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    function trimEdge(reverse) {
+      for (const node of reverse ? [...nodes].reverse() : nodes) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          node.data = reverse ? node.data.replace(/\s+$/, '') : node.data.replace(/^\s+/, '');
+          if (node.data) break;
+        } else if (node.matches('br')) node.remove();
+        else break;
+      }
+    }
+    // Trailing line breaks become a visible space before the generated closing quote.
+    // Trim the edges only; ruby, links, internal spaces and explicit internal breaks stay intact.
+    trimEdge(false);
+    trimEdge(true);
+    const content = nodes.filter(node => line.contains(node)).map(node =>
+      node.nodeType === Node.TEXT_NODE ? node.data : node.matches('br') ? String.fromCharCode(10) : '\ufffc'
+    ).join('');
+    line.classList.toggle('is-empty', content.length === 0);
+    line.classList.toggle('is-quoted', chatIsQuoted(content));
+  });
+  // Apply the atomic-box treatment only to short numeric manual units.
+  // Long upright phrases keep their ordinary inline wrapping behavior.
+  document.querySelectorAll('.tcy,.upright').forEach(box => {
+    if (/^(?:[0-9]|[0-9][0-9])$/.test(box.textContent)) box.classList.add('nagame-numeric-box');
+  });
+  // Evaluate a whole tag run: digits inside Latin words, dates or units stay together.
+  function tagBoundary(character) {
+    const point = character.codePointAt(0);
+    return (point >= 0x2e80 && point <= 0x30ff) ||
+      (point >= 0x31f0 && point <= 0x31ff) ||
+      (point >= 0x3400 && point <= 0x9fff) ||
+      (point >= 0xf900 && point <= 0xfaff) ||
+      (point >= 0xff00 && point <= 0xffef) ||
+      (point >= 0x20000 && point <= 0x3347f);
+  }
+  document.querySelectorAll('.tags a').forEach(tag => {
+    const label = tag.textContent;
+    const marker = label.startsWith('#') ? '#' : '';
+    const fragment = document.createDocumentFragment();
+    if (marker) fragment.append(document.createTextNode(marker));
+    let run = '';
+    function flush() {
+      const value = run.trim();
+      if (/^[0-9]+$/.test(value) && value.length <= 2) {
+        const position = run.indexOf(value);
+        fragment.append(document.createTextNode(run.slice(0, position)));
+        const number = document.createElement('span');
+        number.className = value.length === 1 ? 'tag-digits' : 'tag-tcy';
+        number.textContent = value;
+        fragment.append(number, document.createTextNode(run.slice(position + value.length)));
+      } else fragment.append(document.createTextNode(run));
+      run = '';
+    }
+    for (const character of label.slice(marker.length)) {
+      if (tagBoundary(character)) {
+        flush();
+        fragment.append(document.createTextNode(character));
+      } else run += character;
+    }
+    flush();
+    tag.replaceChildren(fragment);
+  });
+  // Page 1 is newest: keep older pages on the left in visual and keyboard order.
+  document.querySelectorAll('.pagination-pages').forEach(list => {
+    const pages = [...list.children].sort((a, b) => Number(b.dataset.page) - Number(a.dataset.page));
+    list.append(...pages);
+  });
+  document.querySelectorAll('.legacy-audio').forEach(audio => {
+    const fallback = audio.querySelector('.audio-player-fallback');
+    if (fallback && [...audio.children].some(child => child !== fallback)) fallback.remove();
+  });
+  function imageRatio(image) {
+    const source = image.closest('[data-big-photo-width][data-big-photo-height]');
+    const width = Number(source?.dataset.bigPhotoWidth) || Number(image.getAttribute('width')) || image.naturalWidth;
+    const height = Number(source?.dataset.bigPhotoHeight) || Number(image.getAttribute('height')) || image.naturalHeight;
+    return width > 0 && height > 0 ? width / height : 1;
+  }
+  // Reserve a visible box before lazy images load, including portrait photos.
+  document.querySelectorAll('.post-media:not(.post-photoset) .legacy-media img').forEach(image => {
+    function updateRatio() {
+      const ratio = imageRatio(image);
+      image.style.setProperty('--image-ratio', String(ratio));
+    }
+    updateRatio();
+    image.addEventListener('load', updateRatio, { once: true });
+  });
+  // Recreate the row counts chosen by the author, preserving image order.
+  document.querySelectorAll('.photoset-grid').forEach(gallery => {
+    const photos = [...gallery.children];
+    const layout = gallery.dataset.layout.trim();
+    let rows = /^[1-3]+$/.test(layout) ? [...layout].map(Number) : [];
+    if (rows.reduce((sum, count) => sum + count, 0) !== photos.length) {
+      rows = photos.map(() => 1);
+    }
+    function updateRatios() {
+      gallery.querySelectorAll('.photoset-row').forEach(row => {
+        const rowPhotos = [...row.children];
+        const ratios = rowPhotos.map(photo => {
+          const image = photo.querySelector('img');
+          const ratio = imageRatio(image);
+          image.style.aspectRatio = String(ratio);
+          return ratio;
+        });
+        // Flex grow sums below one leave unused space at the end of the row.
+        const total = ratios.reduce((sum, ratio) => sum + ratio, 0);
+        rowPhotos.forEach((photo, index) => {
+          photo.style.setProperty('--photo-weight', String(100 * ratios[index] / total));
+        });
+      });
+    }
+    let offset = 0;
+    gallery.replaceChildren();
+    rows.forEach(count => {
+      const row = document.createElement('div');
+      row.className = 'photoset-row';
+      photos.slice(offset, offset + count).forEach(photo => row.append(photo));
+      gallery.append(row);
+      offset += count;
+    });
+    updateRatios();
+    photos.forEach(photo => photo.querySelector('img').addEventListener('load', updateRatios, { once: true }));
+  });
+  function reblogHasContent(body) {
+    if (!body) return false;
+    const copy = body.cloneNode(true);
+    copy.querySelectorAll('script,style,link,meta,template,noscript').forEach(node => node.remove());
+    return !!(copy.textContent.trim() || copy.querySelector('img,picture,figure,audio,video,iframe,embed,object,table,pre,hr'));
+  }
+
+  // Native answer trails contain commentary; Answer above remains independent.
+  // Move the original Replies only when no native commentary body is available.
+  document.querySelectorAll('.answer-native-trail').forEach(trail => {
+    const native = [...trail.querySelectorAll(':scope > .reblog-entry > .reblog-body')];
+    if (native.some(reblogHasContent)) return;
+    const source = trail.nextElementSibling;
+    if (!source?.matches('template.answer-native-fallback-source') || source.dataset.activated === 'true') return;
+    trail.before(source.content);
+    source.dataset.activated = 'true';
+    trail.remove();
+    prepareSpeakerIdentity(source.parentElement);
+  });
+  // The original legacy field stays inert unless native trail content is unavailable.
+  // Hidden live markup would still load embedded players twice.
+  document.querySelectorAll('.reblog-caption').forEach(caption => {
+    const entries = [...caption.querySelectorAll(':scope > .reblog-trail > .reblog-entry')];
+    const native = entries.some(entry => reblogHasContent(entry.querySelector(':scope > .reblog-body')));
+    const source = caption.querySelector(':scope > template.reblog-fallback-source');
+    if (!native && source) {
+      const fallback = document.createElement('div');
+      fallback.className = 'reblog-fallback';
+      fallback.append(source.content);
+      source.after(fallback);
+    }
+  });
+  // Reuse the existing gallery frame and measured placement for single images.
+  // Move original nodes, retaining image links, ALT controls and loaded state.
+  const answerImageScope = '.answer-original, .answer-replies, .reblog-body, .reblog-fallback';
+  document.querySelectorAll(answerImageScope).forEach(answer => {
+    const candidates = [...answer.querySelectorAll('figure.tmblr-full, p')];
+    candidates.forEach(node => {
+      if (!node.isConnected || node.closest('.npf_row, .npf-gallery, .legacy-media')) return;
+      if (node.querySelectorAll('img').length !== 1 ||
+          node.querySelector('audio, video, iframe, embed, object, button, input, select, textarea')) return;
+      if (node.matches('p')) {
+        if (node.closest('figure') || node.textContent.trim()) return;
+        const child = node.firstElementChild;
+        if (node.children.length !== 1 || !(child.matches('img') ||
+            child.matches('a') && child.children.length === 1 && child.firstElementChild.matches('img'))) return;
+      }
+      if (inlineImage(node.querySelector('img'))) return;
+      let figure = node;
+      const row = document.createElement('div');
+      row.className = 'npf_row';
+      const column = document.createElement('div');
+      column.className = 'npf_col';
+      node.before(row);
+      row.append(column);
+      if (!node.matches('figure')) {
+        figure = document.createElement('figure');
+        figure.className = 'tmblr-full';
+        figure.append(node);
+      }
+      figure.classList.add('answer-single-image');
+      column.append(figure);
+    });
+  });
+  // Keep adjacent image rows together, without crossing an intervening paragraph.
+  document.querySelectorAll('.npf_row').forEach(row => {
+    const columns = [...row.children];
+    if (!columns.length || !columns.every(column => column.matches('.npf_col') &&
+        column.children.length === 1 && column.firstElementChild.matches('figure') &&
+        column.querySelectorAll('img').length === 1 && !column.querySelector('video, audio, iframe'))) return;
+    row.classList.add('npf-image-row');
+    function updateRatios() {
+      const ratios = columns.map(column => imageRatio(column.querySelector('img')));
+      const total = ratios.reduce((sum, ratio) => sum + ratio, 0);
+      columns.forEach((column, index) => {
+        column.style.setProperty('--photo-weight', String(100 * ratios[index] / total));
+        column.querySelector('img').style.aspectRatio = String(ratios[index]);
+      });
+    }
+    updateRatios();
+    columns.forEach(column => column.querySelector('img').addEventListener('load', updateRatios, { once: true }));
+  });
+  document.querySelectorAll('.npf-image-row').forEach(row => {
+    if (row.parentElement.matches('.npf-gallery')) return;
+    const gallery = document.createElement('div');
+    gallery.className = 'npf-gallery';
+    row.before(gallery);
+    let next = row;
+    while (next && (next.nodeType === Node.TEXT_NODE && !next.textContent.trim() ||
+        next.nodeType === Node.ELEMENT_NODE && next.matches('.npf-image-row'))) {
+      const following = next.nextSibling;
+      gallery.append(next);
+      next = following;
+    }
+  });
+  // A caption must not change the ALT control's image-relative position.
+  document.querySelectorAll('.post figure:has(> figcaption)').forEach(figure => {
+    if (figure.querySelectorAll('img').length !== 1 ||
+        figure.querySelector('audio, video, iframe, embed, object')) return;
+    const image = figure.querySelector('img');
+    const surface = [...figure.children].find(child => child === image ||
+      child.matches('a, picture') && child.contains(image));
+    if (surface && [...figure.children].every(child => child === surface ||
+        child.matches('figcaption, .tmblr-alt-text-helper'))) {
+      figure.classList.add('captioned-image');
+    }
+  });
+  // Uploaded audio and provider embeds share a frame, without replacing controls.
+  document.querySelectorAll('.post figure').forEach(figure => {
+    let isAudio = !!figure.querySelector(':scope > audio');
+    try {
+      const npf = JSON.parse(figure.getAttribute('data-npf') || 'null');
+      isAudio = isAudio || !!(npf && npf.type === 'audio');
+    } catch (error) { /* An invalid provider descriptor must not stop layout. */ }
+    if (isAudio) figure.classList.add('npf-audio');
+  });
+  document.querySelectorAll('.poll-post').forEach(poll => {
+    // Tumblr's result link already points to its voting/results interface.
+    // Reuse that node instead of adding a second link to the same screen.
+    let link = poll.querySelector('a.poll-see-results, a.poll-open');
+    const destination = link || poll.querySelector('a.poll-row');
+    if (!destination) return;
+    if (!link) {
+      link = document.createElement('a');
+      link.href = destination.href;
+      link.target = destination.target;
+      poll.append(link);
+    }
+    link.classList.add('poll-open');
+    link.relList.add('noopener');
+    link.textContent = "Tumblr\u3067\u6295\u7968\u30fb\u7d50\u679c\u3092\u898b\u308b";
+  });
+  document.querySelectorAll('.poll-post').forEach(poll => {
+    poll.classList.add('poll-figure');
+    const panel = document.createElement('div');
+    panel.className = 'poll-figure-panel';
+    panel.append(...poll.childNodes);
+    poll.append(panel);
+    const unit = poll.closest('.poll-unit');
+    const description = unit?.querySelector(':scope > .poll-description');
+    if (description && (description.textContent.trim() || description.querySelector('img, audio, video, iframe'))) {
+      unit.classList.add('poll-figure-unit');
+      description.classList.add('post-caption');
+      poll.dataset.hasCaption = 'true';
+    }
+  });
+  // Keep the full thumbnail visible instead of putting its title over the image.
+  document.querySelectorAll('.npf-link-block .poster > .title').forEach(title => {
+    title.parentElement.after(title);
+  });
+  // Preserve the player's original proportions before making its width responsive.
+  document.querySelectorAll('.legacy-video iframe, .tumblr_video_container iframe').forEach(frame => {
+    const dimension = (element, name) => {
+      const absolute = value => /^\d+(?:\.\d+)?(?:px)?$/.test(value || '') ? Number.parseFloat(value) : 0;
+      return absolute(element.style[name]) || absolute(element.getAttribute(name));
+    };
+    for (const source of [frame, frame.closest('.tumblr_video_container')]) {
+      if (!source) continue;
+      const width = dimension(source, 'width');
+      const height = dimension(source, 'height');
+      if (width > 0 && height > 0) {
+        frame.style.setProperty('--video-ratio', width + ' / ' + height);
+        break;
+      }
+    }
+  });
+  document.querySelectorAll('.post a.read_more').forEach(link => {
+    link.textContent = "\u3055\u3089\u306b\u8868\u793a";
+  });
+  function npfReadMoreOnly(nodes) {
+    const visible = nodes.filter(node => node.nodeType === Node.ELEMENT_NODE ? !node.matches('.answer-person[hidden]') : node.textContent.trim());
+    if (visible.length !== 1 || visible[0].nodeType !== Node.ELEMENT_NODE) return false;
+    const element = visible[0];
+    if (element.matches('a.read_more')) return true;
+    return element.matches('p') && element.children.length === 1 &&
+      element.firstElementChild.matches('a.read_more') &&
+      element.textContent.trim() === element.firstElementChild.textContent.trim();
+  }
+  if (!CSS.supports('writing-mode', 'vertical-rl') || !CSS.supports('column-width', '20rem')) return;
+  // Keep Tumblr-generated NPF markup intact; wrap runs of text and media only.
+  const mediaSelector = '.reblog-credited-media, figure, picture, video, audio, iframe, embed, object, pre, table, .npf-gallery, .npf_row, .npf-link-block, .poll-post, .tmblr-embed, .legacy-media, .link-card';
+  const mixedContainerSelector = 'blockquote, div, section, article, aside';
+  const flows = [];
+  const figureGroups = [];
+  function inlineImage(image) {
+    const width = Number(image.getAttribute('width'));
+    const height = Number(image.getAttribute('height'));
+    const inline = image.matches('.emoji, .emojione, .twemoji, [data-emoji], .nagame-inline-image') ||
+      (width > 0 && width <= 48 && height > 0 && height <= 48);
+    if (inline) image.classList.add('nagame-inline-image');
+    return inline;
+  }
+  function hasMedia(element) {
+    return [...element.querySelectorAll(mediaSelector + ', img')].some(child =>
+      !child.closest('.post-actions') && (!child.matches('img') || !inlineImage(child)));
+  }
+  // Adopted native NPF list hierarchy.
+  // Restore only complete original Text lists whose native items match raw NPF.
+  // Source text and inline elements are never reconstructed from JSON or HTML.
+  function npfListTag(block) {
+    if (!block || block.type !== 'text') return '';
+    if (block.subtype === 'unordered-list-item') return 'ul';
+    if (block.subtype === 'ordered-list-item') return 'ol';
+    return '';
+  }
+  function npfListRuns(content) {
+    if (!Array.isArray(content)) return null;
+    const runs = [];
+    let current = null;
+    for (const block of content) {
+      const tag = npfListTag(block);
+      if (!tag) { current = null; continue; }
+      const level = block.indent_level === undefined ? 0 : block.indent_level;
+      if (typeof block.text !== 'string' || !Number.isInteger(level) || level < 0 || level > 7) return null;
+      if (!current) { current = []; runs.push(current); }
+      current.push({ tag: tag, text: block.text, level: level });
+    }
+    return runs;
+  }
+  function npfListTree(items) {
+    const roots = [];
+    const stack = [];
+    const last = [];
+    let previous = 0;
+    for (let index = 0; index < items.length; index++) {
+      const item = items[index];
+      const level = item.level;
+      if (!Number.isInteger(level) || level < 0 || level > 7 ||
+          (index === 0 && level !== 0) || level > previous + 1 ||
+          (item.tag !== 'ul' && item.tag !== 'ol')) return null;
+      stack.length = Math.min(stack.length, level + 1);
+      last.length = Math.min(last.length, level + 1);
+      let list = stack[level];
+      if (!list || list.tag !== item.tag) {
+        list = { tag: item.tag, items: [] };
+        if (level === 0) roots.push(list);
+        else {
+          if (!last[level - 1]) return null;
+          last[level - 1].children.push(list);
+        }
+        stack[level] = list;
+      }
+      const entry = { index: index, children: [] };
+      list.items.push(entry);
+      last[level] = entry;
+      stack.length = level + 1;
+      last.length = level + 1;
+      previous = level;
+    }
+    return roots;
+  }
+  function npfListText(node) {
+    if (node.nodeType === 3) return node.data;
+    if (node.nodeType !== 1) return '';
+    if (node.tagName === 'BR') return String.fromCharCode(10);
+    let text = '';
+    for (const child of node.childNodes) {
+      if (child.nodeType === 1 && (child.tagName === 'UL' || child.tagName === 'OL')) continue;
+      text += npfListText(child);
+    }
+    return text;
+  }
+  function restoreNpfListHierarchy(container, content) {
+    if (!container || !container.matches('.post-content') ||
+        container.querySelector(':scope > .answer-block, :scope > .reblog-trail')) return null;
+    const runs = npfListRuns(content);
+    if (!runs || !runs.length) return null;
+    const groups = [];
+    let current = null;
+    for (const node of container.childNodes) {
+      if (node.nodeType === 3 && !node.data.trim()) continue;
+      if (node.nodeType === 1 && (node.tagName === 'UL' || node.tagName === 'OL')) {
+        if (!current) { current = []; groups.push(current); }
+        current.push(node);
+      } else current = null;
+    }
+    // A listing may omit or cut a list. Never align a partial DOM to a full run.
+    if (groups.length !== runs.length) return null;
+    const plans = [];
+    const newline = String.fromCharCode(10);
+    const normalise = text => text.split(String.fromCharCode(13, 10)).join(newline).split(String.fromCharCode(13)).join(newline);
+    for (let index = 0; index < groups.length; index++) {
+      const lists = groups[index];
+      const items = [];
+      for (const list of lists) {
+        // Preserve pre-existing nesting and any explicit attributes/counters.
+        if (list.attributes.length || list.querySelector('ul, ol')) return 0;
+        for (const child of list.childNodes) {
+          if (child.nodeType === 3 && !child.data.trim()) continue;
+          if (child.nodeType !== 1 || child.tagName !== 'LI' ||
+              child.querySelector('script,style,template,figure,picture,img,video,audio,iframe,embed,object,pre,table,button,input,select,textarea')) return null;
+          items.push({ node: child, tag: list.tagName.toLowerCase() });
+        }
+      }
+      const expected = runs[index];
+      if (items.length !== expected.length || items.some((item, number) =>
+          item.tag !== expected[number].tag || normalise(npfListText(item.node)) !== normalise(expected[number].text))) return null;
+      const tree = npfListTree(expected);
+      if (!tree) return null;
+      if (expected.some(item => item.level > 0)) plans.push({ lists: lists, items: items, tree: tree });
+    }
+    // All comparisons finish before the first original LI changes its parent.
+    for (const plan of plans) {
+      const document = container.ownerDocument;
+      const fragment = document.createDocumentFragment();
+      const append = (model, target) => {
+        const list = document.createElement(model.tag);
+        for (const entry of model.items) {
+          const item = plan.items[entry.index].node;
+          list.append(item);
+          entry.children.forEach(child => append(child, item));
+        }
+        target.append(list);
+      };
+      plan.tree.forEach(list => append(list, fragment));
+      plan.lists[0].before(fragment);
+      plan.lists.forEach(list => list.remove());
+    }
+    return plans.length;
+  }
+  function restoreNpfListSources() {
+    let changed = 0;
+    document.querySelectorAll('article.post > template.npf-list-source[data-npf]').forEach(source => {
+      const content = source.parentElement.querySelector(':scope > .post-layout > .post-reading > .post-content');
+      if (!content || !content.querySelector(':scope > ul, :scope > ol')) return;
+      try {
+        const data = JSON.parse(decodeURIComponent(source.getAttribute('data-npf') || ''));
+        if (!data || !Array.isArray(data.content) || !Array.isArray(data.trail) || data.trail.length) return;
+        if (data.layout !== undefined && !Array.isArray(data.layout)) return;
+        const rows = Array.isArray(data.layout) ? data.layout.filter(layout => layout && layout.type === 'rows') : [];
+        if (rows.length > 1) return;
+        if (rows.length === 1) {
+          if (!Array.isArray(rows[0].display)) return;
+          const order = [];
+          for (const row of rows[0].display) {
+            if (!row || !Array.isArray(row.blocks)) return;
+            for (const index of row.blocks) {
+              if (!Number.isInteger(index) || index < 0) return;
+              order.push(index);
+            }
+          }
+          if (order.length !== data.content.length || order.some((index, number) => index !== number)) return;
+        }
+        const fullRuns = npfListRuns(data.content);
+        if (!fullRuns || fullRuns.some(run => !npfListTree(run))) return;
+        const candidates = [data.content];
+        // Only an explicit, unambiguous official inclusive cut can add a prefix.
+        if (rows.length === 1 && Number.isInteger(rows[0].truncate_after) &&
+            rows[0].truncate_after >= 0 && rows[0].truncate_after < data.content.length - 1) {
+          candidates.push(data.content.slice(0, rows[0].truncate_after + 1));
+        }
+        for (const candidate of candidates) {
+          const result = restoreNpfListHierarchy(content, candidate);
+          if (result !== null) { changed += result; break; }
+        }
+      } catch (error) { /* Invalid or unavailable metadata leaves native HTML intact. */ }
+    });
+    return changed;
+  }
+  restoreNpfListSources();
+  // nagame:aozora-ruby:start
+  // Explicit Aozora notation only. Complete units stay within one text node.
+  const aozoraRuby = (() => {
+    const SKIP = 'ruby,rt,rp,pre,code,kbd,samp,script,style,textarea,button,input,select,option,svg,math,template,noscript,[contenteditable],.post-actions,.post-meta,.post-date,.reblog-author,.answer-person,.tmblr-alt-text-helper';
+    const FORBIDDEN = /[\uFF5C\u300A\u300B\u2028\u2029]/u;
+    const invalidPart = value => FORBIDDEN.test(value) ||
+      value.includes(String.fromCharCode(13)) || value.includes(String.fromCharCode(10));
+
+    function parseNotation(text) {
+      if (!text.includes('\uFF5C')) return null;
+      const parts = [];
+      let cursor = 0;
+      while (cursor < text.length) {
+        const start = text.indexOf('\uFF5C', cursor);
+        if (start < 0) { parts.push(text.slice(cursor)); break; }
+        const open = text.indexOf('\u300A', start + 1);
+        if (open < 0) return null;
+        const base = text.slice(start + 1, open);
+        if (!base.trim() || invalidPart(base)) return null;
+        const close = text.indexOf('\u300B', open + 1);
+        if (close < 0) return null;
+        const reading = text.slice(open + 1, close);
+        if (!reading.trim() || invalidPart(reading) || text[close + 1] === '\u300B') return null;
+        if (start > cursor) parts.push(text.slice(cursor, start));
+        parts.push({ base, reading });
+        cursor = close + 1;
+      }
+      return parts;
+    }
+
+    function convert(scope) {
+      const paragraphs = [];
+      if (scope.nodeType === 1 && scope.matches('p')) paragraphs.push(scope);
+      paragraphs.push(...scope.querySelectorAll('p'));
+      let converted = 0;
+      let changedParagraphs = 0;
+      let invalidParagraphs = 0;
+      paragraphs.forEach(paragraph => {
+        if (paragraph.closest(SKIP) || !paragraph.textContent.includes('\uFF5C')) return;
+        const document = paragraph.ownerDocument;
+        const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            return node.parentElement.closest(SKIP) || !node.nodeValue.includes('\uFF5C')
+              ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const jobs = [];
+        let node;
+        let invalid = false;
+        while ((node = walker.nextNode())) {
+          const parts = parseNotation(node.nodeValue);
+          if (!parts) { invalid = true; break; }
+          jobs.push({ node, parts });
+        }
+        // No partial edits when a notation crosses markup or is incomplete.
+        if (invalid) { invalidParagraphs += 1; return; }
+        if (!jobs.length) return;
+        jobs.forEach(job => {
+          const fragment = document.createDocumentFragment();
+          job.parts.forEach(part => {
+            if (typeof part === 'string') fragment.append(document.createTextNode(part));
+            else {
+              const ruby = document.createElement('ruby');
+              const rt = document.createElement('rt');
+              ruby.append(document.createTextNode(part.base));
+              rt.append(document.createTextNode(part.reading));
+              ruby.append(rt);
+              fragment.append(ruby);
+              converted += 1;
+            }
+          });
+          job.node.replaceWith(fragment);
+        });
+        changedParagraphs += 1;
+      });
+      return { converted, changedParagraphs, invalidParagraphs };
+    }
+    return Object.freeze({ parseNotation, convert });
+  })();
+  // nagame:aozora-ruby:end
+  // NPF source comparisons must finish before notation changes visible text.
+  // Run before caption classification: captionInfo already excludes RT/RP.
+  document.querySelectorAll('.post-content, .post-caption, .site-description, .content-source').forEach(scope => aozoraRuby.convert(scope));
+  const preparedReblogContainers = new WeakSet();
+  function prepare(container) {
+    if (preparedReblogContainers.has(container)) return;
+    preparedReblogContainers.add(container);
+    let run = [];
+    const parts = [];
+    function flush() {
+      if (!run.length) return;
+      if (!run.some(node => node.nodeType === Node.ELEMENT_NODE ? !node.matches('.answer-person[hidden], .reblog-entry[hidden]') : node.textContent.trim())) {
+        run = [];
+        return;
+      }
+      const flow = document.createElement('div');
+      flow.className = 'text-flow';
+      if (container.closest('.post-content, .post-caption') && npfReadMoreOnly(run)) flow.classList.add('read-more-flow');
+      if (container.closest('.post-content') && run.every(node =>
+          node.nodeType === Node.ELEMENT_NODE ? /^H[1-6]$/.test(node.tagName) : !node.textContent.trim())) {
+        flow.classList.add('heading-flow');
+      }
+      const text = document.createElement('div');
+      text.className = 'typeset';
+      container.insertBefore(flow, run[0]);
+      flow.append(text);
+      run.forEach(node => text.append(node));
+      const part = { kind: 'text', flow, text, nodes: run.slice(), active: true };
+      flows.push(part);
+      parts.push(part);
+      run = [];
+    }
+    [...container.childNodes].forEach(node => {
+      if (node.nodeType === Node.COMMENT_NODE) return;
+      const element = node.nodeType === Node.ELEMENT_NODE;
+      if (element && node.matches('.answer-replies[hidden]')) return;
+      // Tumblr's Customizer inserts progress scripts between post blocks.
+      if (element && node.matches('script, style, link, meta, template, noscript')) return;
+      if (element && node.matches('.poll-description.post-caption')) {
+        flush();
+        parts.push({ kind: 'barrier', node });
+        return;
+      }
+      if (element && node.matches('.speaker-inband-media,.speaker-original-figure')) { run.push(node); return; }
+      const trail = element && node.matches('.reblog-trail:not(.reblog-inline-trail)');
+      const media = element && (node.matches(mediaSelector) || (node.matches('img') && !inlineImage(node)));
+      const nestedMedia = element && !media && hasMedia(node);
+      // A lone heading belongs with this single audio item, before flow capture.
+      if (element && node.matches('figure.npf-audio')) {
+        const meaningful = run.filter(item =>
+          item.nodeType === Node.ELEMENT_NODE || item.textContent.trim());
+        const singleAudio = container.querySelectorAll('figure.npf-audio').length === 1;
+        if (singleAudio && meaningful.length === 1 &&
+            meaningful[0].nodeType === Node.ELEMENT_NODE &&
+            /^H[1-6]$/.test(meaningful[0].tagName) && !meaningful[0].matches('.post-title')) {
+          const heading = meaningful[0];
+          let caption = node.querySelector(':scope > figcaption');
+          if (!caption) {
+            caption = document.createElement('figcaption');
+            caption.className = 'audio-caption';
+            node.prepend(caption);
+          }
+          const title = caption.querySelector('.audio-details > .title');
+          const normalise = value => value.trim().replace(/\s+/g, ' ');
+          if (title && !title.querySelector('a, button, input, select, textarea') &&
+              normalise(heading.textContent) === normalise(title.textContent)) {
+            title.hidden = true;
+          }
+          heading.classList.add('audio-heading');
+          caption.prepend(heading);
+          run = run.filter(item => item !== heading);
+        }
+      }
+      if (trail || media || nestedMedia) {
+        flush();
+        if (trail) {
+          parts.push({ kind: 'barrier', node });
+          if (node.matches('.reblog-stream')) prepare(node);
+          else node.querySelectorAll('.reblog-body, .reblog-reading-stream').forEach(body => {
+            if (body.closest('.reblog-trail') === node && !body.closest('.reblog-entry[hidden]')) prepare(body);
+          });
+        }
+        else if (nestedMedia && node.matches(mixedContainerSelector)) {
+          parts.push({ kind: 'barrier', node });
+          node.classList.add('mixed-flow');
+          prepare(node);
+        }
+        else {
+          const block = document.createElement('div');
+          block.className = 'media-block';
+          container.insertBefore(block, node);
+          block.append(node);
+          if (node.matches('.npf-gallery') && container.closest('.post-content')) {
+            const rows = [...node.children].filter(row => row.matches('.npf_row'));
+            const inset = document.createElement('div');
+            inset.className = 'npf-inband';
+            const cursor = document.createElement('span');
+            cursor.className = 'npf-cursor';
+            cursor.setAttribute('aria-hidden', 'true');
+            parts.push({ kind: 'gallery', gallery: node, block, rows, inset, cursor,
+              widths: rows.map(row => [row.style.getPropertyValue('width'), row.style.getPropertyPriority('width')]) });
+          } else if (node.matches('.poll-post.poll-figure') &&
+                     node.dataset.hasCaption !== 'true' && container.closest('.post-content')) {
+            const inset = document.createElement('div');
+            inset.className = 'npf-inband poll-inband';
+            const cursor = document.createElement('span');
+            cursor.className = 'npf-cursor';
+            cursor.setAttribute('aria-hidden', 'true');
+            parts.push({ kind: 'poll', poll: node, block, inset, cursor });
+          } else parts.push({ kind: 'barrier', node, block });
+        }
+      } else run.push(node);
+    });
+    flush();
+    parts.forEach((part, index) => {
+      if (part.kind !== 'poll') return;
+      const body = candidate => candidate?.kind === 'text' &&
+        !candidate.flow.classList.contains('read-more-flow') &&
+        candidate.nodes.some(node => node.textContent.trim());
+      part.noBodyNeighbours = !body(parts[index - 1]) && !body(parts[index + 1]);
+    });
+    if (parts.some(part => part.kind === 'gallery' || part.kind === 'poll')) figureGroups.push({ container, parts });
+  }
+  function captionInfo(caption) {
+    const copy = caption.cloneNode(true);
+    copy.querySelectorAll('rt, rp, script, style, template, noscript').forEach(node => node.remove());
+    const count = [...copy.textContent.replace(/\s+/g, '')].length;
+    const paragraphs = [...copy.querySelectorAll('p')].filter(p => p.textContent.trim()).length;
+    const structured = !!copy.querySelector('blockquote, ul, ol, h1, h2, h3, h4, h5, h6, pre, table, figure, picture, img, video, audio, iframe');
+    return count > 120 || (paragraphs >= 3 && count >= 60) || structured;
+  }
+  // A reblog without commentary must not display an empty commentary label.
+  document.querySelectorAll('.answer-replies').forEach(replies => {
+    const body = replies.cloneNode(true);
+    body.querySelector('.answer-person')?.remove();
+    if (!body.textContent.trim() && !body.querySelector('img, picture, figure, audio, video, iframe, embed, object, table, pre, hr')) {
+      replies.hidden = true;
+    }
+  });
+  // The wrappers identify original content before preparation. Flatten our own
+  // wrappers so a short question and following prose share the same text run.
+  document.querySelectorAll('.answer-original, .answer-replies').forEach(block => {
+    if (block.hidden) return;
+    const person = block.querySelector(':scope > .answer-person');
+    person?.classList.add('answer-section-start');
+    if (person && block.matches('.answer-replies') && block.querySelector(':scope > .reblog-trail .reblog-author')) {
+      person.hidden = true;
+    }
+    block.replaceWith(...block.childNodes);
+  });
+  document.querySelectorAll('.reblog-entry > .reblog-author').forEach(author => {
+    const name = author.querySelector('.reblog-name');
+    const link = author.querySelector('.reblog-author-link');
+    if (name && link) link.append(name);
+  });
+  // Native trail metadata supplies provenance; do not parse ordinary quotations.
+  document.querySelectorAll('.reblog-entry > .reblog-author .reblog-role').forEach(role => {
+    const entry = role.closest('.reblog-entry');
+    const answer = role.closest('.answer-native-trail');
+    const original = entry.classList.contains('is-original');
+    const symbol = entry.querySelector(':scope > .reblog-author > .speaker-symbol-reblog');
+    symbol?.classList.toggle('is-original', original && !answer);
+    role.textContent = answer ? '\u56de\u7b54\u3078\u306e\u8ffd\u8a18' : original ? '\u539f\u6295\u7a3f' : '\u8ffd\u8a18';
+  });
+
+  const speakerOriginalCells = [];
+  function originalImageOnly(node) {
+    return node && !!node.querySelector('img') && !node.querySelector('video,audio,iframe,embed,object,pre,table');
+  }
+  function makeOriginalImageCell(node, shortCaption) {
+    if (!originalImageOnly(node)) return null;
+    const figures = node.matches('figure') ? [node] : [...node.querySelectorAll('figure')];
+    // Unwrap only our generated single-image row, retaining the original figure.
+    if (!node.matches('figure') && figures.length === 1 && figures[0].querySelector('figcaption')) {
+      const figure = figures[0];
+      node.before(figure);
+      node.remove();
+      node = figure;
+    }
+    let caption = node.matches('figure') ? node.querySelector(':scope > figcaption') : null;
+    const longCaption = caption && captionInfo(caption);
+    let cell;
+    if (longCaption) {
+      node.classList.add('speaker-original-figure');
+      cell = document.createElement('div');
+      node.prepend(cell);
+      caption.classList.add('speaker-original-long-caption');
+    } else if (node.matches('figure')) {
+      cell = node;
+    } else {
+      cell = document.createElement('figure');
+      node.before(cell);
+      cell.append(node);
+    }
+    cell.classList.add('speaker-inband-media');
+    const frame = document.createElement('div');
+    frame.className = 'speaker-image-frame';
+    if (cell === node) {
+      [...node.childNodes].filter(child => child !== caption).forEach(child => frame.append(child));
+      node.prepend(frame);
+    } else if (longCaption) {
+      [...node.childNodes].filter(child => child !== caption && child !== cell).forEach(child => frame.append(child));
+      cell.append(frame);
+    } else {
+      frame.append(node);
+      cell.append(frame);
+    }
+    if (shortCaption) {
+      caption = document.createElement('figcaption');
+      caption.append(...shortCaption.childNodes);
+      cell.append(caption);
+    }
+    if (caption && !longCaption) caption.classList.add('speaker-original-short-caption');
+    cell.dataset.placement = 'inband';
+    speakerOriginalCells.push({cell, frame, caption: longCaption ? null : caption});
+    return cell;
+  }
+  // Legacy Photo/Panorama/Photoset keeps the image outside its native caption.
+  // Bring that original medium into the first native contribution before flattening.
+  document.querySelectorAll('.post').forEach(post => {
+    const content = post.querySelector('.post-content');
+    const caption = post.querySelector('.post-caption.reblog-caption');
+    const trail = caption?.querySelector(':scope > .reblog-trail');
+    const original = trail?.querySelector(':scope > .reblog-entry.is-original');
+    const body = original?.querySelector(':scope > .reblog-body');
+    if (!content || !body || !trail) return;
+    const media = [...content.children].find(node => node.matches('.legacy-media') && originalImageOnly(node));
+    if (!media) return;
+    const short = body.textContent.trim() && !captionInfo(body) ? body : null;
+    const cell = makeOriginalImageCell(media, short);
+    if (!cell) return;
+    if (!short && body.childNodes.length) {
+      const longCaption = document.createElement('div');
+      longCaption.className = 'speaker-original-long-caption';
+      longCaption.append(...body.childNodes);
+      body.append(longCaption);
+    }
+    body.prepend(cell);
+    content.append(trail);
+    caption.hidden = true;
+    post.classList.remove('post-media');
+    post.classList.add('speaker-original-image-post');
+  });
+  // Modern image rows already belong to the source contribution.
+  document.querySelectorAll('.reblog-entry.is-original > .reblog-body').forEach(body => {
+    [...body.children].forEach(node => {
+      if (node.matches('.speaker-inband-media,.speaker-original-figure') ||
+          !node.matches('.npf-gallery,.npf_row,figure.tmblr-full') || !originalImageOnly(node)) return;
+      makeOriginalImageCell(node, null);
+    });
+  });
+
+  document.querySelectorAll('.reblog-entry').forEach(entry => {
+    const body = entry.querySelector(':scope > .reblog-body');
+    if (body && !reblogHasContent(body)) entry.hidden = true;
+  });
+
+  // A legacy text title introduces the original author's prose in the same band.
+  // Keep independent treatment when that original body is absent or starts with media.
+  document.querySelectorAll('.post-content > .post-title').forEach(title => {
+    const content = title.parentElement;
+    const original = content.querySelector(':scope > .reblog-trail > .reblog-entry.is-original:not([hidden]) > .reblog-body');
+    if (!original) return;
+    const first = [...original.childNodes].find(node => {
+      if (node.nodeType === Node.TEXT_NODE) return !!node.textContent.trim();
+      return node.nodeType === Node.ELEMENT_NODE &&
+        !node.matches('script,style,link,meta,template,noscript') &&
+        (node.textContent.trim() || node.matches(mediaSelector) || hasMedia(node));
+    });
+    if (!first) return;
+    if (first.nodeType === Node.ELEMENT_NODE &&
+        (first.matches(mediaSelector + ', .reblog-trail') || hasMedia(first) || first.querySelector('.reblog-trail'))) return;
+    original.prepend(title);
+  });
+  // Join only theme-owned native trail wrappers. Source paragraphs, links and
+  // media nodes move once; legacy blockquotes keep their original hierarchy.
+  // Preserve the per-contribution audio heading rule before author labels enter
+  // the shared text run. Two authors may each have one independent audio item.
+  document.querySelectorAll('.reblog-body figure.npf-audio').forEach(figure => {
+    const container = figure.parentElement;
+    if (container.querySelectorAll('figure.npf-audio').length !== 1) return;
+    let run = [];
+    for (const node of container.childNodes) {
+      if (node === figure) break;
+      if (node.nodeType === Node.COMMENT_NODE) continue;
+      const element = node.nodeType === Node.ELEMENT_NODE;
+      if (element && node.matches('script, style, link, meta, template, noscript')) continue;
+      if (element && (node.matches(mediaSelector + ', .reblog-trail') || hasMedia(node))) run = [];
+      else run.push(node);
+    }
+    const meaningful = run.filter(node => node.nodeType === Node.ELEMENT_NODE || node.textContent.trim());
+    if (meaningful.length !== 1 || meaningful[0].nodeType !== Node.ELEMENT_NODE ||
+        !/^H[1-6]$/.test(meaningful[0].tagName) || meaningful[0].matches('.post-title')) return;
+    const heading = meaningful[0];
+    let caption = figure.querySelector(':scope > figcaption');
+    if (!caption) {
+      caption = document.createElement('figcaption');
+      caption.className = 'audio-caption';
+      figure.prepend(caption);
+    }
+    const title = caption.querySelector('.audio-details > .title');
+    const normalise = value => value.trim().replace(/\s+/g, ' ');
+    if (title && !title.querySelector('a, button, input, select, textarea') &&
+        normalise(heading.textContent) === normalise(title.textContent)) title.hidden = true;
+    heading.classList.add('audio-heading');
+    caption.prepend(heading);
+  });
+  function appendReblogContribution(stream, entry) {
+    const author = entry.querySelector(':scope > .reblog-author');
+    const body = entry.querySelector(':scope > .reblog-body');
+    if (!body) return;
+    if (author) author.classList.add('reblog-stream-author');
+    const nodes = [...body.childNodes];
+    const append = (...items) => entry.parentElement === stream ? entry.before(...items) : stream.append(...items);
+    const first = nodes.find(node => {
+      if (node.nodeType === Node.TEXT_NODE) return !!node.textContent.trim();
+      return node.nodeType === Node.ELEMENT_NODE && !node.hidden &&
+        !node.matches('script, style, link, meta, template, noscript') &&
+        (node.textContent.trim() || node.matches(mediaSelector + ', hr, br') || hasMedia(node));
+    });
+    // A media-first contribution keeps its author beside that medium. It must
+    // not create a full-height column containing the author name alone.
+    if (author && first?.nodeType === Node.ELEMENT_NODE && first.matches(mediaSelector) &&
+        !first.matches('.reblog-trail,.speaker-inband-media,.speaker-original-figure')) {
+      const credit = document.createElement('div');
+      credit.className = 'reblog-credited-media';
+      const item = document.createElement('div');
+      item.className = 'media-block';
+      credit.append(author, item);
+      const index = nodes.indexOf(first);
+      item.append(...nodes.slice(0, index + 1));
+      append(credit, ...nodes.slice(index + 1));
+    } else {
+      append(...(author ? [author] : []), ...nodes);
+    }
+    entry.remove();
+  }
+  document.querySelectorAll('.reblog-trail').forEach(trail => {
+    const entries = [...trail.children].filter(node => node.matches('.reblog-entry:not([hidden])'));
+    if (!entries.length) return;
+    if (!trail.closest('.reblog-caption')) {
+      trail.classList.add('reblog-stream');
+      entries.forEach(entry => appendReblogContribution(trail, entry));
+      return;
+    }
+    // Short horizontal captions keep their accepted role and typography.
+    // Adjacent reading-text contributions share one vertical text/media stream.
+    let stream = null;
+    entries.forEach(entry => {
+      const body = entry.querySelector(':scope > .reblog-body');
+      if (!body || !captionInfo(body)) { stream = null; return; }
+      if (!stream) {
+        stream = document.createElement('div');
+        stream.className = 'reblog-stream reblog-reading-stream';
+        entry.before(stream);
+      }
+      appendReblogContribution(stream, entry);
+    });
+  });
+
+
+  // Continue original Answer and native commentary in the same outer text run.
+  // Media-first contributions already retain their credited-media wrapper.
+  document.querySelectorAll('.answer-native-trail.reblog-stream').forEach(trail => {
+    if (!trail.hidden) trail.replaceWith(...trail.childNodes);
+  });
+  // Text-only nested trails retain their wrapper and indentation, but belong
+  // to the same native columns rather than a new full-width text flow.
+  document.querySelectorAll('.reblog-stream .reblog-trail.reblog-stream').forEach(trail => {
+    if (!hasMedia(trail) && !trail.querySelector('.text-flow, .typeset, .reblog-entry:not([hidden])')) {
+      trail.classList.add('reblog-inline-trail');
+    }
+  });
+  const shortCaptions = [];
+  document.querySelectorAll('.post-caption').forEach(caption => {
+    if (caption.matches('.reblog-caption')) {
+      const entries = [...caption.querySelectorAll(':scope > .reblog-trail > .reblog-entry')].filter(entry => !entry.hidden);
+      const fallback = caption.querySelector(':scope > .reblog-fallback');
+      const streams = [...caption.querySelectorAll(':scope > .reblog-trail > .reblog-reading-stream')];
+      if (entries.length || streams.length) {
+        if (fallback) fallback.hidden = true;
+        streams.forEach(prepare);
+        entries.forEach(entry => {
+          const body = entry.querySelector(':scope > .reblog-body');
+          if (captionInfo(body)) { entry.classList.add('reblog-long'); prepare(body); }
+          else { entry.classList.add('reblog-short'); shortCaptions.push(body); }
+        });
+      } else if (fallback) {
+        if (captionInfo(fallback)) { caption.classList.add('reblog-legacy-body'); prepare(fallback); }
+        else shortCaptions.push(fallback);
+      }
+    } else if (captionInfo(caption)) caption.classList.add('is-body');
+    else shortCaptions.push(caption);
+  });
+  document.querySelectorAll('.post-content, .post-caption.is-body, .site-description, .content-source').forEach(prepare);
+  document.querySelectorAll('.post').forEach(post => {
+    const content = post.querySelector('.post-content');
+    if (content.children.length === 1 && content.firstElementChild.matches('.media-block') &&
+        content.firstElementChild.querySelector('img, video, audio, iframe') &&
+        !content.firstElementChild.querySelector('.npf-gallery, .npf-audio, figure > audio')) post.classList.add('post-media');
+  });
+  // Embedded media does not make every surrounding caption paragraph long.
+  // Keep the adopted short-caption typography for each plain prose run.
+  flows.forEach(({ flow, text }) => {
+    if (!flow.closest('.reblog-caption') || flow.classList.contains('read-more-flow') ||
+        captionInfo(text) || text.querySelector('.npf_quote, .npf_chat, .npf_quirky')) return;
+    flow.classList.add('reblog-short-caption-flow');
+    shortCaptions.push(text);
+  });
+  // A shared policy for reading text and Japanese emphasis: protect complete
+  // numeric/Latin/address tokens before selecting short independent digits.
+  function verticalNumberRanges(value, clusters) {
+    const japanese = /^[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}]/u;
+    const boundary = grapheme => japanese.test(grapheme) || /^[\uff08\uff09\uff3b\uff3d\uff5b\uff5d]/u.test(grapheme);
+    const addresses = [...value.matchAll(/(?:https?:\/\/|www\.)[^\s<>\u300c\u300d\u300e\u300f\uff08\uff09\u3008\u3009\u300a\u300b\u3010\u3011\u3001\u3002\uff0c\uff0e]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]+/g)].map(match => ({ from: match.index, to: match.index + match[0].length }));
+    const numbers = [];
+    let start = -1;
+    function flush(end) {
+      if (start < 0) return;
+      const from = clusters[start].index;
+      const to = end < clusters.length ? clusters[end].index : value.length;
+      const run = value.slice(from, to);
+      let before = start - 1, after = end;
+      while (before >= 0 && /^\s+$/.test(clusters[before].segment)) before--;
+      while (after < clusters.length && /^\s+$/.test(clusters[after].segment)) after++;
+      if (/^(?:[0-9]|[0-9][0-9])$/.test(run) && !addresses.some(range => from < range.to && to > range.from) &&
+          (before < 0 || boundary(clusters[before].segment)) &&
+          (after === clusters.length || boundary(clusters[after].segment))) numbers.push({ from, to, length: run.length });
+      start = -1;
+    }
+    clusters.forEach((part, index) => {
+      if (boundary(part.segment) || /^\s+$/.test(part.segment)) flush(index);
+      else if (start < 0) start = index;
+    });
+    flush(clusters.length);
+    return numbers;
+  }
+  // A single outer i/em is an emphasis unit. Japanese-containing units use
+  // marks throughout; wholly European units keep the author's italic styling.
+  function prepareJapaneseEmphasis(scope) {
+    if (typeof Intl.Segmenter !== 'function' ||
+        !CSS.supports('text-emphasis', 'filled sesame') ||
+        !CSS.supports('text-emphasis-position', 'over right')) return;
+    const segmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' });
+    const japanese = /^[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}]/u;
+    // Short Script=... property names are stripped by Tumblr as theme tags.
+    const letterOrNumber = /^[\p{General_Category=Letter}\p{General_Category=Number}]/u;
+    const excluded = 'rt, rp, code, kbd, samp, pre, script, style, template, noscript, svg, math, textarea, button, figure:not(.speaker-original-figure), figcaption:not(.speaker-original-long-caption), .media-block, .speaker-inband-media, .reblog-short-caption-flow, .speaker-original-short-caption, .nagame-japanese-emphasis';
+    scope.querySelectorAll('.typeset').forEach(text => {
+      const units = [...text.querySelectorAll('em, i')].filter(unit => {
+        if (unit.closest(excluded)) return false;
+        const outer = unit.parentElement.closest('em, i');
+        return !outer || !text.contains(outer);
+      });
+      units.forEach(unit => {
+        const entries = [];
+        let value = '';
+        const walker = document.createTreeWalker(unit, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          const parent = node.parentElement;
+          // An annotation is not base text. Other excluded content is opaque:
+          // a number must not join through a code or media block.
+          if (parent.closest('rt, rp')) continue;
+          if (parent.closest(excluded)) { value += '\ufffc'; continue; }
+          entries.push({ node, offset: value.length });
+          value += node.data;
+        }
+        const clusters = [...segmenter.segment(value)];
+        if (!clusters.some(part => japanese.test(part.segment) && letterOrNumber.test(part.segment))) return;
+        const numbers = verticalNumberRanges(value, clusters);
+        entries.forEach(entry => {
+          const node = entry.node;
+          const manual = node.parentElement.closest('.tcy, .upright');
+          if (manual && unit.contains(manual)) {
+            manual.classList.add('nagame-japanese-emphasis');
+            return;
+          }
+          const span = document.createElement('span');
+          span.className = 'nagame-japanese-emphasis';
+          let position = 0;
+          if (CSS.supports('text-combine-upright', 'all')) {
+            numbers.filter(number => number.from >= entry.offset &&
+              number.to <= entry.offset + node.data.length).forEach(number => {
+              const from = number.from - entry.offset;
+              const to = number.to - entry.offset;
+              span.append(document.createTextNode(node.data.slice(position, from)));
+              const digits = document.createElement('span');
+              digits.className = (number.length === 1 ? 'upright' : 'tcy') + ' nagame-auto-number';
+              digits.textContent = node.data.slice(from, to);
+              span.append(digits);
+              position = to;
+            });
+          }
+          span.append(document.createTextNode(node.data.slice(position)));
+          node.replaceWith(span);
+        });
+      });
+    });
+  }
+  prepareJapaneseEmphasis(document);
+
+  // All six Body heading levels introduce the prose after them. The Title field
+  // and headings moved into media UI retain their own layout.
+  document.querySelectorAll('.post .typeset :is(h1,h2,h3,h4,h5,h6):not(.post-title)').forEach(heading => {
+    if (!heading.closest('.media-block,.speaker-inband-media,figcaption:not(.speaker-original-long-caption)')) {
+      heading.classList.add('npf-body-heading');
+    }
+  });
+  document.querySelectorAll('.post .typeset').forEach(text => {
+    let container = text;
+    while (container) {
+      const first = [...container.childNodes].find(node => node.nodeType === Node.ELEMENT_NODE ?
+        !node.matches('[hidden],script,style,link,meta,template,noscript') :
+        node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+      if (!first || first.nodeType !== Node.ELEMENT_NODE) break;
+      if (first.matches('.npf-body-heading')) {
+        first.classList.add('npf-leading-heading');
+        break;
+      }
+      container = first.matches('div,section,article,aside') ? first : null;
+    }
+  });
+  // Classify only an explicitly small whole paragraph; never infer a source
+  // from its wording. Original elements, text, breaks and links stay intact.
+  function prepareSmallNotes(scope) {
+    scope.querySelectorAll('.post-content p, .post-caption p').forEach(paragraph => {
+      if (paragraph.closest('.source, .nagame-small-note, pre, code, kbd, samp, script, style, template, noscript') ||
+          !paragraph.querySelector('small') || !paragraph.textContent.trim() ||
+          paragraph.querySelector('img, picture, audio, video, iframe, embed, object, svg, math, input, button, textarea, select')) return;
+      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        if (!walker.currentNode.data.trim()) continue;
+        const small = walker.currentNode.parentElement.closest('small');
+        if (!small || !paragraph.contains(small)) return;
+      }
+      paragraph.classList.add('nagame-small-note');
+    });
+  }
+  prepareSmallNotes(document);
+  function prepareProseParagraphs(scope) {
+    const excluded = 'blockquote,li,pre,table,code,kbd,samp,button,textarea,[contenteditable],.npf_quote,.npf_chat,.npf_quirky,.source,.content-source,.nagame-small-note,.read-more-flow,.reblog-author,.reblog-stream-author,.answer-person,.answer-question-text,.speaker-person,.speaker-original-short-caption,.reblog-short-caption-flow,.media-block,.speaker-inband-media,figure:not(.speaker-original-figure),figcaption:not(.speaker-original-long-caption),.nagame-preserve-paragraphs';
+    scope.querySelectorAll('.post .typeset p').forEach(paragraph => {
+      if (paragraph.closest(excluded) || paragraph.querySelector('br')) return;
+      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+      let text = '';
+      while (walker.nextNode()) {
+        if (!walker.currentNode.parentElement.closest('rt,rp,script,style,template')) text += walker.currentNode.data;
+      }
+      if (!text.trim()) return;
+      const style = getComputedStyle(paragraph);
+      if (paragraph.style.getPropertyValue('text-indent') || Number.parseFloat(style.textIndent) !== 0 ||
+          ['center','end','right'].includes(style.textAlign) || style.writingMode === 'horizontal-tb') return;
+      paragraph.classList.add('nagame-prose-paragraph');
+      // Formatting whitespace is ignored; authored visible spaces stay intact.
+      let start = 0;
+      while (start < text.length && [9,10,13,32].includes(text.charCodeAt(start))) start++;
+      if (![0x3000,0xa0].includes(text.charCodeAt(start))) {
+        paragraph.classList.add('nagame-prose-indent');
+      }
+    });
+  }
+  prepareProseParagraphs(document);
+  function prepareVerticalNumbers(scope) {
+    if (typeof Intl.Segmenter !== 'function' ||
+        !CSS.supports('text-combine-upright', 'all')) return;
+    const segmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' });
+    const japanese = /^[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}]/u;
+    const letterOrNumber = /^[\p{General_Category=Letter}\p{General_Category=Number}]/u;
+    const blocks = 'p,h1,h2,h3,h4,h5,h6,li,dt,dd,blockquote,div,section,article,aside,footer,figcaption,.chat-line';
+    const excluded = 'rt,rp,code,kbd,samp,pre,script,style,template,noscript,svg,math,button,textarea,table,.tcy,.upright,.nagame-auto-number,.nagame-vertical-number,.read-more-flow,.reblog-author,.reblog-stream-author,.answer-person,.speaker-person,.chat-speaker,.reblog-short-caption-flow,.speaker-original-short-caption,.media-block,.speaker-inband-media,figure:not(.speaker-original-figure),figcaption:not(.speaker-original-long-caption),[lang]:not([lang|="ja"])';
+    const roots = [...scope.querySelectorAll('.typeset,.site-title')].filter(text => !text.parentElement.closest('.typeset,.site-title'));
+    roots.forEach(text => {
+      [text, ...text.querySelectorAll(blocks)].forEach(unit => {
+        // This pass only changes short ASCII digits; emphasis has its own pass.
+        if (!/[0-9]/.test(unit.textContent) || unit.closest(excluded) ||
+            !getComputedStyle(unit).writingMode.startsWith('vertical')) return;
+        const entries = [];
+        let value = '';
+        const walker = document.createTreeWalker(unit, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.nodeType === Node.ELEMENT_NODE) {
+            if (node.matches('br,hr')) value += '\ufffc';
+            continue;
+          }
+          const parent = node.parentElement;
+          if (parent.closest('rt,rp')) continue;
+          if (parent.closest(excluded) || parent.closest(blocks) !== unit) {
+            value += '\ufffc'; continue;
+          }
+          const style = getComputedStyle(parent);
+          if (!style.writingMode.startsWith('vertical') || style.textOrientation !== 'mixed') {
+            value += '\ufffc'; continue;
+          }
+          // Existing i/em has its own adopted numeric policy. Read its context,
+          // but do not alter its numbers, italic styles or emphasis marks here.
+          entries.push({ node, offset: value.length, mutable: !parent.closest('i,em') });
+          value += node.data;
+        }
+        const clusters = [...segmenter.segment(value)];
+        if (!clusters.some(part => japanese.test(part.segment) && letterOrNumber.test(part.segment))) return;
+        const numbers = verticalNumberRanges(value, clusters);
+        entries.forEach(entry => {
+          if (!entry.mutable) return;
+          const selected = numbers.filter(n => n.from >= entry.offset && n.to <= entry.offset + entry.node.data.length);
+          if (!selected.length) return;
+          const fragment = document.createDocumentFragment();
+          let position = 0;
+          selected.forEach(n => {
+            const from = n.from - entry.offset, to = n.to - entry.offset;
+            fragment.append(document.createTextNode(entry.node.data.slice(position, from)));
+            const span = document.createElement('span');
+            span.className = 'nagame-vertical-number ' + (n.length === 1 ? 'upright' : 'tcy');
+            span.textContent = entry.node.data.slice(from, to);
+            fragment.append(span);
+            position = to;
+          });
+          fragment.append(document.createTextNode(entry.node.data.slice(position)));
+          entry.node.replaceWith(fragment);
+        });
+      });
+    });
+  }
+  prepareVerticalNumbers(document);
+  let figureRevision = 0;
+  let figureLayoutKey = '';
+  function restoreFigureRows(part) {
+    part.rows.forEach((row, index) => {
+      const original = part.widths[index];
+      if (original[0]) row.style.setProperty('width', original[0], original[1]);
+      else row.style.removeProperty('width');
+    });
+  }
+  function galleryDimensions(part, lineLength, width) {
+    // Captions and other controls retain their independent layout and state.
+    if (part.gallery.querySelector('figcaption, p, blockquote, ul, ol, button, input, select, textarea, audio, video, iframe')) return null;
+    const rows = part.rows.map(row => {
+      const images = [...row.querySelectorAll('img')];
+      if (!images.length || images.some(image => {
+        const origin = image.closest('[data-big-photo-width][data-big-photo-height]');
+        const w = Number(origin?.dataset.bigPhotoWidth) || Number(image.getAttribute('width')) || image.naturalWidth;
+        const h = Number(origin?.dataset.bigPhotoHeight) || Number(image.getAttribute('height')) || image.naturalHeight;
+        return !(w > 0 && h > 0);
+      })) return null;
+      return { count: images.length, ratio: images.reduce((sum, image) => sum + imageRatio(image), 0) };
+    });
+    if (!rows.length || rows.some(row => !row)) return null;
+    // Fixed 24px padding, 1px border and 8px gaps never scale with the images.
+    const rowWidth = Math.min(500, width - 50);
+    const gaps = rows.map(row => Math.max(0, row.count - 1) * 8);
+    const imageWidths = gaps.map(gap => rowWidth - gap);
+    const availableHeight = lineLength - 50 - Math.max(0, rows.length - 1) * 8;
+    if (availableHeight <= 0 || imageWidths.some(value => value <= 0)) return null;
+    const imageHeight = rows.reduce((sum, row, index) => sum + imageWidths[index] / row.ratio, 0);
+    const scale = Math.min(1, availableHeight / imageHeight);
+    return { gaps, widths: imageWidths.map(value => value * scale) };
+  }
+  function placeGallery(part, active) {
+    if (!active || active.flow.classList.contains('heading-flow')) return false;
+    const text = active.text;
+    const textRect = text.getBoundingClientRect();
+    const dimensions = galleryDimensions(part, textRect.height, text.clientWidth);
+    if (!dimensions || textRect.height <= 0) return false;
+    // Match the figure's margins, including collapse with preceding quotations.
+    part.cursor.style.margin = '0 24px';
+    text.append(part.cursor);
+    const cursorRect = part.cursor.getBoundingClientRect();
+    const remaining = Math.max(0, Math.min(text.clientWidth, cursorRect.left - textRect.left));
+    const available = Math.max(0, remaining - 24 - 2);
+    const scales = dimensions.widths.map((width, index) => (available - 50 - dimensions.gaps[index]) / width);
+    const scale = Math.max(0, Math.min(1, ...scales));
+    part.cursor.remove();
+    // A reduction of 20 percent or more keeps the original independent frame.
+    if (scale <= .8 + .000001 || available <= 50) return false;
+    const rowWidths = dimensions.widths.map((width, index) => width * scale + dimensions.gaps[index]);
+    part.inset.style.setProperty('--figure-width', Math.max(...rowWidths) + 50 + 'px');
+    part.rows.forEach((row, index) => row.style.width = rowWidths[index] + 'px');
+    part.inset.append(part.gallery);
+    text.append(part.inset);
+    const rects = [...part.inset.getClientRects()];
+    const actual = part.inset.getBoundingClientRect();
+    const fits = rects.length === 1 && Math.abs(actual.top - cursorRect.top) <= 1 &&
+      actual.left >= textRect.left + 23 && actual.right <= cursorRect.left + 1 &&
+      actual.height <= textRect.height + 1 &&
+      part.gallery.scrollWidth <= part.gallery.clientWidth + 1 &&
+      part.gallery.scrollHeight <= part.gallery.clientHeight + 1;
+    if (fits) {
+      part.block.hidden = true;
+      return true;
+    }
+    part.block.append(part.gallery);
+    part.inset.remove();
+    restoreFigureRows(part);
+    return false;
+  }
+  function placePoll(part, active) {
+    const poll = part.poll;
+    poll.dataset.placement = 'independent';
+    poll.dataset.reason = 'no-previous-text';
+    delete poll.dataset.widthReduction;
+    delete poll.dataset.naturalHeight;
+    if (part.noBodyNeighbours) {
+      poll.dataset.reason = 'no-body-neighbours';
+      return false;
+    }
+    if (!active || active.flow.classList.contains('heading-flow')) return false;
+    const text = active.text;
+    const textRect = text.getBoundingClientRect();
+    const base = Math.min(550, text.clientWidth);
+    text.append(part.cursor);
+    const cursorRect = part.cursor.getBoundingClientRect();
+    const remaining = Math.max(0, Math.min(text.clientWidth, cursorRect.left - textRect.left));
+    const available = Math.max(0, remaining - 48 - 2);
+    const width = Math.min(base, available);
+    // As with images, compare content widths; fixed frame insets do not scale.
+    const ratio = base > 50 ? Math.max(0, width - 50) / (base - 50) : 0;
+    part.cursor.remove();
+    poll.dataset.baseWidth = base.toFixed(2);
+    poll.dataset.availableWidth = available.toFixed(2);
+    poll.dataset.widthReduction = ((1 - ratio) * 100).toFixed(3);
+    if (ratio <= .8 + .000001 || width <= 50) {
+      poll.dataset.reason = 'too-narrow';
+      return false;
+    }
+    // Measure the original controls after reflow; never transform or duplicate them.
+    poll.style.setProperty('--poll-measure-width', width + 'px');
+    poll.classList.add('poll-measuring');
+    const height = poll.getBoundingClientRect().height;
+    const fitsHeight = height <= textRect.height + 1 &&
+      poll.scrollWidth <= poll.clientWidth + 1 &&
+      poll.scrollHeight <= poll.clientHeight + 1;
+    poll.classList.remove('poll-measuring');
+    poll.style.removeProperty('--poll-measure-width');
+    poll.dataset.naturalHeight = height.toFixed(2);
+    if (!fitsHeight) {
+      poll.dataset.reason = 'too-tall';
+      return false;
+    }
+    part.inset.style.setProperty('--figure-width', width + 'px');
+    part.inset.append(poll);
+    text.append(part.inset);
+    const rects = [...part.inset.getClientRects()];
+    const actual = part.inset.getBoundingClientRect();
+    const fits = rects.length === 1 && Math.abs(actual.top - cursorRect.top) <= 1 &&
+      actual.left >= textRect.left + 23 && actual.right <= cursorRect.left - 23 &&
+      actual.height <= textRect.height + 1 &&
+      poll.scrollWidth <= poll.clientWidth + 1 && poll.scrollHeight <= poll.clientHeight + 1;
+    if (fits) {
+      part.block.hidden = true;
+      poll.dataset.placement = 'inband';
+      poll.dataset.reason = 'fits';
+      return true;
+    }
+    part.block.append(poll);
+    part.inset.remove();
+    poll.dataset.reason = 'fragmentation';
+    return false;
+  }
+  // Captionless polls are bounded cells in right-to-left rows. A tall panel
+  // increases its row height without changing the prose's vertical line length.
+  function placePollRows(group) {
+    const width = group.container.clientWidth;
+    const state = group.pollRows || (group.pollRows = { rows: [] });
+    const isBody = part => part?.kind === 'text' &&
+      !part.flow.classList.contains('read-more-flow') &&
+      part.nodes.some(node => node.textContent.trim());
+    group.parts.forEach((part, i) => {
+      if (part.kind === 'poll') {
+        part.noBodyNeighbours = !isBody(group.parts[i - 1]) && !isBody(group.parts[i + 1]);
+      }
+    });
+    const fixed = part => part.kind === 'barrier' || part.kind === 'gallery' ||
+      (part.kind === 'poll' && part.noBodyNeighbours);
+    group.parts.forEach(part => {
+      if (part.kind === 'text') {
+        part.nodes.forEach(node => part.text.append(node));
+        part.flow.hidden = false;
+        part.flow.classList.remove('ends-reading', 'poll-band-cell', 'poll-prefix-flow', 'poll-tail-cell', 'poll-side-flow');
+        part.flow.style.removeProperty('width');
+        part.flow.style.removeProperty('margin-right');
+        part.text.style.removeProperty('width');
+        part.text.style.removeProperty('max-width');
+        part.text.style.removeProperty('column-width');
+        part.text.style.removeProperty('column-count');
+        part.text.style.removeProperty('height');
+        ['position', 'top', 'right'].forEach(name => part.flow.style.removeProperty(name));
+        delete part.flow.dataset.tailTop;
+        delete part.flow.dataset.tailUsed;
+        delete part.flow.dataset.sideBands;
+        part.sideCandidate = null;
+        part.active = true;
+      } else if (part.kind === 'poll') {
+        part.block.append(part.poll);
+        part.block.hidden = false;
+        part.inset.remove();
+        part.block.classList.remove('poll-band-cell', 'poll-tail-cell');
+        part.block.style.removeProperty('width');
+        part.block.style.removeProperty('margin-right');
+        ['position', 'top', 'right'].forEach(name => part.block.style.removeProperty(name));
+        if (part.noBodyNeighbours) {
+          part.poll.dataset.placement = 'independent';
+          part.poll.dataset.reason = 'no-body-neighbours';
+          ['baseWidth', 'availableWidth', 'widthReduction', 'naturalHeight', 'bandIndex'].forEach(key => delete part.poll.dataset[key]);
+        }
+      }
+    });
+    // Keep media barriers in their original parents: moving a live iframe would
+    // reload it. Restore prose/polls before each fixed boundary instead.
+    const anchors = new Map();
+    let restoreAnchor = null;
+    for (let i = group.parts.length - 1; i >= 0; i--) {
+      const part = group.parts[i];
+      if (fixed(part)) {
+        restoreAnchor = part.block || part.node;
+      } else {
+        anchors.set(part, restoreAnchor);
+        const node = part.kind === 'text' ? part.flow : part.block;
+        group.container.insertBefore(node, restoreAnchor);
+        restoreAnchor = node;
+      }
+    }
+    // Row insertion uses the next fixed barrier, not another movable cell.
+    let nextBarrier = null;
+    for (let i = group.parts.length - 1; i >= 0; i--) {
+      const part = group.parts[i];
+      if (fixed(part)) nextBarrier = part.block || part.node;
+      else anchors.set(part, nextBarrier);
+    }
+    state.rows.forEach(row => row.remove());
+    // Measure each panel at its normal width. Side prose keeps its glyph line
+    // length, but may reserve two or more native multicol bands beside it.
+    group.parts.forEach(part => {
+      if (part.kind !== 'poll') return;
+      const base = Math.min(550, width);
+      part.block.style.width = base + 'px';
+      part.sideLineLength = parseFloat(getComputedStyle(part.poll).minHeight) || 416;
+      part.sideBands = part.noBodyNeighbours ? 1 : Math.max(1,
+        Math.floor((part.poll.getBoundingClientRect().height + .001) / part.sideLineLength));
+      part.poll.dataset.sideBands = String(part.sideBands);
+      part.block.style.removeProperty('width');
+    });
+    let row = null;
+    let used = 0;
+    let rowIndex = -1;
+    let lastKind = null;
+    let insertionAnchor = null;
+    let prefixFlow = null;
+    let tailTop = 0;
+    function adjustRowHeight() {
+      if (!row || !prefixFlow) return;
+      const height = Math.max(...[...row.children].map(cell =>
+        (parseFloat(cell.style.top) || 0) + cell.getBoundingClientRect().height));
+      row.style.height = Math.ceil(height) + 'px';
+    }
+    function cellGap(kind) {
+      if (!row || !row.children.length) return 0;
+      if (lastKind === 'poll' && kind === 'poll') return 48;
+      if (lastKind === 'text' && kind === 'text') return 12;
+      return 24;
+    }
+    function beginRow() {
+      rowIndex++;
+      row = state.rows[rowIndex];
+      if (!row) {
+        row = document.createElement('div');
+        row.className = 'poll-band';
+        state.rows.push(row);
+      }
+      row.replaceChildren();
+      row.classList.remove('poll-prefix-band');
+      row.style.removeProperty('height');
+      delete row.dataset.tailTop;
+      row.dataset.bandIndex = String(rowIndex);
+      group.container.insertBefore(row, insertionAnchor);
+      used = 0;
+      lastKind = null;
+      prefixFlow = null;
+      tailTop = 0;
+    }
+    function addCell(node, cellWidth, kind) {
+      if (!row) beginRow();
+      const gap = cellGap(kind);
+      node.classList.add('poll-band-cell');
+      node.style.width = cellWidth + 'px';
+      node.style.marginRight = gap + 'px';
+      if (prefixFlow && node !== prefixFlow) {
+        node.classList.add('poll-tail-cell');
+        node.style.position = 'absolute';
+        node.style.top = tailTop + 'px';
+        node.style.right = used + gap + 'px';
+        node.style.marginRight = '0';
+      }
+      row.append(node);
+      used += gap + cellWidth;
+      lastKind = kind;
+      adjustRowHeight();
+    }
+    function naturalTextWidth(part) {
+      part.flow.style.width = width + 'px';
+      part.text.style.width = 'max-content';
+      part.text.style.maxWidth = 'none';
+      part.text.style.columnWidth = 'auto';
+      const natural = Math.ceil(part.text.getBoundingClientRect().width);
+      part.text.style.removeProperty('width');
+      part.text.style.removeProperty('max-width');
+      part.text.style.removeProperty('column-width');
+      return Math.max(1, natural);
+    }
+    function sideCandidate(part, bands, natural) {
+      if (bands < 2 || part.flow.matches('.heading-flow, .read-more-flow')) return null;
+      const text = part.text;
+      const line = text.getBoundingClientRect().height;
+      const style = getComputedStyle(text);
+      const gap = parseFloat(style.columnGap) || 0;
+      const extent = bands * line + (bands - 1) * gap;
+      text.style.height = extent + 'px';
+      text.style.columnCount = String(bands);
+      text.style.columnWidth = line + 'px';
+      const fits = candidate => {
+        part.flow.style.width = candidate + 'px';
+        return text.scrollHeight <= extent + 1 && text.scrollWidth <= text.clientWidth + 1;
+      };
+      let high = Math.min(width, natural);
+      let low = Math.min(high, Math.ceil(parseFloat(style.lineHeight) || 30.4));
+      let result = null;
+      if (fits(high)) {
+        for (let pass = 0; pass < 10; pass++) {
+          const middle = (low + high) / 2;
+          if (fits(middle)) high = middle;
+          else low = middle;
+        }
+        const candidate = Math.min(width, Math.ceil(high) + 1);
+        if (fits(candidate)) result = { bands, line, extent, width: candidate };
+      }
+      part.flow.style.width = width + 'px';
+      text.style.removeProperty('height');
+      text.style.removeProperty('column-count');
+      text.style.removeProperty('column-width');
+      return result;
+    }
+    for (let partIndex = 0; partIndex < group.parts.length; partIndex++) {
+      const part = group.parts[partIndex];
+      insertionAnchor = anchors.get(part) || null;
+      if (fixed(part)) {
+        row = null;
+        lastKind = null;
+        prefixFlow = null;
+      } else if (part.kind === 'text') {
+        let natural = naturalTextWidth(part);
+        const gap = cellGap('text');
+        let available = row ? width - used - gap : width;
+        const pitch = parseFloat(getComputedStyle(part.text).lineHeight) || 30.4;
+        const previous = group.parts[partIndex - 1];
+        const next = group.parts[partIndex + 1];
+        const previousBands = previous?.kind === 'poll' && !previous.noBodyNeighbours ? previous.sideBands : 1;
+        const nextBands = next?.kind === 'poll' && !next.noBodyNeighbours ? next.sideBands : 1;
+        const requested = Math.max(previousBands || 1, nextBands || 1);
+        const side = isBody(part) ? sideCandidate(part, requested, natural) : null;
+        const besidePrevious = row && lastKind === 'poll' && previousBands > 1 && side && side.width <= available;
+        const besideNext = nextBands > 1 && side && side.width + 24 + Math.min(550, width) <= available;
+        if (side && (besidePrevious || besideNext)) {
+          natural = side.width;
+          part.text.style.height = side.extent + 'px';
+          part.text.style.columnCount = String(side.bands);
+          part.text.style.columnWidth = side.line + 'px';
+          part.flow.classList.add('poll-side-flow');
+          part.flow.dataset.sideBands = String(side.bands);
+        }
+        // Do not turn a remaining sliver into an excessively narrow prose cell.
+        if (row && (available < Math.min(natural, pitch * 3) ||
+                    (lastKind !== 'poll' && natural > available))) {
+          row = null;
+          available = width;
+        }
+        addCell(part.flow, Math.min(natural, available), 'text');
+        const lineLength = part.text.getBoundingClientRect().height;
+        const actual = Math.ceil(Math.max(lineLength, part.text.scrollHeight)) + 2;
+        part.flow.style.height = actual + 'px';
+        part.flow.classList.add('is-paginated');
+        adjustRowHeight();
+        if (part.text.scrollHeight > lineLength + 1) {
+          // The original multicol text remains intact. Only its final band's
+          // unused space receives sibling cells; following text is never merged
+          // into this multicol container beneath a tall panel.
+          if (row.children.length === 1 && Math.abs(part.flow.clientWidth - width) <= 1) {
+            const cursor = part.pollTailCursor || (part.pollTailCursor = document.createElement('span'));
+            cursor.className = 'npf-cursor';
+            cursor.setAttribute('aria-hidden', 'true');
+            part.text.append(cursor);
+            const origin = part.text.getBoundingClientRect();
+            const end = cursor.getBoundingClientRect();
+            const offset = end.top - origin.top;
+            const remaining = Math.max(0, Math.min(width, end.left - origin.left));
+            cursor.remove();
+            if (offset + lineLength <= part.text.scrollHeight + 1) {
+              prefixFlow = part.flow;
+              tailTop = offset;
+              row.classList.add('poll-prefix-band');
+              prefixFlow.classList.add('poll-prefix-flow');
+              row.dataset.tailTop = tailTop.toFixed(2);
+              prefixFlow.dataset.tailTop = tailTop.toFixed(2);
+              prefixFlow.dataset.tailUsed = (width - remaining).toFixed(2);
+              used = width - remaining;
+              lastKind = 'text';
+              adjustRowHeight();
+            } else row = null;
+          } else row = null;
+        }
+      } else if (part.kind === 'poll') {
+        const poll = part.poll;
+        const base = Math.min(550, width);
+        const gap = cellGap('poll');
+        let available = row ? Math.max(0, width - used - gap) : width;
+        let candidate = Math.min(base, available);
+        let ratio = base > 50 ? Math.max(0, candidate - 50) / (base - 50) : 0;
+        let reason = row ? (prefixFlow ? 'final-band' : 'same-row') : 'row-start';
+        if (row && ratio <= .8 + .000001) {
+          row = null;
+          available = width;
+          candidate = base;
+          ratio = 1;
+          reason = 'next-row';
+        }
+        addCell(part.block, candidate, 'poll');
+        poll.dataset.placement = 'inband';
+        poll.dataset.reason = reason;
+        poll.dataset.baseWidth = base.toFixed(2);
+        poll.dataset.availableWidth = available.toFixed(2);
+        poll.dataset.widthReduction = ((1 - ratio) * 100).toFixed(3);
+        poll.dataset.naturalHeight = poll.getBoundingClientRect().height.toFixed(2);
+        part.sideBands = Math.max(1, Math.floor((poll.getBoundingClientRect().height + .001) / part.sideLineLength));
+        poll.dataset.sideBands = String(part.sideBands);
+        poll.dataset.bandIndex = String(rowIndex);
+      } else {
+        row = null;
+        lastKind = null;
+      }
+    }
+    const visible = [...group.container.children].filter(node => !node.hidden);
+    visible.forEach(node => node.classList.remove('poll-last-part'));
+    visible.at(-1)?.classList.add('poll-last-part');
+  }
+  function placeFigures() {
+    if (!figureGroups.length) return;
+    // Observer notifications caused by our own moves do not repeat composition.
+    const key = [innerWidth, innerHeight, devicePixelRatio, figureRevision,
+      ...figureGroups.map(group => {
+        const style = getComputedStyle(group.container);
+        return [group.container.clientWidth, style.font, style.getPropertyValue('--line-length')].join('/');
+      })].join('|');
+    if (key === figureLayoutKey) return;
+    figureLayoutKey = key;
+    const focusBefore = document.activeElement;
+    const keepStreamFocus = focusBefore?.closest('.reblog-stream') || focusBefore?.closest('.post-content')?.querySelector('.poll-post');
+    for (const group of figureGroups) {
+      if (group.parts.some(part => part.kind === 'poll') &&
+          !group.parts.some(part => part.kind === 'gallery' && !part.gallery.querySelector('figcaption'))) {
+        placePollRows(group);
+        continue;
+      }
+      // Keep every original node and wrapper. Restore the initial boundaries first.
+      group.parts.forEach(part => {
+        if (part.kind === 'text') {
+          part.nodes.forEach(node => part.text.append(node));
+          part.flow.hidden = false;
+          part.flow.classList.remove('ends-reading');
+          part.active = true;
+        } else if (part.kind === 'gallery') {
+          part.block.append(part.gallery);
+          part.block.hidden = false;
+          part.inset.remove();
+          restoreFigureRows(part);
+        } else if (part.kind === 'poll') {
+          part.block.append(part.poll);
+          part.block.hidden = false;
+          part.inset.remove();
+        }
+      });
+      let active = null;
+      let continueText = false;
+      for (const part of group.parts) {
+        if (part.kind === 'text') {
+          if (active && continueText) {
+            part.nodes.forEach(node => active.text.append(node));
+            part.flow.hidden = true;
+            part.active = false;
+          } else active = part;
+          continueText = false;
+        } else if (part.kind === 'gallery') {
+          continueText = placeGallery(part, active);
+          if (!continueText) active = null;
+        } else if (part.kind === 'poll') {
+          continueText = placePoll(part, active);
+          if (!continueText) active = null;
+        } else {
+          active = null;
+          continueText = false;
+        }
+      }
+      if (group.container.matches('.post-content, .mixed-flow')) {
+        const visible = [...group.container.children].filter(node => !node.hidden);
+        const last = visible[visible.length - 1];
+        if (last && last.matches('.text-flow')) last.classList.add('ends-reading');
+      }
+    }
+    if (keepStreamFocus && focusBefore.isConnected && document.activeElement !== focusBefore) {
+      focusBefore.focus({ preventScroll: true });
+    }
+  }
+  function singleLine(caption) {
+    const walker = document.createTreeWalker(caption, NodeFilter.SHOW_TEXT);
+    const tops = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.textContent.trim() || node.parentElement.closest('rt, rp, script, style, template, noscript')) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      [...range.getClientRects()].filter(rect => rect.width > 0 && rect.height > 0).forEach(rect => {
+        if (!tops.some(top => Math.abs(top - rect.top) < 2)) tops.push(rect.top);
+      });
+    }
+    return tops.length === 1;
+  }
+  const descriptions = flows.filter(({ flow }) => flow.closest('.site-description'));
+  function sizeDescriptions() {
+    // Multicolumn intrinsic widths fill the parent. Measure natural vertical runs first.
+    descriptions.forEach(({ text }) => {
+      text.style.width = 'max-content';
+      text.style.maxWidth = 'none';
+      text.style.columnWidth = 'auto';
+    });
+    const sizes = descriptions.map(({ flow, text }) => ({
+      natural: text.getBoundingClientRect().width,
+      available: flow.clientWidth
+    }));
+    descriptions.forEach(({ text }, i) => {
+      const size = sizes[i];
+      text.style.width = Math.min(size.natural, size.available) + 'px';
+      text.style.maxWidth = '100%';
+      text.style.columnWidth = size.natural > size.available ? 'var(--line-length)' : 'auto';
+    });
+  }
+  const compactReblogFlows = flows.filter(({ flow, nodes }) => {
+    const body = flow.parentElement;
+    return body.matches('.reblog-body') && !body.closest('.reblog-caption') &&
+      [...body.children].filter(child => !child.hidden).length === 1 &&
+      Array.from(body.textContent.trim()).length <= 120 &&
+      !body.querySelector('h1,h2,h3,h4,h5,h6,blockquote,ul,ol,pre,table,figure,picture,img,video,audio,iframe,.reblog-trail,.npf_quote,.npf_chat');
+  });
+  function sizeCompactReblogs() {
+    compactReblogFlows.forEach(({ flow, text }) => {
+      flow.classList.add('reblog-compact-flow');
+      if (text.scrollWidth > text.clientWidth + 1 || text.scrollHeight > text.clientHeight + 1) flow.classList.remove('reblog-compact-flow');
+    });
+  }
+
+  function sizeOriginalReblogImages() {
+    speakerOriginalCells.forEach(({cell, frame, caption}) => {
+      const container = cell.closest('.post-content');
+      if (!container || !cell.isConnected) return;
+      const line = cell.getBoundingClientRect().height;
+      const maximum = Math.max(60, container.clientWidth - 62);
+      const rows = [...frame.querySelectorAll('.photoset-row,.npf_row')];
+      const groups = rows.length ? rows : [frame];
+      const ratios = groups.map(row => [...row.querySelectorAll('img')].reduce((sum, image) => {
+        const anchor = image.closest('[data-big-photo-width][data-big-photo-height]');
+        const w = Number(anchor?.dataset.bigPhotoWidth) || Number(image.getAttribute('width')) || image.naturalWidth;
+        const h = Number(anchor?.dataset.bigPhotoHeight) || Number(image.getAttribute('height')) || image.naturalHeight;
+        return sum + (w > 0 && h > 0 ? w / h : 1);
+      }, 0));
+      const inverse = ratios.reduce((sum, ratio) => sum + 1 / Math.max(.01, ratio), 0);
+      let width = Math.min(500, maximum);
+      for (let pass=0; pass<3; pass++) {
+        cell.style.width = width + 'px';
+        const captionHeight = caption ? caption.getBoundingClientRect().height + 8 : 0;
+        const imageHeight = Math.max(32, line - 50 - captionHeight - Math.max(0,groups.length-1)*8);
+        width = Math.max(60, Math.min(500, maximum, imageHeight / inverse + 50));
+      }
+      cell.style.width = width + 'px';
+      const captionHeight = caption ? caption.getBoundingClientRect().height + 8 : 0;
+      const innerWidth = Math.max(10,width - 50);
+      const naturalHeight = groups.reduce((sum,row,index) => {
+        const count = row.querySelectorAll('img').length;
+        return sum + Math.max(10,innerWidth - Math.max(0,count-1)*8) / Math.max(.01,ratios[index]);
+      },0) + Math.max(0,groups.length-1)*8 + 50;
+      frame.style.height = Math.max(50, Math.min(line - captionHeight,naturalHeight)) + 'px';
+      groups.forEach((row,index) => {
+        const images = [...row.querySelectorAll('img')];
+        const rowHeight = Math.max(10,(innerWidth - Math.max(0,images.length-1)*8) / Math.max(.01,ratios[index]));
+        images.forEach(image => {
+          image.style.maxHeight = rowHeight + 'px';
+          if (rows.length) { image.style.width='100%'; image.style.height='auto'; }
+        });
+      });
+      if (caption) caption.style.textAlign = caption.getBoundingClientRect().height <= 23 ? 'center' : 'start';
+    });
+  }
+
+  let pending = false;
+  function scheduleLayout() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      sizeOriginalReblogImages();
+      placeFigures();
+      sizeDescriptions();
+      sizeCompactReblogs();
+      // Never resize the column's own inline dimension or measure dormant flows.
+      const visibleFlows = flows.filter(part => part.active !== false && part.text.isConnected && !part.flow.hidden);
+      const heights = visibleFlows.map(({ text }) => Math.ceil(Math.max(text.getBoundingClientRect().height, text.scrollHeight)) + 2);
+      const centered = shortCaptions.map(singleLine);
+      visibleFlows.forEach(({ flow }, i) => {
+        flow.style.height = heights[i] + 'px';
+        flow.classList.add('is-paginated');
+      });
+      shortCaptions.forEach((caption, i) => caption.classList.toggle('is-centered', centered[i]));
+    });
+  }
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(scheduleLayout);
+    flows.forEach(({ text }) => observer.observe(text));
+    shortCaptions.forEach(caption => observer.observe(caption));
+  }
+  window.addEventListener('resize', scheduleLayout, { passive: true });
+  document.addEventListener('load', event => {
+    if (event.target instanceof HTMLImageElement && event.target.closest('.npf-gallery')) figureRevision++;
+    scheduleLayout();
+  }, true);
+  if (document.fonts) {
+    const fontsChanged = () => { figureRevision++; scheduleLayout(); };
+    document.fonts.ready.then(fontsChanged);
+    document.fonts.addEventListener('loadingdone', fontsChanged);
+  }
+  scheduleLayout();
 })();
 </script>
 </body>

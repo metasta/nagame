@@ -1,0 +1,28 @@
+/* A quiet, aligned label and the browser's original controls form one unit. */
+.post .media-block > figure.npf-audio > figcaption {
+  display: block; width: min(100%, 31.25rem); min-width: 0;
+  margin: 0 0 .75rem; padding: 0 .875rem;
+  writing-mode: horizontal-tb; text-align: start;
+  font: 400 .8125rem/1.65 var(--font-ui);
+}
+.post .media-block > figure.npf-audio .audio-heading {
+  margin: 0; padding: 0; color: var(--ink);
+  font: 400 1.125rem/1.5 var(--font-ui);
+  overflow-wrap: anywhere; text-align: start;
+}
+.post .media-block > figure.npf-audio .audio-heading a { color: inherit; text-decoration: none; }
+.post .media-block > figure.npf-audio .audio-heading + .audio-details { margin-top: .25rem; }
+.post .media-block .audio-caption .audio-details {
+  display: flex; flex-direction: column; flex: 1 1 0; gap: .125rem;
+  min-width: 0; max-width: 100%; padding: 0; align-items: flex-start;
+  color: var(--muted); text-align: start;
+  font: 400 .8125rem/1.65 var(--font-ui);
+}
+.post .media-block .audio-details > .title { color: var(--ink); font: 500 1rem/1.5 var(--font-ui); }
+.post .media-block .audio-details > [hidden],
+.post .media-block .audio-details > :empty { display: none; }
+.post .media-block > figure.npf-audio > audio,
+.post .legacy-audio audio { width: min(100%, 31.25rem); }
+body[data-audio-design="serif"] .post .media-block > figure.npf-audio .audio-heading {
+  font: 300 1.25rem/1.5 var(--font-reading);
+}

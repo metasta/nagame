@@ -1,0 +1,64 @@
+/* Local comparison only. Keep the NPF text, inline markup and whitespace intact. */
+.typeset p.npf_quote {
+  margin: 1em 1.9rem;
+  padding-inline-start: 1em;
+  border-inline-start: 1px solid var(--rule);
+  font-family: var(--font-reading);
+  font-size: inherit;
+  line-height: 1.9;
+}
+
+.typeset p.npf_chat {
+  font-family: var(--font-reading);
+  font-size: inherit;
+  line-height: 1.9;
+}
+
+/* Mark only headings originating in NPF Body; leave the post title alone. */
+.typeset h1.npf-body-heading { font-size: 1.5rem; }
+.typeset h2.npf-body-heading { font-size: 1.25rem; }
+
+/* Applied by the preview builder only when a run contains a read-more link alone. */
+.text-flow.read-more-flow {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-end: 1.5rem;
+}
+.read-more-flow > .typeset {
+  width: max-content;
+  max-width: 100%;
+  height: max-content;
+  max-height: var(--line-length);
+  column-width: auto;
+  text-align: start;
+}
+
+/* Lists retain the theme's existing markers, indentation and paragraph spacing. */
+
+@media print {
+  .read-more-flow > .typeset {
+    width: 100%;
+    height: auto;
+    max-height: none;
+  }
+}
+/* Consecutive turns follow the adopted Japanese chat spacing. */
+.typeset p.npf_chat + p.npf_chat { margin-block-start: 0; }
+
+/* A heading introduces the material on its left in vertical-rl. */
+.typeset .npf-body-heading {
+  margin-block-start: 1.9rem;
+  margin-block-end: 0;
+  padding-block-end: .75rem;
+}
+.typeset > .npf-body-heading:first-child { margin-block-start: 0; }
+.typeset .npf-body-heading + :is(p, blockquote, ul, ol, div):not(.npf-inband):not(.npf-cursor) {
+  margin-block-start: 0;
+}
+
+/* Each item uses the same traditional hitotsugaki mark; ol keeps its numbers. */
+.typeset ul:not(.tags):not(.post-actions) { list-style-type: "一、"; }
+.typeset li + li { margin-block-start: 0; }
+
+/* Only the explicit Caption field has this role; ordinary NPF paragraphs do not. */
+.post-caption.is-body { font-size: .875rem; }

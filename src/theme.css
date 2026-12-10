@@ -1,0 +1,932 @@
+
+/* Font files are fetched only when their faces are used. */
+@font-face {
+  font-family: YuMin;
+  src: local("Yu Mincho"), local("YuMincho"), local("游明朝"), local("游明朝体");
+}
+:root {
+  --font-system: YuMin, "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+  --font-reading: {select:Font};
+  --font-ui-system: system-ui, -apple-system, "Yu Gothic", sans-serif;
+  --font-ui-seiji: "Nagame Seiji Sans", var(--font-ui-system);
+  --font-ui: var(--font-ui-system);
+  --line-length: max(384px, 24rem, min({select:LineLength}, 70svh));
+  --column-gap: 3rem;
+  --ink: {color:Text};
+  --paper: {color:Background};
+  --link: {color:Link};
+  color-scheme: light;
+  --dark-ink: {color:Dark text};
+  --dark-paper: {color:Dark background};
+  --dark-link: {color:Dark link};
+  --media-rule: #888;
+  --speaker-question-paper: #f3f0e8;
+  --avatar-paper: #eeeae2;
+  --avatar-ink: #a5a39b;
+  --liked: #b45b65;
+  --muted: color-mix(in srgb, var(--ink) 66%, var(--paper));
+  --rule: color-mix(in srgb, var(--ink) 18%, var(--paper));
+}
+/* Automatic mode follows OS changes without JavaScript or a reload. */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-color-mode="light"]):not([data-color-mode="dark"]) {
+  color-scheme: dark;
+  --ink: var(--dark-ink);
+  --paper: var(--dark-paper);
+  --link: var(--dark-link);
+  --media-rule: color-mix(in srgb, var(--ink) 50%, var(--paper));
+  --speaker-question-paper: color-mix(in srgb, var(--link) 8%, var(--paper));
+  --avatar-paper: color-mix(in srgb, var(--ink) 12%, var(--paper));
+  --avatar-ink: color-mix(in srgb, var(--ink) 55%, var(--paper));
+  --liked: #d18b92;
+  }
+}
+@media screen {
+  :root[data-color-mode="dark"] {
+  color-scheme: dark;
+  --ink: var(--dark-ink);
+  --paper: var(--dark-paper);
+  --link: var(--dark-link);
+  --media-rule: color-mix(in srgb, var(--ink) 50%, var(--paper));
+  --speaker-question-paper: color-mix(in srgb, var(--link) 8%, var(--paper));
+  --avatar-paper: color-mix(in srgb, var(--ink) 12%, var(--paper));
+  --avatar-ink: color-mix(in srgb, var(--ink) 55%, var(--paper));
+  --liked: #d18b92;
+  }
+}
+* { box-sizing: border-box; }
+html { font-size: 100%; color: var(--ink); background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { --avatar-radius: .2rem; margin: 0; font: 1rem/1.9 var(--font-reading); overflow-wrap: anywhere; }
+body[data-avatar-shape="circle"] { --avatar-radius: 50%; }
+/* Keep the selected reading face and the UI's character forms consistent. */
+body[data-reading-font*="Nagame Seiji"] { --font-ui: var(--font-ui-seiji); }
+a { color: var(--link); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .12em; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+button, input { font: inherit; color: inherit; }
+img, video { max-width: 100%; height: auto; }
+iframe { max-width: 100%; border: 0; }
+.skip-link { position: absolute; top: .5rem; left: .5rem; z-index: 10; padding: .5rem 1rem; background: var(--paper); transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+.shell { width: min(100% - 3rem, 68rem); margin-inline: auto; }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; min-height: 5rem; padding-block: 1rem; font: .8125rem/1.6 var(--font-ui); color: var(--muted); }
+/* Tumblr adds its own fixed toolbar after the theme has loaded. */
+body:has(.tmblr-iframe--unified-controls) .site-nav { padding-block-start: 3.5rem; }
+.site-nav a, .site-footer a { color: inherit; }
+.color-mode { position: relative; display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; margin-inline-start: auto; border-radius: 3px; cursor: pointer; }
+.color-mode[hidden] { display: none; }
+.color-mode:hover { color: var(--ink); }
+.color-mode:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.color-mode select { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; margin: 0; border: 0; opacity: 0; cursor: pointer; }
+.color-mode-icon { display: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+:root:not([data-color-mode="light"]):not([data-color-mode="dark"]) .color-mode-icon-auto,
+:root[data-color-mode="light"] .color-mode-icon-light,
+:root[data-color-mode="dark"] .color-mode-icon-dark { display: block; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; margin: 0; list-style: none; }
+.search { display: flex; align-items: center; max-width: 100%; border-bottom: 1px solid var(--rule); }
+.search input { width: 9rem; max-width: 100%; min-width: 0; border: 0; padding: .5rem .25rem; background: transparent; border-radius: 0; }
+.search button { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border: 0; padding: .5rem; background: transparent; cursor: pointer; }
+.search button:hover { color: var(--ink); }
+.search-icon { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.site-layout { display: grid; grid-template-columns: minmax(0, 1fr) 8rem; gap: 3rem; align-items: start; }
+.site-header { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 2rem; min-width: 0; text-align: center; padding-block: 2rem; }
+.site-header:not(:has(> .site-title, > .avatar, > .site-description)) { display: none; }
+.site-title { writing-mode: vertical-rl; margin: 0; font-size: 3.5rem; line-height: 1.3; letter-spacing: .1em; font-weight: 700; max-width: 100%; }
+.site-title a { color: inherit; text-decoration: none; }
+.site-header > .avatar { display: block; margin: 0; width: 4rem; height: 4rem; }
+.site-header > .avatar { border-radius: var(--avatar-radius); }
+.site-description { width: 100%; min-width: 0; font-size: .8125rem; text-align: justify; }
+.site-description .text-flow { margin: 0; }
+.site-description .typeset { column-width: auto; height: max-content; max-height: var(--line-length); width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+.site-description > :first-child { margin-top: 0; }
+main { grid-column: 1; grid-row: 1; min-width: 0; }
+.page-context { margin: 1rem 0 2rem; font: .875rem/1.7 var(--font-ui); }
+.post { margin-block: 2rem 5rem; font-family: var(--font-reading); }
+.post-layout { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; }
+.post-reading { grid-column: 2; grid-row: 1; min-width: 0; }
+.post-content { min-width: 0; }
+.post-caption { width: calc(100% - 24px); margin: 8px auto 0; font: .8125rem/1.55 var(--font-ui); color: var(--ink); writing-mode: horizontal-tb; line-break: strict; }
+.post-caption p { margin: 0; }
+.post-caption:not(.is-body) p + p { margin-top: .6em; }
+.post-caption a { color: var(--link); }
+.post-caption.is-centered { text-align: center; }
+.post-caption.is-body { width: 100%; margin: 1.5rem 0 0; font: .875rem/1.9 var(--font-reading); }
+.post-caption .text-flow:last-child { margin-bottom: 0; }
+.post-colophon { grid-column: 1; grid-row: 1; align-self: end; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 32px; width: 22px; height: var(--line-length); writing-mode: horizontal-tb; color: var(--muted); }
+.post-date { flex: none; margin: 0; writing-mode: vertical-rl; white-space: nowrap; font: .8125rem/1.7 var(--font-reading); }
+.post-date a { color: inherit; text-decoration: none; }
+.post-date a:hover { text-decoration: underline; }
+.post-actions { display: flex; flex: none; flex-direction: column; gap: 10px; width: 22px; padding: 0; margin: 0; list-style: none; writing-mode: horizontal-tb; }
+.post-actions > li { display: flex; flex: none; flex-direction: column; align-items: center; gap: 0; width: 22px; padding: 0; margin: 0; }
+.post-actions a { color: inherit; text-decoration: none; }
+.action-control, .post-permalink { position: relative; display: grid; place-items: center; flex: none; width: 22px; height: 22px; }
+.action-symbol { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.action-control > .like_button, .action-control > .reblog_button { position: absolute; inset: 2px; z-index: 1; width: 18px; height: 18px; opacity: 0; }
+.post-actions .like_button iframe { display: block; width: 18px; height: 18px; }
+.action-control:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.action-control:hover, .post-actions a:hover { color: var(--ink); }
+.like_button.liked + .action-symbol { color: var(--liked); fill: currentColor; }
+.action-reply { display: flex; flex-direction: column; align-items: center; gap: 0; width: 22px; }
+.count-link { display: grid; place-items: center; width: 22px; padding: 0; }
+.action-count { display: block; width: 22px; writing-mode: horizontal-tb; white-space: nowrap; text-align: center; font: 11px/14px Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.action-count.is-wide { font-size: 8.5px; }
+.post-actions [hidden] { display: none; }
+.post-meta { min-width: 0; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font: .75rem/1.8 var(--font-ui); color: var(--muted); }
+.post-meta:not(:has(.tags, .content-source)) { display: none; }
+.post-meta a { color: inherit; }
+.tags { display: flex; flex-direction: row-reverse; flex-wrap: wrap; align-items: flex-start; gap: 20px 0; padding: 0; margin: 0; list-style: none; }
+.tags li { flex: none; margin: 0; padding: 0; writing-mode: vertical-rl; }
+.tags a { display: block; writing-mode: inherit; text-orientation: mixed; inline-size: max-content; max-inline-size: 144px; min-inline-size: 44px; padding-inline: 1em 0; padding-block: 0; text-indent: -1em; text-decoration: none; line-break: strict; overflow-wrap: anywhere; }
+.tags a:hover { text-decoration: underline; }
+.tag-digits { text-orientation: upright; }
+.tag-tcy { text-combine-upright: all; }
+.content-source { margin: 1rem 0 0; }
+.content-source .text-flow { margin: 0; }
+.content-source .typeset { --line-length: 144px; line-height: 1.8; text-align: start; }
+/* Independent vertical runs between media. Without JS posts remain readable horizontally. */
+.text-flow { margin-block: 0 2.5rem; overflow: auto; }
+.post-content > .text-flow:last-child { margin-bottom: 0; }
+.text-flow.is-paginated { overflow: visible; }
+.text-flow.heading-flow { display: flex; justify-content: flex-end; margin-bottom: 1.5rem; }
+.heading-flow > .typeset { width: max-content; max-width: 100%; height: max-content; max-height: var(--line-length); column-width: auto; }
+.typeset {
+  writing-mode: vertical-rl; text-orientation: mixed;
+  width: 100%; height: var(--line-length);
+  column-width: var(--line-length); column-gap: var(--column-gap); column-fill: auto;
+  line-height: 1.9; letter-spacing: 0;
+  line-break: strict; word-break: normal; overflow-wrap: anywhere;
+  text-align: justify; text-justify: inter-character; hanging-punctuation: allow-end;
+  font-kerning: normal; font-feature-settings: "calt" 1;
+}
+/* Insert layout-only spacing at Japanese/sideways Latin and digit boundaries.
+   The default insertion mode preserves spaces already supplied by the author. */
+.typeset, .site-title, .post-date, .tags,
+.speaker-person, .reblog-author, .answer-person { text-autospace: normal; }
+rt, code, kbd, samp, pre { text-autospace: no-autospace; }
+/* Trim opening punctuation at line heads when supported; keep autospace
+   independent and leave ruby readings / code at their supplied spacing. */
+@supports (text-spacing-trim: trim-start) {
+  .typeset { text-spacing-trim: trim-start; }
+  .typeset :is(rt, code, kbd, samp), pre { text-spacing-trim: space-all; }
+}
+/* In vertical-rl, a right-side underline puts its overline on the left.
+   Use that overline: Safari can fragment columns prematurely when an
+   underline is positioned on the left. Keep horizontal/print links intact. */
+@media screen {
+  .typeset a, .site-title a, .post-date a, .tags a {
+    text-underline-position: right;
+    text-decoration-thickness: .06em;
+  }
+  .typeset a, .post-date a:hover, .tags a:hover {
+    text-decoration-line: overline;
+  }
+}
+/* A Japanese-containing i/em unit uses one consistent emphasis style. */
+@supports (text-emphasis: filled sesame) and (text-emphasis-position: over right) {
+  .typeset .nagame-japanese-emphasis {
+    font-style: normal;
+    text-emphasis: filled sesame;
+    text-emphasis-position: over right;
+  }
+}
+.typeset p { margin: 0; }
+.typeset p + p { margin-block-start: .75em; }
+.typeset p.nagame-prose-indent { text-indent: 1em; }
+.typeset p.nagame-prose-paragraph + p.nagame-prose-paragraph { margin-block-start: 0; }
+.typeset h1, .typeset h2, .typeset h3, .typeset h4, .typeset h5, .typeset h6 { margin: 0 0 0 1.9rem; padding-inline-start: 1em; line-height: 1.5; font-weight: 700; break-after: avoid; }
+.typeset h1, .typeset h2 { font-size: 1.4rem; }
+.typeset h3 { font-size: 1.15rem; }
+.typeset h4, .typeset h5, .typeset h6 { font-size: 1rem; }
+.typeset h1 a, .typeset h2 a { color: inherit; text-decoration: none; }
+.typeset blockquote { margin: 1em 1.9rem; padding-inline-start: 1em; border-inline-start: 1px solid var(--rule); }
+.typeset blockquote p + p { margin-block-start: .5em; }
+.typeset ul:not(.tags):not(.post-actions), .typeset ol { margin: 0 1.9rem; padding-inline-start: 2em; }
+.typeset ul:not(.tags):not(.post-actions) { list-style-type: "一、"; }
+.typeset ol { list-style-type: cjk-ideographic; }
+.typeset li { padding-inline-start: .25em; }
+.typeset li + li { margin-block-start: 0; }
+.typeset .source { margin-block-start: 1.9rem; text-align: end; font-size: .8125em; }
+.post-quote:is(.quote-short, .quote-medium) .post-content .text-flow > .typeset { width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+.post-quote:is(.quote-short, .quote-medium) .typeset > blockquote { margin-block: 0; }
+.post-quote .post-content .typeset > blockquote { border: 0; padding-inline-start: 0; }
+.typeset ruby { ruby-position: over; }
+.typeset rt { font-size: .5em; font-weight: 400; }
+.typeset :is(rt, rp), .typeset :is(rt, rp) * { font-style: normal; text-emphasis: none; }
+/* Keep numeric units atomic: WebKit otherwise inserts autospace before
+   upright/combined digits. Reset inherited paragraph indent inside the box. */
+.nagame-auto-number, .nagame-vertical-number,
+.nagame-numeric-box, .tag-digits, .tag-tcy {
+  display: inline-block;
+  text-indent: 0;
+  text-decoration: inherit;
+}
+.tcy { text-combine-upright: all; }
+.upright { text-orientation: upright; }
+.typeset code, .typeset kbd, .typeset samp { font-size: .875em; font-family: ui-monospace, monospace; }
+.typeset .nagame-inline-image { display: inline; width: 1em; height: 1em; object-fit: contain; vertical-align: middle; }
+.mixed-flow { min-width: 0; }
+blockquote.mixed-flow { margin: 0 0 2.5rem; padding-inline-start: 1rem; border-inline-start: 1px solid var(--rule); }
+.mixed-flow > .text-flow:last-child, .mixed-flow > .media-block:last-child { margin-bottom: 0; }
+pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1rem; font: .875rem/1.6 ui-monospace, monospace; border: 1px solid var(--rule); }
+.media-block { writing-mode: horizontal-tb; min-width: 0; margin-block: 0 2.5rem; text-align: center; overflow-x: auto; }
+.media-block > * { max-width: 100%; margin-inline: auto; }
+.media-block figure { margin: 0; }
+.media-block img { display: block; margin-inline: auto; object-fit: contain; }
+.media-block figcaption { text-align: start; margin-top: .75rem; font: 400 .8125rem/1.55 var(--font-ui); writing-mode: horizontal-tb; }
+.legacy-media { display: grid; place-items: center; width: 100%; margin: 0; }
+.legacy-media > a { display: grid; place-items: center; width: 100%; }
+/* Match the original common frame; only the contained medium changes size. */
+.post-media .post-content, .post-link .post-content {
+  --media-limit: calc(var(--line-length) - 2px);
+  display: grid; place-items: center; align-content: center; align-self: start;
+  writing-mode: horizontal-tb; min-height: var(--line-length);
+  border: 1px solid var(--media-rule); border-radius: 3px;
+}
+.post-media .post-content > .media-block, .post-link .post-content > .media-block {
+  display: grid; place-items: center; width: 100%; margin: 0;
+}
+.legacy-media img, .legacy-media video, .legacy-media iframe { display: block; margin: 0; }
+.post-media:not(.post-photoset) .legacy-media img { width: min(100%, calc(var(--media-limit) * var(--image-ratio, 1))); height: auto; aspect-ratio: var(--image-ratio, 1); max-height: var(--media-limit); }
+.post-photoset .post-content { padding: 1.5rem; }
+.photoset-grid { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; width: min(100%, 31.25rem); }
+.photoset-row { display: flex; width: 100%; gap: .5rem; align-items: start; }
+.photoset-row > figure { flex: var(--photo-weight, 1) 1 0; min-width: 0; }
+.photoset-row a { display: block; }
+.photoset-row img { width: 100%; height: auto; }
+.tumblr_video_container { display: grid; place-items: center; width: 100% !important; height: auto !important; }
+.legacy-video video, .tumblr_video_container video { width: auto !important; height: auto !important; max-width: 100%; max-height: var(--media-limit, var(--line-length)); }
+.legacy-video iframe, .tumblr_video_container iframe { width: min(100%, calc(var(--media-limit, var(--line-length)) * var(--video-ratio, 16 / 9))) !important; height: auto !important; aspect-ratio: var(--video-ratio, 16 / 9); }
+.legacy-audio iframe { width: 100%; }
+.legacy-audio audio { display: block; max-width: 100%; }
+.audio-player-fallback { display: grid; place-items: center; width: 100%; min-width: 0; }
+.npf_row { display: flex; gap: .25rem; margin-block: .25rem; }
+.npf_row .tmblr-full { flex: 1 1 0; min-width: 0; margin: 0; }
+.npf_row img { width: 100%; }
+/* ALT is Tumblr's image-description control, independent of prose typography. */
+.post span.tmblr-alt-text-helper {
+  width: max-content; margin: 0; padding: 0 3px; border-radius: 3px;
+  background: #000a; color: #fff; font: 400 10px/1.5 var(--font-ui);
+  writing-mode: horizontal-tb; text-orientation: mixed; text-indent: 0;
+  white-space: nowrap; overflow-wrap: normal; opacity: 1;
+}
+.post figure.tmblr-full span.tmblr-alt-text-helper { left: 4px; bottom: 4px; }
+.post .media-block > .npf-gallery {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .5rem; width: 100%; min-height: var(--line-length); padding: 1.5rem;
+  border: 1px solid var(--media-rule); border-radius: 3px;
+}
+.post .media-block .npf-gallery > .npf_row { width: min(100%, 31.25rem); height: auto; gap: .5rem; margin: 0; align-items: start; }
+.post .media-block .npf-gallery .npf_row > .npf_col { display: block; flex: var(--photo-weight, 1) 1 0; min-width: 0; height: auto; margin: 0; padding: 0; }
+.post .media-block .npf-gallery .npf_col > figure { position: relative; display: block; width: 100%; height: auto; margin: 0; }
+.post .media-block .npf-gallery .npf_col > figure > a { display: block; width: 100%; height: auto; }
+.post .media-block .npf-gallery .npf_col > figure img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
+/* Keep ALT on the image row, outside the caption, without moving controls. */
+.post figure.captioned-image,
+.post .media-block .npf-gallery .npf_col > figure.captioned-image {
+  display: grid; grid-template: "image" auto "caption" auto / minmax(0, 1fr);
+}
+.post figure.captioned-image > :is(img, picture, a) { grid-area: image; }
+.post figure.captioned-image > figcaption { grid-area: caption; min-width: 0; }
+.post figure.captioned-image > span.tmblr-alt-text-helper {
+  position: static; grid-area: image; align-self: end; justify-self: start;
+  margin: 0 0 4px 4px; z-index: 1;
+}
+/* An accepted native gallery takes a whole vertical line; prose continues left. */
+.npf-inband { display: block; writing-mode: inherit; width: var(--figure-width); height: var(--line-length); margin: 0 24px; padding: 0; break-inside: avoid; break-inside: avoid-column; }
+.npf-cursor { display: block; width: 0; height: var(--line-length); margin: 0; padding: 0; break-inside: avoid; }
+.post .text-flow[hidden], .post .media-block[hidden] { display: none; }
+.text-flow.ends-reading { margin-bottom: 0; }
+.post .npf-inband > .npf-gallery { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; writing-mode: horizontal-tb; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 24px; border: 1px solid var(--media-rule); border-radius: 3px; }
+.post .npf-inband .npf-gallery > .npf_row { max-width: 100%; height: auto; gap: 8px; margin: 0; align-items: start; }
+.post .npf-inband .npf-gallery .npf_row > .npf_col { display: block; flex: var(--photo-weight, 1) 1 0; min-width: 0; height: auto; margin: 0; padding: 0; }
+.post .npf-inband .npf-gallery .npf_col > figure { position: relative; display: block; width: 100%; height: auto; margin: 0; padding: 0; }
+.post .npf-inband .npf-gallery .npf_col > figure > a { display: block; width: 100%; height: auto; }
+.post .npf-inband .npf-gallery .npf_col > figure img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
+.post .media-block audio { display: block; width: 100%; max-width: 100%; }
+.post .media-block > figure:is(.npf-audio, :has(> audio)) { display: grid; justify-items: center; align-content: center; width: 100%; min-width: 0; min-height: var(--line-length); padding: 1.5rem; border: 1px solid var(--media-rule); border-radius: 3px; }
+.post .media-block > figure:is(.npf-audio, :has(> audio)) > figcaption { width: 100%; min-width: 0; margin: 0 0 .75rem; text-align: center; }
+.post .media-block .audio-caption .audio-details { flex: 1 1 0; min-width: 0; max-width: 100%; align-items: center; padding: 0; }
+.post .media-block .audio-details > span { max-width: 100%; }
+/* Keep each provider's control height; only constrain its available width. */
+.post .media-block > figure.npf-audio > iframe { display: block; width: min(100%, 31.25rem); }
+.post .media-block > .npf-link-block {
+  display: grid; place-items: center; width: 100%; min-height: var(--line-length);
+  margin: 0 auto; padding: 1.5rem; border: 1px solid var(--media-rule); border-radius: 3px;
+  writing-mode: horizontal-tb; text-align: start;
+}
+.post .media-block .npf-link-block > a { display: block; width: min(100%, 31.25rem); color: inherit; text-decoration: none; }
+.post .media-block .npf-link-block .poster { display: flex; align-items: flex-end; justify-content: center; height: 12rem; min-height: 12rem; padding: 0; background-size: contain; background-position: center; background-repeat: no-repeat; }
+.post .media-block .npf-link-block .poster::before { content: none; }
+.post .media-block .npf-link-block:not(.has-poster) .poster { min-height: 0; }
+.post .media-block .npf-link-block .title { position: relative; width: 100%; max-height: none; overflow: visible; padding: .5rem; color: var(--ink); background: var(--paper); font: 700 1.25rem/1.6 var(--font-reading); text-align: center; text-shadow: none; }
+.post .media-block .npf-link-block .bottom { padding: .75rem 0 0; font: .8125rem/1.8 var(--font-ui); }
+.post .media-block .npf-link-block .description { max-height: none; overflow: visible; font: inherit; }
+.post .media-block .npf-link-block .site-name { margin-top: .5rem; color: var(--muted); text-transform: none; }
+.post .media-block > .poll-post { width: min(100%, 31.25rem); padding: 1.5rem; border: 1px solid var(--rule); border-radius: 3px; writing-mode: horizontal-tb; text-align: start; font: 1rem/1.7 var(--font-ui); }
+.post .media-block .poll-post .poll-question { margin: 0 0 1rem; font: 600 1.125rem/1.7 var(--font-ui); }
+.post .media-block .poll-post .poll-row { display: block; width: 100%; height: auto; min-height: 44px; margin: .5rem 0; padding: .5rem .75rem; border: 1px solid var(--rule); border-radius: 3px; color: var(--link); background: transparent; font: 400 1rem/1.7 var(--font-ui); text-decoration: none; }
+.post .media-block .poll-post .poll-row p { margin: 0; }
+.post .media-block .poll-post .poll-row:hover { border-color: currentColor; }
+.post .media-block .poll-post .poll-open { display: block; margin-top: 1rem; font-size: .8125rem; }
+.link-card { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-height: var(--media-limit); padding: 1.5rem; text-align: center; text-decoration: none; }
+.link-card strong { display: block; font-size: 1.25rem; }
+.link-card small { font: .8125rem/1.6 var(--font-ui); }
+.link-card img { width: auto; max-height: min(12rem, 30svh); margin-bottom: 1rem; }
+.reblog-entry { margin-bottom: 2.5rem; }
+.reblog-author { margin: 0 0 1rem; font: .8125rem/1.6 var(--font-ui); }
+.typeset .chat-turn + .chat-turn { margin-block-start: 0; }
+.typeset .chat-turn.has-speaker { padding-inline-start: 2em; text-indent: -2em; }
+.chat-speaker { font-weight: 400; margin-inline-end: 1em; }
+.chat-line::before { content: "「"; }
+.chat-line::after { content: "」"; }
+.chat-line.is-quoted::before, .chat-line.is-quoted::after,
+.chat-line.is-empty::before, .chat-line.is-empty::after { content: none; }
+.post-notes { min-width: 0; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); writing-mode: horizontal-tb; text-align: start; font: .8125rem/1.8 var(--font-ui); overflow-wrap: anywhere; }
+.post-notes-title { margin: 0 0 .5rem; color: var(--muted); font: inherit; font-weight: 600; }
+.post-notes .notes { list-style: none; margin: 0; padding: 0; }
+.post-notes .notes > li.note { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: .75rem; align-items: start; margin: 0; padding: .75rem 0; }
+.post-notes .notes > li.note + li.note { border-top: 1px solid var(--rule); }
+.post-notes .note > .avatar_frame { grid-column: 1; grid-row: 1; display: block; float: none; width: 20px; height: 20px; margin: .1rem 0 0; padding: 0; line-height: 0; }
+.post-notes .avatar { display: block; float: none; width: 20px; height: 20px; margin: 0; border-radius: 3px; object-fit: cover; }
+.post-notes .note > .action { grid-column: 2; grid-row: 1; display: block; min-width: 0; margin: 0; padding: 0; text-align: start; }
+.post-notes .note > blockquote { grid-column: 2; min-width: 0; margin: .5rem 0 0; padding: .25rem 0 .25rem .75rem; border-left: 2px solid var(--rule); }
+.post-notes blockquote p { margin: 0; }
+.post-notes blockquote p + p { margin-top: .5em; }
+.post-notes .note > .clear { display: none; }
+.post-notes .more_notes_link_container { margin: .75rem 0 0; padding: 0; list-style: none; }
+.post-notes .more_notes_link { display: inline-block; padding: .5rem 0; }
+/* Use the same columns as the post area, so navigation shares its center. */
+.site-footer { display: grid; grid-template-columns: minmax(0, 1fr) 8rem; column-gap: 3rem; padding-block: 1rem 3rem; border-top: 1px solid var(--rule); font: .8125rem/1.7 var(--font-ui); color: var(--muted); }
+.site-footer > * { grid-column: 1; min-width: 0; }
+.pagination { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 1rem; width: min(100%, 32rem); margin: .5rem auto 2rem; writing-mode: horizontal-tb; }
+.pagination a { text-decoration: none; }
+.pagination a:hover { background: color-mix(in srgb, var(--ink) 5%, var(--paper)); }
+.pagination-older, .pagination-newer { display: flex; align-items: center; gap: .5em; min-height: 2.75rem; padding: .25rem .5rem; border-radius: 3px; white-space: nowrap; grid-row: 1; }
+.pagination-older { grid-column: 1; justify-self: start; }
+.pagination-newer { grid-column: 3; justify-self: end; }
+.pagination-pages { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.pagination-number { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem; border: 1px solid transparent; border-radius: 3px; font-variant-numeric: tabular-nums; }
+.pagination-number[aria-current="page"] { border-color: currentColor; color: var(--ink); }
+.oldfont, .trad, .classical, .kyuji { --font-reading: "Nagame Seiji", var(--font-system); --font-ui: var(--font-ui-seiji); font-family: var(--font-reading); font-synthesis-weight: auto; }
+.newfont, .modern, .shinji { --font-reading: var(--font-system); --font-ui: var(--font-ui-system); font-family: var(--font-system); font-synthesis-weight: auto; }
+{block:IfInkBleed}
+.site-title, .typeset { text-shadow: 0 0 .06em currentColor; }
+{/block:IfInkBleed}
+@media (max-width: 55rem) {
+  .site-layout { display: flex; flex-direction: column; gap: 1rem; }
+  .site-header { gap: 1.5rem; width: 100%; padding-block: 2rem 2.5rem; border-bottom: 1px solid var(--rule); }
+  .site-title { font-size: 3rem; max-height: 6em; }
+  .site-header > .avatar { width: 3rem; height: 3rem; }
+  .site-description { max-width: 24rem; }
+  .site-description .typeset { --line-length: 16em; }
+  main { width: 100%; }
+  .site-footer { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+}
+@media (max-width: 38rem) {
+  :root { --line-length: max(384px, 24rem, min({select:LineLength}, 65svh)); --column-gap: 2.5rem; }
+  .shell { width: calc(100% - 2rem); }
+  .site-nav { gap: .5rem 1rem; min-height: 4rem; padding-top: 3.5rem; }
+  .skip-link:focus { top: 3.5rem; }
+  .site-header { padding-block: 1.5rem 2rem; }
+  .site-title { font-size: 2.75rem; }
+  .post { margin-block: 2rem 3.5rem; }
+  .pagination { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem 1rem; }
+  .pagination-newer { grid-column: 2; }
+  .pagination-pages { grid-column: 1 / -1; justify-self: center; }
+  .pagination-index > .pagination-older, .pagination-index > .pagination-newer { grid-row: 2; }
+  .post-caption { width: calc(100% - 12px); }
+  .post-caption.is-body { width: 100%; }
+  .link-card { padding: .75rem; }
+  .link-card strong { font-size: 1rem; }
+  .link-card small { font-size: .6875rem; }
+  .link-card img { max-height: 8rem; }
+}
+/* Adopted typography: audio, answers and NPF. */
+/* NPF prose keeps the selected reading font and authored inline markup. */
+.typeset p.npf_quote {
+  margin: 1em 1.9rem;
+  padding-inline-start: 1em;
+  border-inline-start: 1px solid var(--rule);
+  font-family: var(--font-reading);
+  font-size: inherit;
+  line-height: 1.9;
+}
+
+.typeset p.npf_chat {
+  font-family: var(--font-reading);
+  font-size: inherit;
+  line-height: 1.9;
+}
+
+/* Body headings are distinct from the legacy post title. */
+.typeset h1.npf-body-heading { font-size: 1.5rem; }
+.typeset h2.npf-body-heading { font-size: 1.25rem; }
+
+/* A run containing only the continuation link takes its natural length. */
+.text-flow.read-more-flow {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-end: 1.5rem;
+}
+.read-more-flow > .typeset {
+  width: max-content;
+  max-width: 100%;
+  height: max-content;
+  max-height: var(--line-length);
+  column-width: auto;
+  text-align: start;
+}
+
+
+
+
+/* Consecutive turns follow the adopted Japanese chat spacing. */
+.typeset p.npf_chat + p.npf_chat { margin-block-start: 0; }
+
+/* A heading introduces the material on its left in vertical-rl. */
+.typeset .npf-body-heading {
+  margin: 0;
+  margin-block-start: 1.9rem;
+  margin-block-end: 0;
+  padding-block-end: .75rem;
+}
+.typeset > .npf-leading-heading:first-child,
+.typeset > :first-child .npf-leading-heading { margin-block-start: 0; }
+.typeset .npf-body-heading + :is(p, blockquote, ul, ol, div):not(.npf-inband):not(.npf-cursor) {
+  margin-block-start: 0;
+}
+/* A quiet, aligned label and the browser's original controls form one unit. */
+.post .media-block > figure.npf-audio > figcaption {
+  display: block; width: min(100%, 31.25rem); min-width: 0;
+  margin: 0 0 .75rem; padding: 0 .875rem;
+  writing-mode: horizontal-tb; text-align: start;
+  font: 400 .8125rem/1.65 var(--font-ui);
+}
+.post .media-block > figure.npf-audio .audio-heading {
+  margin: 0; padding: 0; color: var(--ink);
+  font: 400 1.125rem/1.5 var(--font-ui);
+  overflow-wrap: anywhere; text-align: start;
+}
+.post .media-block > figure.npf-audio .audio-heading a { color: inherit; text-decoration: none; }
+.post .media-block > figure.npf-audio .audio-heading + .audio-details { margin-top: .25rem; }
+.post .media-block .audio-caption .audio-details {
+  display: flex; flex-direction: column; flex: 1 1 0; gap: .125rem;
+  min-width: 0; max-width: 100%; padding: 0; align-items: flex-start;
+  color: var(--muted); text-align: start;
+  font: 400 .8125rem/1.65 var(--font-ui);
+}
+.post .media-block .audio-details > .title { color: var(--ink); font: 500 1rem/1.5 var(--font-ui); }
+.post .media-block .audio-details > [hidden],
+.post .media-block .audio-details > :empty { display: none; }
+.post .media-block > figure.npf-audio > audio,
+.post .legacy-audio audio { width: min(100%, 31.25rem); }
+/* Names identify a speaker; they are not post headings. */
+.typeset .answer-person {
+  margin: 0 0 0 .5rem; padding: 0;
+  color: var(--muted); font: 400 .8125rem/1.9 var(--font-ui);
+  text-align: start; break-after: avoid;
+}
+.answer-role { margin-inline-end: 1em; }
+.answer-name a { color: inherit; }
+.answer-question-text { padding-inline-start: 1em; }
+.typeset .answer-person.answer-section-start { margin-block-start: 1.5rem; }
+.answer-block.mixed-flow + .answer-block,
+.post-content > .answer-block + .answer-block { margin-top: 2rem; }
+.answer-block[hidden], .answer-person[hidden] { display: none; }
+
+.answer-single-image > p { margin: 0; }
+
+/* A figure with its own caption stays independent, retaining that caption. */
+.post .media-block .npf-gallery .npf_col figure.answer-single-image:has(figcaption) img {
+  width: auto; height: auto; max-width: 100%;
+  max-height: calc(var(--line-length) - 3rem); margin-inline: auto;
+}
+.answer-single-image figcaption {
+  max-width: 31.25rem; font: 400 .8125rem/1.7 var(--font-ui);
+}
+
+@media (prefers-reduced-motion: no-preference) { a { transition: color .15s; } }
+@media print {
+  :root { color-scheme: only light; --ink: #222; --paper: #fff; --link: #333; --media-rule: #888; --speaker-question-paper: #f3f0e8; --avatar-paper: #eeeae2; --avatar-ink: #a5a39b; }
+  .site-nav, .site-header, .post-actions, .pagination { display: none; }
+  .site-layout, .post-layout { display: block; }
+  .post-colophon { display: block; width: auto; height: auto; }
+  .post-date { writing-mode: horizontal-tb; }
+  .shell { width: 100%; }
+  .text-flow { height: auto !important; overflow: visible; }
+  .typeset { writing-mode: horizontal-tb; height: auto; columns: auto; }
+  .read-more-flow > .typeset { width: 100%; height: auto; max-height: none; }
+  .npf-inband { width: auto; height: auto; margin: 1rem 0; }
+  .post .npf-inband > .npf-gallery { height: auto; }
+  .post-meta { border-top: 1px solid; }
+}
+/* Adopted reblog typography. */
+/* Reblog authors belong beside their content; retain a boundary per author. */
+.reblog-entry {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem; align-items: start; margin: 0 0 2.5rem;
+}
+.reblog-entry:last-child { margin-bottom: 0; }
+.reblog-entry > .reblog-author {
+  grid-column: 2; grid-row: 1; margin: 0; padding: 0;
+  writing-mode: vertical-rl; text-orientation: mixed;
+  inline-size: max-content; max-inline-size: var(--line-length);
+  font: 400 .8125rem/1.7 var(--font-ui); color: var(--muted);
+  text-align: start; overflow-wrap: anywhere; line-break: strict;
+}
+.reblog-author a { color: inherit; text-decoration: none; }
+.reblog-author a:hover { text-decoration-line: overline; text-underline-position: right; }
+.reblog-role, .reblog-state { margin-inline-end: 1em; }
+.reblog-state { margin-inline-start: 1em; margin-inline-end: 0; }
+.reblog-body { grid-column: 1; grid-row: 1; min-width: 0; }
+.reblog-body > :nth-last-child(1 of :not([hidden])) { margin-bottom: 0; }
+.reblog-entry[hidden] { display: none; }
+.reblog-caption { text-align: start; }
+.reblog-caption .reblog-long { font: .875rem/1.9 var(--font-reading); }
+.reblog-caption .reblog-short { display: block; }
+.reblog-caption .reblog-short > .reblog-author {
+  writing-mode: horizontal-tb; inline-size: auto; max-inline-size: none;
+  margin-bottom: .5rem; font: .75rem/1.7 var(--font-ui); text-align: center;
+}
+.reblog-caption .reblog-short .reblog-role { margin-inline-end: .75em; }
+.reblog-caption .reblog-short .reblog-state { margin-inline-start: .75em; }
+.reblog-short > .reblog-body { font: .8125rem/1.55 var(--font-ui); }
+.reblog-short > .reblog-body:not(.is-centered) { text-align: start; }
+.reblog-short > .reblog-body.is-centered { text-align: center; }
+.reblog-short > .reblog-body p + p { margin-top: .6em; }
+.reblog-compact-flow > .typeset {
+  height: max-content; max-height: var(--line-length); column-width: auto;
+}
+
+.reblog-author-link:empty { display: none; }
+
+.reblog-caption:has(> .reblog-trail > :is(.reblog-entry:not([hidden]), .reblog-reading-stream)) > .reblog-fallback,
+.reblog-fallback[hidden], .reblog-trail:not(.reblog-stream):not(:has(> .reblog-entry:not([hidden]), > .reblog-reading-stream)) { display: none; }
+.reblog-legacy-body { width: 100%; margin: 1.5rem 0 0; font: .875rem/1.9 var(--font-reading); }
+.reblog-fallback.is-centered { text-align: center; }
+@media print {
+  .reblog-entry { display: block; }
+  .reblog-entry > .reblog-author { writing-mode: horizontal-tb; max-inline-size: none; margin-bottom: .5rem; }
+  .reblog-compact-flow > .typeset { height: auto; max-height: none; }
+}
+
+.reblog-caption .reblog-long .typeset p + p,
+.reblog-legacy-body .typeset p + p { margin-top: 0; }
+
+/* Plain short caption runs stay horizontal even beside an embedded player. */
+.reblog-short-caption-flow > .typeset {
+  writing-mode: horizontal-tb; width: 100%; height: auto; max-height: none;
+  columns: auto; font: .8125rem/1.55 var(--font-ui); text-align: start;
+}
+.reblog-short-caption-flow > .typeset.is-centered { text-align: center; }
+.reblog-short-caption-flow > .typeset p + p { margin: .6em 0 0; }
+.reblog-body > .media-block > iframe,
+.reblog-fallback > .media-block > iframe { display: block; }
+
+@media screen {
+  .reblog-short-caption-flow > .typeset a {
+    text-decoration-line: underline; text-underline-position: auto;
+  }
+}
+
+/* Legacy reblog attribution is explicitly marked inside the preserved prose. */
+.post-reading .tumblr_blog {
+  font: 400 .8125rem/1.7 var(--font-ui); color: var(--muted);
+  text-decoration: none;
+}
+.post-reading a.tumblr_blog:hover { text-decoration-line: underline; }
+@media screen {
+  .typeset a.tumblr_blog:hover {
+    text-decoration-line: overline; text-underline-position: right;
+  }
+  .reblog-short-caption-flow > .typeset a.tumblr_blog:hover,
+  .reblog-caption .reblog-short > .reblog-author a:hover {
+    text-decoration-line: underline; text-underline-position: auto;
+  }
+}
+
+/* Adopted continuous reblog typography. */
+/* A native trail can share columns without losing its visible author labels. */
+.reblog-reading-stream { font: .875rem/1.9 var(--font-reading); }
+.reblog-caption .reblog-reading-stream .typeset p + p { margin-top: 0; }
+.reblog-caption .reblog-reading-stream .reblog-short-caption-flow > .typeset p + p { margin-top: .6em; }
+:is(.typeset, .reblog-inline-trail) > .reblog-stream-author {
+  margin: 0; padding: 0; inline-size: auto; max-inline-size: none;
+  font: 400 .8125rem/1.7 var(--font-ui); color: var(--muted);
+  text-align: start; break-after: avoid; break-after: avoid-column;
+}
+:is(.typeset, .reblog-inline-trail) > .reblog-stream-author:not(:first-child) { margin-block-start: 1.5rem; }
+:is(.typeset, .reblog-inline-trail) > .reblog-stream-author + * { margin-block-start: .5rem; }
+.reblog-stream > .text-flow:last-child { margin-bottom: 0; }
+.reblog-caption > .reblog-trail > .reblog-reading-stream + *,
+.reblog-caption > .reblog-trail > * + .reblog-reading-stream { margin-top: 2.5rem; }
+.reblog-credited-media {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start; gap: 1rem; width: 100%; writing-mode: horizontal-tb;
+}
+.reblog-credited-media > .reblog-author {
+  grid-column: 2; grid-row: 1; margin: 0; padding: 0;
+  writing-mode: vertical-rl; text-orientation: mixed;
+  inline-size: max-content; max-inline-size: var(--line-length);
+  font: 400 .8125rem/1.7 var(--font-ui); color: var(--muted);
+  text-align: start; overflow-wrap: anywhere; line-break: strict;
+}
+.reblog-credited-media > .media-block { grid-column: 1; grid-row: 1; width: 100%; margin: 0; }
+.reblog-stream .media-block > iframe { display: block; }
+@media print {
+  .reblog-credited-media { display: block; }
+  .reblog-credited-media > .reblog-author { writing-mode: horizontal-tb; max-inline-size: none; margin-bottom: .5rem; }
+}
+
+/* A nested text trail is an indented group within the same column flow. */
+.typeset .reblog-inline-trail {
+  display: block; writing-mode: inherit;
+  margin: 0; margin-block-start: 1.5rem;
+  padding-inline-start: 1em; border-inline-start: 1px solid var(--rule);
+  break-inside: auto;
+}
+.typeset .reblog-inline-trail > .reblog-stream-author:first-child { margin-block-start: 0; }
+
+/* Keep text and controls at their original sizes; only reflow the panel width. */
+.post .poll-post.poll-figure {
+  display: grid; place-items: center; width: 100%; min-width: 0;
+  min-height: var(--line-length); margin: 0; padding: 24px;
+  border: 1px solid var(--media-rule); border-radius: 3px;
+  writing-mode: horizontal-tb; text-align: start;
+  font: 1rem/1.7 var(--font-ui);
+}
+.poll-figure-panel { width: min(100%, 500px); min-width: 0; }
+.post .poll-post.poll-figure .poll-question {
+  margin: 0 0 1rem; font: 600 1.125rem/1.7 var(--font-ui);
+}
+.post .poll-post.poll-figure .poll-row {
+  display: block; width: 100%; height: auto; min-height: 44px;
+  margin: .5rem 0; padding: .5rem .75rem;
+  border: 1px solid var(--rule); border-radius: 3px;
+  color: var(--link); background: transparent;
+  font: 400 1rem/1.7 var(--font-ui); text-decoration: none;
+}
+.post .poll-post.poll-figure .poll-row p { margin: 0; }
+.post .poll-post.poll-figure .poll-row:hover { border-color: currentColor; }
+.post .poll-post.poll-figure :is(.poll-question, .poll-row, .poll-open) {
+  white-space: normal; overflow-wrap: anywhere;
+}
+.post .poll-post.poll-figure .poll-open {
+  display: block; width: fit-content; max-width: 100%; margin-top: 1rem;
+  font: .8125rem/1.7 var(--font-ui); text-decoration-line: underline;
+  text-underline-position: auto; text-underline-offset: .15em;
+}
+.post .poll-figure-unit > .media-block { margin-bottom: 0; }
+.post .poll-figure-unit > .poll-description:not(.is-body) { text-align: start; }
+.post .poll-figure-unit > .poll-description.is-centered { text-align: center; }
+.poll-figure-unit + :not(.post-caption) { margin-top: 2.5rem; }
+.post .poll-post.poll-measuring {
+  width: var(--poll-measure-width); min-height: 0; height: auto;
+}
+.post .poll-inband > .poll-post.poll-figure {
+  width: 100%; height: 100%; min-height: 0;
+}
+@media print {
+  .poll-inband { width: auto; height: auto; margin: 1rem 0; }
+  .post .poll-inband > .poll-post.poll-figure { height: auto; }
+}
+
+.post .poll-band {
+  display: flex; flex-direction: row-reverse; align-items: flex-start;
+  width: 100%; min-width: 0; margin: 0 0 40px; padding: 0;
+  writing-mode: horizontal-tb; direction: ltr;
+}
+.post .poll-band > .poll-band-cell {
+  flex: none; min-width: 0; max-width: 100%; margin-top: 0; margin-bottom: 0;
+}
+.post .poll-band > .text-flow { overflow: visible; }
+.post .poll-band > .text-flow:not(.heading-flow):not(.read-more-flow) > .typeset {
+  width: 100%; height: var(--line-length);
+  column-width: var(--line-length); column-gap: var(--column-gap);
+}
+.post .poll-band > .media-block { overflow: visible; text-align: start; }
+.post .poll-band .poll-post.poll-figure {
+  width: 100%; height: auto; min-height: var(--line-length);
+}
+.post .poll-last-part { margin-bottom: 0; }
+.post .poll-prefix-band { position: relative; display: block; }
+.post .poll-prefix-band > .poll-prefix-flow { position: relative; margin-right: 0; }
+
+/* Adopted poll typography. */
+/* Local speaker identity prototype v2. */
+/* Native answer commentary speaker prototype. */
+/* Local speaker cues; preserve the accepted prose and caption flow. */
+.speaker-person {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  font: 400 .8125rem/1.7 var(--font-ui);
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+.typeset .speaker-person {
+  text-align: start;
+  text-indent: 0;
+  break-after: avoid-column;
+  break-inside: avoid;
+  break-inside: avoid-column;
+}
+.speaker-person > :is(.answer-name, .answer-role, .reblog-name, .reblog-author-link, .reblog-state):not(.speaker-role-semantic) {
+  max-inline-size: 100%;
+}
+.speaker-person > :is(.answer-name, .reblog-name, .reblog-author-link) {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+.speaker-person > :is(.speaker-avatar, .speaker-symbol, .answer-role, .reblog-state) {
+  flex: none;
+}
+.reblog-caption .reblog-short > .speaker-person {
+  justify-content: center;
+}
+.speaker-avatar {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  inline-size: 24px;
+  block-size: 24px;
+  margin-inline-end: .5em;
+  border: 1px solid var(--rule);
+  border-radius: var(--avatar-radius);
+  box-sizing: border-box;
+  writing-mode: inherit;
+  vertical-align: middle;
+  background-color: var(--avatar-paper);
+  background-image: var(--speaker-avatar-image, none),
+    radial-gradient(circle at 50% 34%, var(--avatar-ink) 0 3px, transparent 3.4px),
+    radial-gradient(ellipse at 50% 100%, var(--avatar-ink) 0 8px, transparent 8.4px);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.speaker-symbol {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  inline-size: 12px;
+  block-size: 12px;
+  margin-inline-end: .35em;
+  writing-mode: inherit;
+  vertical-align: middle;
+  color: var(--muted);
+}
+.speaker-symbol svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: none;
+}
+.speaker-symbol-reblog.is-original { display: none; }
+.speaker-person > .speaker-answer-suffix { margin: 0; padding: 0; }
+.speaker-person .speaker-role-semantic {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.speaker-unattributed > .speaker-owner-avatar,
+.speaker-unattributed > .speaker-owner-name,
+.speaker-unattributed > .speaker-answer-suffix { display: none; }
+.speaker-owner-name:empty { display: none; }
+
+/* Keep a question distinct without wrapping every contribution in a card. */
+.answer-question-text {
+  position: relative;
+  margin: 0;
+  padding-inline: .75em;
+  padding-block: .65em;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--speaker-question-paper);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  break-inside: auto;
+}
+.answer-question-text::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: -4px;
+  width: 6px;
+  height: 6px;
+  background: var(--speaker-question-paper);
+  border-top: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  transform: rotate(45deg);
+}
+@media print {
+  .answer-question-text { background: transparent; }
+  .answer-question-text::before { display: none; }
+}
+
+/* Original reblog image cells prototype. */
+/* Source images occupy full-height cells in the same vertical prose flow. */
+.post.speaker-original-image-post .post-content {
+  display:block; writing-mode:horizontal-tb; min-height:0; padding:0; border:0;
+}
+.post .typeset .speaker-inband-media {
+  display: flex; flex-direction: column; align-items: stretch; justify-content: center;
+  writing-mode: horizontal-tb; width: 190px; height: var(--line-length);
+  margin: 0 12px; padding: 0; max-width: none; min-width: 0;
+  border: 0; break-inside: avoid; break-inside: avoid-column;
+  vertical-align: top; box-sizing: border-box;
+}
+.post .speaker-inband-media .speaker-image-frame {
+  display: grid; place-items: center; flex: 0 0 auto;
+  width: 100%; min-width: 0; min-height: 0; margin: 0; padding: 24px;
+  writing-mode: horizontal-tb; border: 1px solid var(--media-rule); border-radius: 3px;
+  box-sizing: border-box; overflow: visible;
+}
+.post .speaker-image-frame > :is(a,picture) { display: grid; place-items: center; width: 100%; max-height: 100%; }
+.post .speaker-image-frame img { display: block; width: auto; height: auto; max-width: 100%; object-fit: contain; margin: 0 auto; }
+.post .speaker-image-frame .npf-gallery,
+.post .speaker-image-frame .photoset-grid { display:flex; flex-direction:column; align-items:stretch; width:100%; min-height:0; gap:8px; margin:0; padding:0; border:0; }
+.post .speaker-image-frame :is(.npf_row,.photoset-row) { display:flex; width:100%; gap:8px; margin:0; align-items:start; }
+.post .speaker-image-frame :is(.npf_col,.photoset-row > figure) { flex:var(--photo-weight,1) 1 0; min-width:0; margin:0; }
+.post .speaker-image-frame :is(figure,figure > a) { display:block; position:relative; width:100%; height:auto; margin:0; padding:0; }
+.post .speaker-inband-media > .speaker-original-short-caption {
+  flex:0 0 auto; width:100%; min-width:0; max-width:none; margin:8px 0 0; padding:0;
+  writing-mode:horizontal-tb; font:400 13px/1.7 var(--font-ui); text-align:center;
+  color:var(--ink); overflow-wrap:anywhere;
+}
+.post .speaker-original-short-caption p { margin:0; }
+.post .speaker-original-short-caption p + p { margin-top:.6em; }
+.post .typeset .speaker-original-short-caption a { text-decoration-line:underline; text-underline-position:auto; }
+.post figure.speaker-original-figure {
+  display:block; writing-mode:inherit; margin:0; padding:0; border:0;
+  width:auto; max-width:none; height:auto; break-inside:auto;
+}
+.post .typeset .speaker-original-long-caption {
+  display:block; writing-mode:inherit; margin:0; padding:0;
+  font:400 14px/1.9 var(--font-reading); text-align:start;
+}
+@media print {
+ .post .typeset .speaker-inband-media { width:auto!important; height:auto; max-width:100%; margin:1em 0; }
+}
+
+/* nagame:source-notes:start */
+/* Full-SMALL paragraphs are small notes; their wording is not interpreted. */
+.typeset :is(.source, .nagame-small-note) {
+  font-size: .8125rem;
+  line-height: 1.8;
+  text-indent: 0;
+}
+.typeset .nagame-small-note {
+  margin-block-start: 1.9rem;
+  text-align: end;
+}
+.typeset .nagame-small-note + .nagame-small-note {
+  margin-block-start: .6em;
+}
+.typeset .source p {
+  margin: 0;
+  text-indent: 0;
+}
+.typeset .source p + p {
+  margin-block-start: .6em;
+}
+/* Source text already has a small reading size; do not shrink it twice. */
+:is(.typeset, .post-caption, figcaption) :is(.source, .nagame-small-note) small,
+figcaption.source small {
+  font-size: inherit;
+}
+/* CITE supplies a title's meaning; outer explicit emphasis remains inherited. */
+cite {
+  font-style: inherit;
+}
+
+/* A caption can exceed a narrow image symmetrically, without enlarging it. */
+:root { --source-caption-min-width: 18rem; }
+.post .media-block > figure.captioned-image {
+  width: fit-content;
+  min-width: min(100%, var(--source-caption-min-width));
+  max-width: 100%;
+  margin-inline: auto;
+  grid-template: ". image ." auto "caption caption caption" auto /
+    minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr);
+}
+.post .media-block > figure.captioned-image > figcaption {
+  contain: inline-size;
+}
+/* nagame:source-notes:end */
+
+{CustomCSS}

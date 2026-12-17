@@ -6,12 +6,14 @@
 }
 :root {
   --font-system: YuMin, "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+  --font-seiji-family: "Nagame Seiji";
   --font-reading: {select:Font};
   --font-ui-system: system-ui, -apple-system, "Yu Gothic", sans-serif;
   --font-ui-seiji: "Nagame Seiji Sans", var(--font-ui-system);
   --font-ui: var(--font-ui-system);
   --line-length: max(384px, 24rem, min({select:LineLength}, 70svh));
   --column-gap: 3rem;
+  --ink-bleed-shadow: 0 0 .06em color-mix(in srgb, currentColor 25%, transparent);
   --ink: {color:Text};
   --paper: {color:Background};
   --link: {color:Link};
@@ -58,6 +60,11 @@
 html { font-size: 100%; color: var(--ink); background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { --avatar-radius: .2rem; margin: 0; font: 1rem/1.9 var(--font-reading); overflow-wrap: anywhere; }
 body[data-avatar-shape="circle"] { --avatar-radius: 50%; }
+/* Both Gothic settings end in sans-serif. Font tags keep that choice. */
+body[data-reading-font$="sans-serif"] {
+  --font-system: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+  --font-seiji-family: "Nagame Seiji Sans";
+}
 /* Keep the selected reading face and the UI's character forms consistent. */
 body[data-reading-font*="Nagame Seiji"] { --font-ui: var(--font-ui-seiji); }
 a { color: var(--link); text-underline-offset: .2em; }
@@ -193,6 +200,9 @@ rt, code, kbd, samp, pre { text-autospace: no-autospace; }
 .typeset p + p { margin-block-start: .75em; }
 .typeset p.nagame-prose-indent { text-indent: 1em; }
 .typeset p.nagame-prose-paragraph + p.nagame-prose-paragraph { margin-block-start: 0; }
+/* Preserve a deliberately authored <p><br></p> as exactly one empty line. */
+.typeset p.nagame-blank-line { block-size: 1.9em; block-size: 1lh; margin: 0; }
+.typeset p.nagame-blank-line + p { margin-block-start: 0; }
 .typeset h1, .typeset h2, .typeset h3, .typeset h4, .typeset h5, .typeset h6 { margin: 0 0 0 1.9rem; padding-inline-start: 1em; line-height: 1.5; font-weight: 700; break-after: avoid; }
 .typeset h1, .typeset h2 { font-size: 1.4rem; }
 .typeset h3 { font-size: 1.15rem; }
@@ -206,6 +216,7 @@ rt, code, kbd, samp, pre { text-autospace: no-autospace; }
 .typeset li { padding-inline-start: .25em; }
 .typeset li + li { margin-block-start: 0; }
 .typeset .source { margin-block-start: 1.9rem; text-align: end; font-size: .8125em; }
+.standalone-quote > .typeset,
 .post-quote:is(.quote-short, .quote-medium) .post-content .text-flow > .typeset { width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
 .post-quote:is(.quote-short, .quote-medium) .typeset > blockquote { margin-block: 0; }
 .post-quote .post-content .typeset > blockquote { border: 0; padding-inline-start: 0; }
@@ -222,7 +233,42 @@ rt, code, kbd, samp, pre { text-autospace: no-autospace; }
 }
 .tcy { text-combine-upright: all; }
 .upright { text-orientation: upright; }
-.typeset code, .typeset kbd, .typeset samp { font-size: .875em; font-family: ui-monospace, monospace; }
+/* Show literal input in local Japanese Gothic without traditional-glyph
+   substitutions. Horizontal pre blocks retain their monospace font. */
+.typeset code, .typeset kbd, .typeset samp {
+  font-size: .875em;
+  font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", Meiryo, sans-serif;
+}
+/* Keep short notation visible within prose, including across line breaks. */
+.typeset code {
+  padding-inline: .2em;
+  padding-block: .08em;
+}
+.typeset code, .typeset p.nagame-code-panel {
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.typeset pre :is(code, kbd, samp) { font: inherit; }
+/* The surrounding block already supplies the frame and inner spacing. */
+.typeset pre code, .typeset .nagame-code-panel > code {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+/* A paragraph containing only code is a literal input panel. */
+.typeset p.nagame-code-panel {
+  font-size: .875rem;
+  padding-inline: .75rem;
+  padding-block: .5rem;
+  margin-block: 0 1.9rem;
+  text-indent: 0;
+  text-align: start;
+}
+.typeset .nagame-code-panel > code { font-size: inherit; }
 .typeset .nagame-inline-image { display: inline; width: 1em; height: 1em; object-fit: contain; vertical-align: middle; }
 .mixed-flow { min-width: 0; }
 blockquote.mixed-flow { margin: 0 0 2.5rem; padding-inline-start: 1rem; border-inline-start: 1px solid var(--rule); }
@@ -232,24 +278,34 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
 .media-block > * { max-width: 100%; margin-inline: auto; }
 .media-block figure { margin: 0; }
 .media-block img { display: block; margin-inline: auto; object-fit: contain; }
-.media-block figcaption { text-align: start; margin-top: .75rem; font: 400 .8125rem/1.55 var(--font-ui); writing-mode: horizontal-tb; }
+:where(.media-block) figcaption { text-align: start; margin-top: .75rem; font: 400 .8125rem/1.55 var(--font-ui); writing-mode: horizontal-tb; }
 .legacy-media { display: grid; place-items: center; width: 100%; margin: 0; }
 .legacy-media > a { display: grid; place-items: center; width: 100%; }
-/* Match the original common frame; only the contained medium changes size. */
-.post-media .post-content, .post-link .post-content {
+/* Preserve media dimensions, including the 1px inset, with no visible image border. */
+.post-media .post-content, .post-link .post-content, .framed-caption > .image-frame {
   --media-limit: calc(var(--line-length) - 2px);
   display: grid; place-items: center; align-content: center; align-self: start;
   writing-mode: horizontal-tb; min-height: var(--line-length);
   border: 1px solid var(--media-rule); border-radius: 3px;
 }
+.post-media:not(.post-link) .post-content:has(img):not(:has(.legacy-audio, .legacy-video, .npf-link-block, .npf-audio, video, audio, iframe, embed, object)),
+.framed-caption > .image-frame { border-color: transparent; }
 .post-media .post-content > .media-block, .post-link .post-content > .media-block {
   display: grid; place-items: center; width: 100%; margin: 0;
 }
 .legacy-media img, .legacy-media video, .legacy-media iframe { display: block; margin: 0; }
 .post-media:not(.post-photoset) .legacy-media img { width: min(100%, calc(var(--media-limit) * var(--image-ratio, 1))); height: auto; aspect-ratio: var(--image-ratio, 1); max-height: var(--media-limit); }
-.post-photoset .post-content { padding: 1.5rem; }
-.photoset-grid { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; width: min(100%, 31.25rem); }
-.photoset-row { display: flex; width: 100%; gap: .5rem; align-items: start; }
+.post-photoset .post-content, .npf-gallery { --photo-padding: 1.5rem; }
+.post-photoset .post-content { padding: var(--photo-padding); }
+.photoset-grid, .npf-gallery {
+  --photo-gap: .5rem;
+  /* Reserve the padding and both borders. The limit applies to one row,
+     never the sum of all rows. A single NPF image keeps its original cap. */
+  --photo-row-height: calc(max(var(--line-length), min(44rem, 70svh)) - 2 * var(--photo-padding) - 2px);
+  --photo-row-width: min(100%, var(--photo-width-limit, 31.25rem));
+}
+.photoset-grid { display: flex; flex-direction: column; align-items: stretch; gap: var(--photo-gap); width: var(--photo-row-width); }
+.photoset-row { display: flex; width: 100%; gap: var(--photo-gap); align-items: start; }
 .photoset-row > figure { flex: var(--photo-weight, 1) 1 0; min-width: 0; }
 .photoset-row a { display: block; }
 .photoset-row img { width: 100%; height: auto; }
@@ -269,24 +325,40 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
   writing-mode: horizontal-tb; text-orientation: mixed; text-indent: 0;
   white-space: nowrap; overflow-wrap: normal; opacity: 1;
 }
+/* The Customizer can omit Tumblr's positioning for the ALT control. */
+.post .npf-gallery figure { position: relative; }
+.post :where(.npf-gallery) figure > span.tmblr-alt-text-helper { position: absolute; }
 .post figure.tmblr-full span.tmblr-alt-text-helper { left: 4px; bottom: 4px; }
-.post .media-block > .npf-gallery {
+.post .media-block > .npf-gallery, .post .framed-caption > .npf-gallery {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: .5rem; width: 100%; min-height: var(--line-length); padding: 1.5rem;
-  border: 1px solid var(--media-rule); border-radius: 3px;
+  gap: var(--photo-gap); width: 100%; min-height: var(--line-length); padding: var(--photo-padding);
+  border: 1px solid transparent;
 }
-.post .media-block .npf-gallery > .npf_row { width: min(100%, 31.25rem); height: auto; gap: .5rem; margin: 0; align-items: start; }
+.post .media-block .npf-gallery > .npf_row { width: var(--photo-row-width); height: auto; gap: var(--photo-gap); margin: 0; align-items: start; }
 .post .media-block .npf-gallery .npf_row > .npf_col { display: block; flex: var(--photo-weight, 1) 1 0; min-width: 0; height: auto; margin: 0; padding: 0; }
 .post .media-block .npf-gallery .npf_col > figure { position: relative; display: block; width: 100%; height: auto; margin: 0; }
 .post .media-block .npf-gallery .npf_col > figure > a { display: block; width: 100%; height: auto; }
 .post .media-block .npf-gallery .npf_col > figure img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
+/* Centre the image and its short caption together, reserving room for the date. */
+.post .image-with-caption {
+  display: flex; flex-direction: column; justify-content: center; min-height: var(--line-length);
+}
+.post .image-with-caption > :is(.npf-gallery, .image-frame, .post-content) {
+  width: 100%; min-height: 0; padding-block: 0; border-block: 0;
+}
+.post .image-with-caption > .post-caption {
+  width: min(100%, max(var(--source-caption-min-width), var(--image-width, 100%)));
+  margin: 8px auto 0;
+}
 /* Keep ALT on the image row, outside the caption, without moving controls. */
+.post .framed-caption, .framed-caption > .image-frame { margin: 0; }
+.post-content > .media-block:last-child:has(> .framed-caption) { margin-bottom: 0; }
 .post figure.captioned-image,
 .post .media-block .npf-gallery .npf_col > figure.captioned-image {
   display: grid; grid-template: "image" auto "caption" auto / minmax(0, 1fr);
 }
 .post figure.captioned-image > :is(img, picture, a) { grid-area: image; }
-.post figure.captioned-image > figcaption { grid-area: caption; min-width: 0; }
+.post figure.captioned-image > figcaption { grid-area: caption; min-width: 0; width: 100%; max-width: none; }
 .post figure.captioned-image > span.tmblr-alt-text-helper {
   position: static; grid-area: image; align-self: end; justify-self: start;
   margin: 0 0 4px 4px; z-index: 1;
@@ -296,7 +368,7 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
 .npf-cursor { display: block; width: 0; height: var(--line-length); margin: 0; padding: 0; break-inside: avoid; }
 .post .text-flow[hidden], .post .media-block[hidden] { display: none; }
 .text-flow.ends-reading { margin-bottom: 0; }
-.post .npf-inband > .npf-gallery { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; writing-mode: horizontal-tb; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 24px; border: 1px solid var(--media-rule); border-radius: 3px; }
+.post .npf-inband > .npf-gallery { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; writing-mode: horizontal-tb; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 24px; border: 1px solid transparent; }
 .post .npf-inband .npf-gallery > .npf_row { max-width: 100%; height: auto; gap: 8px; margin: 0; align-items: start; }
 .post .npf-inband .npf-gallery .npf_row > .npf_col { display: block; flex: var(--photo-weight, 1) 1 0; min-width: 0; height: auto; margin: 0; padding: 0; }
 .post .npf-inband .npf-gallery .npf_col > figure { position: relative; display: block; width: 100%; height: auto; margin: 0; padding: 0; }
@@ -367,10 +439,20 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
 .pagination-pages { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: .25rem; margin: 0; padding: 0; list-style: none; }
 .pagination-number { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem; border: 1px solid transparent; border-radius: 3px; font-variant-numeric: tabular-nums; }
 .pagination-number[aria-current="page"] { border-color: currentColor; color: var(--ink); }
-.oldfont, .trad, .classical, .kyuji { --font-reading: "Nagame Seiji", var(--font-system); --font-ui: var(--font-ui-seiji); font-family: var(--font-reading); font-synthesis-weight: auto; }
-.newfont, .modern, .shinji { --font-reading: var(--font-system); --font-ui: var(--font-ui-system); font-family: var(--font-system); font-synthesis-weight: auto; }
+.oldfont, .trad, .classical, .kyuji, .seiji {
+  --font-reading: var(--font-seiji-family), var(--font-system);
+  --font-ui: var(--font-ui-seiji);
+  font-family: var(--font-reading);
+  font-synthesis-weight: auto;
+}
+.newfont, .modern, .shinji {
+  --font-reading: var(--font-system);
+  --font-ui: var(--font-ui-system);
+  font-family: var(--font-reading);
+  font-synthesis-weight: auto;
+}
 {block:IfInkBleed}
-.site-title, .typeset { text-shadow: 0 0 .06em currentColor; }
+.site-title, .typeset { text-shadow: var(--ink-bleed-shadow); }
 {/block:IfInkBleed}
 @media (max-width: 55rem) {
   .site-layout { display: flex; flex-direction: column; gap: 1rem; }
@@ -384,6 +466,7 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
 }
 @media (max-width: 38rem) {
   :root { --line-length: max(384px, 24rem, min({select:LineLength}, 65svh)); --column-gap: 2.5rem; }
+  .photoset-grid, .npf-gallery { --photo-row-width: 100%; }
   .shell { width: calc(100% - 2rem); }
   .site-nav { gap: .5rem 1rem; min-height: 4rem; padding-top: 3.5rem; }
   .skip-link:focus { top: 3.5rem; }
@@ -411,6 +494,14 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
   font-size: inherit;
   line-height: 1.9;
 }
+
+/* Match a legacy quote and its source, including the inset at each end. */
+.standalone-quote > .typeset > p.npf_quote {
+  margin-block: 0;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+.standalone-quote > .typeset > .nagame-small-note { margin-inline: 1rem; }
 
 .typeset p.npf_chat {
   font-family: var(--font-reading);
@@ -853,7 +944,7 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
 .post .speaker-inband-media .speaker-image-frame {
   display: grid; place-items: center; flex: 0 0 auto;
   width: 100%; min-width: 0; min-height: 0; margin: 0; padding: 24px;
-  writing-mode: horizontal-tb; border: 1px solid var(--media-rule); border-radius: 3px;
+  writing-mode: horizontal-tb; border: 1px solid transparent;
   box-sizing: border-box; overflow: visible;
 }
 .post .speaker-image-frame > :is(a,picture) { display: grid; place-items: center; width: 100%; max-height: 100%; }
@@ -894,6 +985,7 @@ pre { writing-mode: horizontal-tb; max-width: 100%; overflow: auto; padding: 1re
   margin-block-start: 1.9rem;
   text-align: end;
 }
+.typeset .nagame-small-note.nagame-note-start { text-align: start; }
 .typeset .nagame-small-note + .nagame-small-note {
   margin-block-start: .6em;
 }
@@ -926,6 +1018,10 @@ cite {
 }
 .post .media-block > figure.captioned-image > figcaption {
   contain: inline-size;
+}
+/* Give vertical commentary the full measure without stretching the image. */
+.post .media-block > figure.captioned-image:has(> figcaption.is-body) {
+  width: 100%;
 }
 /* nagame:source-notes:end */
 

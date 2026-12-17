@@ -71,10 +71,10 @@
   },
   {
     "id": "figure-framed",
-    "label": "枠付きのNPF図版",
+    "label": "NPFの画像行と図注",
     "kind": "text",
-    "description": "保存された画像行を持つ図版。枠のある既存の配置を保ちます。",
-    "body": "<div class=\"npf_row\"><div class=\"npf_col\"><figure class=\"tmblr-full\" id=\"figure-framed\"><img id=\"image-framed\" src=\"{graphic}\" width=\"500\" height=\"240\" alt=\"表示確認用の色面\"><figcaption id=\"caption-figure-framed\"><p id=\"source-figure-framed\"><small>図版：『庭の色彩記録』第12図。<a href=\"https://example.invalid/image/framed\">資料目録</a>。</small></p></figcaption></figure></div></div><p>本段落は図版と出典の表示を確認するための短文です。</p>"
+    "description": "画像と図注の中心線が一致し、図の下に8pxの間隔で図注が付きます。",
+    "body": "<div class=\"npf_row\"><div class=\"npf_col\"><figure class=\"tmblr-full\" class=\"tmblr-full\" id=\"figure-framed\"><img id=\"image-framed\" src=\"{graphic}\" width=\"500\" height=\"240\" alt=\"表示確認用の色面\"><span class=\"tmblr-alt-text-helper\">ALT</span><figcaption id=\"caption-figure-framed\"><p id=\"source-figure-framed\"><small>図版：『庭の色彩記録』第12図。<a href=\"https://example.invalid/image/framed\">資料目録</a>。</small></p></figcaption></figure></div></div><p>本段落は図版と出典の表示を確認するための短文です。</p>"
   },
   {
     "id": "caption-short",

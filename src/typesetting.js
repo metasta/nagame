@@ -162,11 +162,13 @@
     const fallback = audio.querySelector('.audio-player-fallback');
     if (fallback && [...audio.children].some(child => child !== fallback)) fallback.remove();
   });
-  function imageRatio(image) {
+  // CSS may reserve a square until an image loads. In-band placement instead
+  // waits for known dimensions so the 20% threshold uses the real proportions.
+  function imageRatio(image, fallback = 1) {
     const source = image.closest('[data-big-photo-width][data-big-photo-height]');
     const width = Number(source?.dataset.bigPhotoWidth) || Number(image.getAttribute('width')) || image.naturalWidth;
     const height = Number(source?.dataset.bigPhotoHeight) || Number(image.getAttribute('height')) || image.naturalHeight;
-    return width > 0 && height > 0 ? width / height : 1;
+    return width > 0 && height > 0 ? width / height : fallback;
   }
   // Reserve a visible box before lazy images load, including portrait photos.
   document.querySelectorAll('.post-media:not(.post-photoset) .legacy-media img').forEach(image => {
@@ -185,22 +187,6 @@
     if (rows.reduce((sum, count) => sum + count, 0) !== photos.length) {
       rows = photos.map(() => 1);
     }
-    function updateRatios() {
-      gallery.querySelectorAll('.photoset-row').forEach(row => {
-        const rowPhotos = [...row.children];
-        const ratios = rowPhotos.map(photo => {
-          const image = photo.querySelector('img');
-          const ratio = imageRatio(image);
-          image.style.aspectRatio = String(ratio);
-          return ratio;
-        });
-        // Flex grow sums below one leave unused space at the end of the row.
-        const total = ratios.reduce((sum, ratio) => sum + ratio, 0);
-        rowPhotos.forEach((photo, index) => {
-          photo.style.setProperty('--photo-weight', String(100 * ratios[index] / total));
-        });
-      });
-    }
     let offset = 0;
     gallery.replaceChildren();
     rows.forEach(count => {
@@ -210,14 +196,23 @@
       gallery.append(row);
       offset += count;
     });
-    updateRatios();
-    photos.forEach(photo => photo.querySelector('img').addEventListener('load', updateRatios, { once: true }));
   });
-  function reblogHasContent(body) {
+  const contributionMedia = 'img,picture,figure,audio,video,iframe,embed,object,table,pre,hr';
+  // Inspect the live nodes without copying media or activating fallback markup.
+  function hasContribution(body, ignore) {
     if (!body) return false;
-    const copy = body.cloneNode(true);
-    copy.querySelectorAll('script,style,link,meta,template,noscript').forEach(node => node.remove());
-    return !!(copy.textContent.trim() || copy.querySelector('img,picture,figure,audio,video,iframe,embed,object,table,pre,hr'));
+    const walker = document.createTreeWalker(body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (node.nodeType === Node.TEXT_NODE) return node.data.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+        if (ignore(node)) return NodeFilter.FILTER_REJECT;
+        return node.matches(contributionMedia) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      }
+    });
+    return !!walker.nextNode();
+  }
+
+  function reblogHasContent(body) {
+    return hasContribution(body, node => node.matches('script,style,link,meta,template,noscript'));
   }
 
   // Native answer trails contain commentary; Answer above remains independent.
@@ -277,6 +272,45 @@
       column.append(figure);
     });
   });
+  // An image, its link and its ALT control are separate from the caption.
+  function isImageFigure(figure) {
+    const media = [...figure.children].filter(child =>
+      !child.matches('figcaption, .tmblr-alt-text-helper'));
+    if (media.length !== 1) return false;
+    const [surface] = media;
+    return surface.matches('img') || (surface.matches('a, picture') &&
+      surface.querySelectorAll('img').length === 1 && !surface.querySelector('audio, video, iframe, embed, object'));
+  }
+  document.querySelectorAll('.post figure > figcaption').forEach(caption => {
+    const figure = caption.parentElement;
+    if (isImageFigure(figure)) figure.classList.add('captioned-image');
+  });
+  const captionMarker = '\uFF3B\uFF03\u56F3\u6CE8\uFF3D';
+  // Only consume a complete marker at the very start of an ordinary paragraph.
+  // Keep examples, empty directives and links whose only label is the marker.
+  function captionStart(paragraph) {
+    if (!paragraph?.matches('p:not(.npf_quote,.npf_chat,.npf_quirky)')) return null;
+    const text = paragraph.textContent;
+    if (!text.startsWith(captionMarker)) return null;
+    const rest = text.slice(captionMarker.length);
+    if (!rest.trim() || rest.trimStart().startsWith(captionMarker) ||
+        paragraph.querySelector('img,picture,audio,video,iframe,embed,object,button,input,svg,math,a.read_more')) return null;
+    let first = paragraph.firstChild;
+    while (first?.nodeType === Node.ELEMENT_NODE && first.matches('a,small,strong,b,em,i,span,u,s')) {
+      if (first.matches('a') && !first.textContent.slice(captionMarker.length).trim()) return null;
+      first = first.firstChild;
+    }
+    return first?.nodeType === Node.TEXT_NODE && first.data.startsWith(captionMarker) ? first : null;
+  }
+  // Some editor HTML has direct figures instead of column wrappers.
+  document.querySelectorAll('.npf_row > figure:only-child').forEach(figure => {
+    if (!figure.matches('.captioned-image') &&
+        !(captionStart(figure.parentElement.nextElementSibling) && isImageFigure(figure))) return;
+    const column = document.createElement('div');
+    column.className = 'npf_col';
+    figure.before(column);
+    column.append(figure);
+  });
   // Keep adjacent image rows together, without crossing an intervening paragraph.
   document.querySelectorAll('.npf_row').forEach(row => {
     const columns = [...row.children];
@@ -284,16 +318,6 @@
         column.children.length === 1 && column.firstElementChild.matches('figure') &&
         column.querySelectorAll('img').length === 1 && !column.querySelector('video, audio, iframe'))) return;
     row.classList.add('npf-image-row');
-    function updateRatios() {
-      const ratios = columns.map(column => imageRatio(column.querySelector('img')));
-      const total = ratios.reduce((sum, ratio) => sum + ratio, 0);
-      columns.forEach((column, index) => {
-        column.style.setProperty('--photo-weight', String(100 * ratios[index] / total));
-        column.querySelector('img').style.aspectRatio = String(ratios[index]);
-      });
-    }
-    updateRatios();
-    columns.forEach(column => column.querySelector('img').addEventListener('load', updateRatios, { once: true }));
   });
   document.querySelectorAll('.npf-image-row').forEach(row => {
     if (row.parentElement.matches('.npf-gallery')) return;
@@ -308,17 +332,31 @@
       next = following;
     }
   });
-  // A caption must not change the ALT control's image-relative position.
-  document.querySelectorAll('.post figure:has(> figcaption)').forEach(figure => {
-    if (figure.querySelectorAll('img').length !== 1 ||
-        figure.querySelector('audio, video, iframe, embed, object')) return;
-    const image = figure.querySelector('img');
-    const surface = [...figure.children].find(child => child === image ||
-      child.matches('a, picture') && child.contains(image));
-    if (surface && [...figure.children].every(child => child === surface ||
-        child.matches('figcaption, .tmblr-alt-text-helper'))) {
-      figure.classList.add('captioned-image');
+  // Classic and NPF photosets share one width across rows. At a given height
+  // a row occupies height * sum(aspect ratios) plus the gaps between images.
+  // Leave viewport changes to CSS; only intrinsic image data needs JS.
+  document.querySelectorAll('.photoset-grid, .npf-gallery').forEach(gallery => {
+    const rows = [...gallery.children].filter(row => row.matches('.photoset-row, .npf-image-row'))
+      .map(row => [...row.children].map(cell => ({cell, image: cell.querySelector('img')})));
+    if (!rows.length) return;
+    const multiple = rows.length > 1 || rows[0].length > 1;
+    function updateRatios() {
+      const limits = rows.map(row => {
+        const ratios = row.map(item => imageRatio(item.image));
+        const total = ratios.reduce((sum, ratio) => sum + ratio, 0);
+        row.forEach(({cell, image}, index) => {
+          image.style.aspectRatio = String(ratios[index]);
+          // Normalize even when the sum is below one so flex fills the row.
+          cell.style.setProperty('--photo-weight', String(100 * ratios[index] / total));
+        });
+        return 'calc(' + total + ' * var(--photo-row-height) + ' + (row.length - 1) + ' * var(--photo-gap))';
+      });
+      if (multiple) gallery.style.setProperty('--photo-width-limit', 'min(' + limits.join(', ') + ')');
     }
+    updateRatios();
+    rows.forEach(row => row.forEach(item => {
+      if (!item.image.complete) item.image.addEventListener('load', updateRatios, { once: true });
+    }));
   });
   // Uploaded audio and provider embeds share a frame, without replacing controls.
   document.querySelectorAll('.post figure').forEach(figure => {
@@ -329,7 +367,7 @@
     } catch (error) { /* An invalid provider descriptor must not stop layout. */ }
     if (isAudio) figure.classList.add('npf-audio');
   });
-  document.querySelectorAll('.poll-post').forEach(poll => {
+  function preparePollLink(poll) {
     // Tumblr's result link already points to its voting/results interface.
     // Reuse that node instead of adding a second link to the same screen.
     let link = poll.querySelector('a.poll-see-results, a.poll-open');
@@ -344,8 +382,9 @@
     link.classList.add('poll-open');
     link.relList.add('noopener');
     link.textContent = "Tumblr\u3067\u6295\u7968\u30fb\u7d50\u679c\u3092\u898b\u308b";
-  });
+  }
   document.querySelectorAll('.poll-post').forEach(poll => {
+    preparePollLink(poll);
     poll.classList.add('poll-figure');
     const panel = document.createElement('div');
     panel.className = 'poll-figure-panel';
@@ -573,6 +612,103 @@
     return changed;
   }
   restoreNpfListSources();
+  // Only captions created from the explicit directive are always horizontal.
+  // Track the actual nodes as they move through galleries and reblog trails.
+  const markedCaptions = new WeakSet();
+  // Group rows first, then claim only consecutive marked siblings. Do this
+  // before joining answer/reblog contributions, never across an author boundary.
+  document.querySelectorAll('.post-content :is(.npf-gallery,figure)').forEach(media => {
+    if (media.closest('blockquote,pre,figcaption,.legacy-media,.npf_row,.npf-audio,.npf-link-block') ||
+        media.querySelector('figcaption') || !media.nextElementSibling?.matches('p')) return;
+    const gallery = media.matches('.npf-gallery');
+    if (gallery ? ![...media.querySelectorAll('figure')].every(isImageFigure) : !isImageFigure(media)) return;
+    const caption = document.createElement('figcaption');
+    let next = media.nextSibling;
+    while (next) {
+      const node = next;
+      next = node.nextSibling;
+      if (node.nodeType === Node.COMMENT_NODE || (node.nodeType === Node.TEXT_NODE && !node.data.trim())) continue;
+      const first = node.nodeType === Node.ELEMENT_NODE && captionStart(node);
+      if (!first) break;
+      first.deleteData(0, captionMarker.length);
+      caption.append(node);
+    }
+    if (!caption.childElementCount) return;
+    markedCaptions.add(caption);
+    if (gallery) placeCaptionBelowFrame(media, caption);
+    else {
+      media.classList.add('captioned-image');
+      media.append(caption);
+    }
+  });
+  // Run before ruby parsing. The author marks both ends even for a whole paragraph.
+  const codeStart = '\uFF3B\uFF03\u30B3\u30FC\u30C9\uFF3D';
+  const codeEnd = '\uFF3B\uFF03\u30B3\u30FC\u30C9\u7D42\u308A\uFF3D';
+  const codeMarkers = new RegExp(codeStart + '|' + codeEnd, 'g');
+  function markCodeSpans(p) {
+    if (!p.textContent.includes(codeStart) ||
+        p.closest('pre,code,kbd,samp,ruby,button,[contenteditable]')) return;
+    const ranges = [];
+    let range = null;
+    let depth = 0;
+    let multiline = false;
+    for (const node of p.childNodes) {
+      if (node.nodeType !== Node.TEXT_NODE) {
+        // Shift+Enter inserts a BR. Only a whole paragraph may span lines.
+        if (range && node.nodeName === 'BR') {
+          multiline = true;
+          continue;
+        }
+        // Retain simple emphasis within code, without crossing links.
+        if (node.textContent.includes(codeStart) || node.textContent.includes(codeEnd) ||
+            (range && !(node.nodeType === 1 && node.matches('em,i,b,strong') && !node.childElementCount))) return;
+        continue;
+      }
+      for (const match of node.data.matchAll(codeMarkers)) {
+        if (match[0] === codeStart) {
+          // Only the outer pair is markup. Balanced pairs inside are literal text.
+          if (++depth > 1) continue;
+          range = document.createRange();
+          range.setStart(node, match.index);
+        } else {
+          if (!range) return;
+          if (--depth > 0) continue;
+          range.setEnd(node, match.index + codeEnd.length);
+          const content = range.toString().slice(codeStart.length, -codeEnd.length);
+          if (!content.trim() || /[\u000D\u000A\u2028\u2029]/.test(content)) return;
+          ranges.push(range);
+          range = null;
+        }
+      }
+    }
+    // Apply only complete pairs. Work backwards to preserve earlier offsets.
+    if (range || !ranges.length) return;
+    if (multiline) {
+      const pair = ranges[0];
+      if (ranges.length !== 1 || !p.matches('p') ||
+          pair.startContainer !== p.firstChild || pair.startOffset !== 0 ||
+          pair.endContainer !== p.lastChild || pair.endOffset !== p.lastChild.length) return;
+    }
+    for (const pair of ranges.reverse()) {
+      const fragment = pair.extractContents();
+      fragment.firstChild.deleteData(0, codeStart.length);
+      const last = fragment.lastChild;
+      last.deleteData(last.length - codeEnd.length, codeEnd.length);
+      if (multiline) {
+        // Drop only the marker lines, keeping blank lines inside the example.
+        fragment.normalize();
+        if (fragment.firstChild?.nodeName === 'BR') fragment.firstChild.remove();
+        if (fragment.lastChild?.nodeName === 'BR') fragment.lastChild.remove();
+      }
+      const code = document.createElement('code');
+      code.append(fragment);
+      pair.insertNode(code);
+    }
+    p.normalize();
+  }
+  document.querySelectorAll('.post-content, .post-caption').forEach(scope => {
+    if (scope.textContent.includes(codeStart)) scope.querySelectorAll('p,li').forEach(markCodeSpans);
+  });
   // nagame:aozora-ruby:start
   // Explicit Aozora notation only. Complete units stay within one text node.
   const aozoraRuby = (() => {
@@ -654,12 +790,39 @@
   })();
   // nagame:aozora-ruby:end
   // NPF source comparisons must finish before notation changes visible text.
-  // Run before caption classification: captionInfo already excludes RT/RP.
-  document.querySelectorAll('.post-content, .post-caption, .site-description, .content-source').forEach(scope => aozoraRuby.convert(scope));
-  const preparedReblogContainers = new WeakSet();
+  // Run before caption classification: needsBodyLayout already excludes RT/RP.
+  document.querySelectorAll('.post-content, .post-caption, .site-description, .content-source').forEach(scope => {
+    if (scope.textContent.includes('\uFF5C')) aozoraRuby.convert(scope);
+  });
+  // Called before flow capture, or before joining different authors' contributions.
+  function moveAudioHeading(figure, run) {
+    const meaningful = run.filter(node => node.nodeType === Node.ELEMENT_NODE || node.textContent.trim());
+    if (meaningful.length !== 1 || meaningful[0].nodeType !== Node.ELEMENT_NODE ||
+        !/^H[1-6]$/.test(meaningful[0].tagName) || meaningful[0].matches('.post-title')) return null;
+    const heading = meaningful[0];
+    let caption = figure.querySelector(':scope > figcaption');
+    if (!caption) {
+      caption = document.createElement('figcaption');
+      caption.className = 'audio-caption';
+      figure.prepend(caption);
+    }
+    const title = caption.querySelector('.audio-details > .title');
+    const normalise = value => value.trim().replace(/\s+/g, ' ');
+    if (title && !title.querySelector('a, button, input, select, textarea') &&
+        normalise(heading.textContent) === normalise(title.textContent)) title.hidden = true;
+    heading.classList.add('audio-heading');
+    caption.prepend(heading);
+    return heading;
+  }
+
+  function hasReadingText(part) {
+    return part?.kind === 'text' && !part.flow.classList.contains('read-more-flow') &&
+      part.nodes.some(node => node.textContent.trim());
+  }
+  const preparedContainers = new WeakSet();
   function prepare(container) {
-    if (preparedReblogContainers.has(container)) return;
-    preparedReblogContainers.add(container);
+    if (preparedContainers.has(container)) return;
+    preparedContainers.add(container);
     let run = [];
     const parts = [];
     function flush() {
@@ -680,7 +843,7 @@
       container.insertBefore(flow, run[0]);
       flow.append(text);
       run.forEach(node => text.append(node));
-      const part = { kind: 'text', flow, text, nodes: run.slice(), active: true };
+      const part = { kind: 'text', flow, text, nodes: run, active: true };
       flows.push(part);
       parts.push(part);
       run = [];
@@ -701,30 +864,9 @@
       const media = element && (node.matches(mediaSelector) || (node.matches('img') && !inlineImage(node)));
       const nestedMedia = element && !media && hasMedia(node);
       // A lone heading belongs with this single audio item, before flow capture.
-      if (element && node.matches('figure.npf-audio')) {
-        const meaningful = run.filter(item =>
-          item.nodeType === Node.ELEMENT_NODE || item.textContent.trim());
-        const singleAudio = container.querySelectorAll('figure.npf-audio').length === 1;
-        if (singleAudio && meaningful.length === 1 &&
-            meaningful[0].nodeType === Node.ELEMENT_NODE &&
-            /^H[1-6]$/.test(meaningful[0].tagName) && !meaningful[0].matches('.post-title')) {
-          const heading = meaningful[0];
-          let caption = node.querySelector(':scope > figcaption');
-          if (!caption) {
-            caption = document.createElement('figcaption');
-            caption.className = 'audio-caption';
-            node.prepend(caption);
-          }
-          const title = caption.querySelector('.audio-details > .title');
-          const normalise = value => value.trim().replace(/\s+/g, ' ');
-          if (title && !title.querySelector('a, button, input, select, textarea') &&
-              normalise(heading.textContent) === normalise(title.textContent)) {
-            title.hidden = true;
-          }
-          heading.classList.add('audio-heading');
-          caption.prepend(heading);
-          run = run.filter(item => item !== heading);
-        }
+      if (element && node.matches('figure.npf-audio') && container.querySelectorAll('figure.npf-audio').length === 1) {
+        const heading = moveAudioHeading(node, run);
+        if (heading) run = run.filter(item => item !== heading);
       }
       if (trail || media || nestedMedia) {
         flush();
@@ -767,30 +909,39 @@
       } else run.push(node);
     });
     flush();
-    parts.forEach((part, index) => {
-      if (part.kind !== 'poll') return;
-      const body = candidate => candidate?.kind === 'text' &&
-        !candidate.flow.classList.contains('read-more-flow') &&
-        candidate.nodes.some(node => node.textContent.trim());
-      part.noBodyNeighbours = !body(parts[index - 1]) && !body(parts[index + 1]);
-    });
     if (parts.some(part => part.kind === 'gallery' || part.kind === 'poll')) figureGroups.push({ container, parts });
   }
-  function captionInfo(caption) {
-    const copy = caption.cloneNode(true);
-    copy.querySelectorAll('rt, rp, script, style, template, noscript').forEach(node => node.remove());
-    const count = [...copy.textContent.replace(/\s+/g, '')].length;
-    const paragraphs = [...copy.querySelectorAll('p')].filter(p => p.textContent.trim()).length;
-    const structured = !!copy.querySelector('blockquote, ul, ol, h1, h2, h3, h4, h5, h6, pre, table, figure, picture, img, video, audio, iframe');
-    return count > 120 || (paragraphs >= 3 && count >= 60) || structured;
+  // Marked figure notes bypass this test. For ordinary captions ignore ruby
+  // readings and inert subtrees, and stop at the first conclusive threshold.
+  function needsBodyLayout(caption) {
+    let count = 0;
+    const paragraphs = new Set();
+    const walker = document.createTreeWalker(caption, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        return node.nodeType === Node.ELEMENT_NODE && node.matches('rt,rp,script,style,template,noscript')
+          ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        if (node.matches('blockquote,ul,ol,h1,h2,h3,h4,h5,h6,pre,table,figure,picture,img,video,audio,iframe')) return true;
+        continue;
+      }
+      if (!node.data.trim()) continue;
+      const p = node.parentElement.closest('p');
+      if (p && p !== caption && caption.contains(p)) paragraphs.add(p);
+      for (const character of node.data) {
+        if (!/\s/.test(character) && ++count > 120) return true;
+      }
+      if (paragraphs.size >= 3 && count >= 60) return true;
+    }
+    return false;
   }
   // A reblog without commentary must not display an empty commentary label.
   document.querySelectorAll('.answer-replies').forEach(replies => {
-    const body = replies.cloneNode(true);
-    body.querySelector('.answer-person')?.remove();
-    if (!body.textContent.trim() && !body.querySelector('img, picture, figure, audio, video, iframe, embed, object, table, pre, hr')) {
-      replies.hidden = true;
-    }
+    const author = replies.querySelector('.answer-person');
+    if (!hasContribution(replies, node => node === author)) replies.hidden = true;
   });
   // The wrappers identify original content before preparation. Flatten our own
   // wrappers so a short question and following prose share the same text run.
@@ -833,7 +984,10 @@
       node = figure;
     }
     let caption = node.matches('figure') ? node.querySelector(':scope > figcaption') : null;
-    const longCaption = caption && captionInfo(caption);
+    // Explicit notes can have any number of lines. Keep this figure with
+    // its author in the auto-height media layout, outside the fixed-height cell.
+    if (markedCaptions.has(caption)) return null;
+    const longCaption = caption && needsBodyLayout(caption);
     let cell;
     if (longCaption) {
       node.classList.add('speaker-original-figure');
@@ -881,7 +1035,7 @@
     if (!content || !body || !trail) return;
     const media = [...content.children].find(node => node.matches('.legacy-media') && originalImageOnly(node));
     if (!media) return;
-    const short = body.textContent.trim() && !captionInfo(body) ? body : null;
+    const short = body.textContent.trim() && !needsBodyLayout(body) ? body : null;
     const cell = makeOriginalImageCell(media, short);
     if (!cell) return;
     if (!short && body.childNodes.length) {
@@ -900,7 +1054,7 @@
   document.querySelectorAll('.reblog-entry.is-original > .reblog-body').forEach(body => {
     [...body.children].forEach(node => {
       if (node.matches('.speaker-inband-media,.speaker-original-figure') ||
-          !node.matches('.npf-gallery,.npf_row,figure.tmblr-full') || !originalImageOnly(node)) return;
+          !node.matches('.npf-gallery,.npf_row,figure.tmblr-full,figure.framed-caption') || !originalImageOnly(node)) return;
       makeOriginalImageCell(node, null);
     });
   });
@@ -943,22 +1097,7 @@
       if (element && (node.matches(mediaSelector + ', .reblog-trail') || hasMedia(node))) run = [];
       else run.push(node);
     }
-    const meaningful = run.filter(node => node.nodeType === Node.ELEMENT_NODE || node.textContent.trim());
-    if (meaningful.length !== 1 || meaningful[0].nodeType !== Node.ELEMENT_NODE ||
-        !/^H[1-6]$/.test(meaningful[0].tagName) || meaningful[0].matches('.post-title')) return;
-    const heading = meaningful[0];
-    let caption = figure.querySelector(':scope > figcaption');
-    if (!caption) {
-      caption = document.createElement('figcaption');
-      caption.className = 'audio-caption';
-      figure.prepend(caption);
-    }
-    const title = caption.querySelector('.audio-details > .title');
-    const normalise = value => value.trim().replace(/\s+/g, ' ');
-    if (title && !title.querySelector('a, button, input, select, textarea') &&
-        normalise(heading.textContent) === normalise(title.textContent)) title.hidden = true;
-    heading.classList.add('audio-heading');
-    caption.prepend(heading);
+    moveAudioHeading(figure, run);
   });
   function appendReblogContribution(stream, entry) {
     const author = entry.querySelector(':scope > .reblog-author');
@@ -1003,7 +1142,7 @@
     let stream = null;
     entries.forEach(entry => {
       const body = entry.querySelector(':scope > .reblog-body');
-      if (!body || !captionInfo(body)) { stream = null; return; }
+      if (!body || !needsBodyLayout(body)) { stream = null; return; }
       if (!stream) {
         stream = document.createElement('div');
         stream.className = 'reblog-stream reblog-reading-stream';
@@ -1026,6 +1165,24 @@
       trail.classList.add('reblog-inline-trail');
     }
   });
+  function placeCaptionBelowFrame(frame, caption) {
+    const unit = document.createElement('figure');
+    unit.className = 'framed-caption';
+    frame.before(unit);
+    unit.append(frame, caption);
+  }
+  // Keep ordinary paragraphs in the reading stream and leave in-band
+  // originals with their own caption layout.
+  document.querySelectorAll('figure:is(.captioned-image,.framed-caption) > figcaption').forEach(caption => {
+    const figure = caption.parentElement;
+    if (figure.closest('.npf-audio, .speaker-inband-media, .speaker-original-figure')) return;
+    caption.classList.add('post-caption');
+    // Put a single caption below the frame. In a multi-image gallery each
+    // caption stays in the same cell as its image, in the author's order.
+    if (figure.matches('.npf-gallery > .npf_row:only-child > .npf_col:only-child > figure')) {
+      placeCaptionBelowFrame(figure.closest('.npf-gallery'), caption);
+    }
+  });
   const shortCaptions = [];
   document.querySelectorAll('.post-caption').forEach(caption => {
     if (caption.matches('.reblog-caption')) {
@@ -1037,35 +1194,65 @@
         streams.forEach(prepare);
         entries.forEach(entry => {
           const body = entry.querySelector(':scope > .reblog-body');
-          if (captionInfo(body)) { entry.classList.add('reblog-long'); prepare(body); }
+          if (needsBodyLayout(body)) { entry.classList.add('reblog-long'); prepare(body); }
           else { entry.classList.add('reblog-short'); shortCaptions.push(body); }
         });
       } else if (fallback) {
-        if (captionInfo(fallback)) { caption.classList.add('reblog-legacy-body'); prepare(fallback); }
+        if (needsBodyLayout(fallback)) { caption.classList.add('reblog-legacy-body'); prepare(fallback); }
         else shortCaptions.push(fallback);
       }
-    } else if (captionInfo(caption)) caption.classList.add('is-body');
+    } else if (!markedCaptions.has(caption) && needsBodyLayout(caption)) caption.classList.add('is-body');
     else shortCaptions.push(caption);
   });
   document.querySelectorAll('.post-content, .post-caption.is-body, .site-description, .content-source').forEach(prepare);
   document.querySelectorAll('.post').forEach(post => {
     const content = post.querySelector('.post-content');
-    if (content.children.length === 1 && content.firstElementChild.matches('.media-block') &&
-        content.firstElementChild.querySelector('img, video, audio, iframe') &&
-        !content.firstElementChild.querySelector('.npf-gallery, .npf-audio, figure > audio')) post.classList.add('post-media');
+    if (content.children.length !== 1 || !content.firstElementChild.matches('.media-block')) return;
+    const block = content.firstElementChild;
+    const caption = block.querySelector(':scope > figure.captioned-image > figcaption.post-caption');
+    if (caption) {
+      block.classList.add('image-frame');
+      placeCaptionBelowFrame(block, caption);
+    } else if (block.querySelector('img, video, audio, iframe') &&
+        !block.querySelector('.npf-gallery, .npf-audio, figure > audio')) post.classList.add('post-media');
+  });
+  // A horizontal caption belongs to the visible image or the whole row.
+  // Do not measure player artwork, per-cell captions or vertical commentary.
+  const imageCaptions = [];
+  shortCaptions.forEach(caption => {
+    if (!caption.matches('.post-caption')) return;
+    const surface = caption.previousElementSibling;
+    if (!surface?.matches('.npf-gallery, .image-frame, .post-content')) return;
+    let target;
+    if (surface.matches('.npf-gallery')) target = surface.querySelector('.npf-image-row');
+    else if (surface.matches('.image-frame')) target = surface.querySelector('img');
+    else target = surface.querySelector('.photoset-grid, figure.legacy-media img');
+    if (!target) return;
+    caption.parentElement.classList.add('image-with-caption');
+    imageCaptions.push({ target, caption });
   });
   // Embedded media does not make every surrounding caption paragraph long.
   // Keep the adopted short-caption typography for each plain prose run.
   flows.forEach(({ flow, text }) => {
     if (!flow.closest('.reblog-caption') || flow.classList.contains('read-more-flow') ||
-        captionInfo(text) || text.querySelector('.npf_quote, .npf_chat, .npf_quirky')) return;
+        needsBodyLayout(text) || text.querySelector('.npf_quote, .npf_chat, .npf_quirky')) return;
     flow.classList.add('reblog-short-caption-flow');
     shortCaptions.push(text);
   });
   // A shared policy for reading text and Japanese emphasis: protect complete
   // numeric/Latin/address tokens before selecting short independent digits.
-  function verticalNumberRanges(value, clusters) {
-    const japanese = /^[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}]/u;
+  const segmenter = typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter('ja', { granularity: 'grapheme' }) : null;
+  const canCombine = CSS.supports('text-combine-upright', 'all');
+  // Tumblr strips the shorter Script=... property escapes as theme tags.
+  const japanese = /^[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}]/u;
+  const letterOrNumber = /^[\p{General_Category=Letter}\p{General_Category=Number}]/u;
+
+  // Null means no Japanese context. An empty list still permits emphasis.
+  function verticalNumberRanges(value) {
+    const clusters = [...segmenter.segment(value)];
+    if (!clusters.some(part => japanese.test(part.segment) && letterOrNumber.test(part.segment))) return null;
+    if (!canCombine || !/[0-9]/.test(value)) return [];
     const boundary = grapheme => japanese.test(grapheme) || /^[\uff08\uff09\uff3b\uff3d\uff5b\uff5d]/u.test(grapheme);
     const addresses = [...value.matchAll(/(?:https?:\/\/|www\.)[^\s<>\u300c\u300d\u300e\u300f\uff08\uff09\u3008\u3009\u300a\u300b\u3010\u3011\u3001\u3002\uff0c\uff0e]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]+/g)].map(match => ({ from: match.index, to: match.index + match[0].length }));
     const numbers = [];
@@ -1090,17 +1277,44 @@
     flush(clusters.length);
     return numbers;
   }
+  // Entries and ranges are both in reading order. Advance the cursor once,
+  // including past protected text, but never split a number across markup.
+  function applyNumberRanges(entries, numbers, emphasis = false) {
+    let index = 0;
+    for (const { node, offset, mutable } of entries) {
+      const first = index;
+      while (index < numbers.length && numbers[index].from < offset + node.length) index++;
+      if (!mutable || (!emphasis && index === first)) continue;
+      const wrapper = emphasis ? document.createElement('span') : document.createDocumentFragment();
+      if (emphasis) wrapper.className = 'nagame-japanese-emphasis';
+      let position = 0;
+      for (let i = first; i < index; i++) {
+        const number = numbers[i];
+        const from = number.from - offset, to = number.to - offset;
+        if (from < 0 || to > node.length) continue;
+        wrapper.append(document.createTextNode(node.data.slice(position, from)));
+        const digits = document.createElement('span');
+        const orientation = number.length === 1 ? 'upright' : 'tcy';
+        digits.className = emphasis ? orientation + ' nagame-auto-number' : 'nagame-vertical-number ' + orientation;
+        digits.textContent = node.data.slice(from, to);
+        wrapper.append(digits);
+        position = to;
+      }
+      if (!emphasis && !position) continue;
+      wrapper.append(document.createTextNode(node.data.slice(position)));
+      node.replaceWith(wrapper);
+    }
+  }
   // A single outer i/em is an emphasis unit. Japanese-containing units use
   // marks throughout; wholly European units keep the author's italic styling.
+  // Ignore media embedded in prose, but not a figure enclosing a caption's
+  // own vertical text flow.
+  const embeddedMedia = '.typeset :is(.media-block,.speaker-inband-media,figure:not(.speaker-original-figure),figcaption:not(.speaker-original-long-caption))';
   function prepareJapaneseEmphasis(scope) {
-    if (typeof Intl.Segmenter !== 'function' ||
+    if (!segmenter ||
         !CSS.supports('text-emphasis', 'filled sesame') ||
         !CSS.supports('text-emphasis-position', 'over right')) return;
-    const segmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' });
-    const japanese = /^[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}]/u;
-    // Short Script=... property names are stripped by Tumblr as theme tags.
-    const letterOrNumber = /^[\p{General_Category=Letter}\p{General_Category=Number}]/u;
-    const excluded = 'rt, rp, code, kbd, samp, pre, script, style, template, noscript, svg, math, textarea, button, figure:not(.speaker-original-figure), figcaption:not(.speaker-original-long-caption), .media-block, .speaker-inband-media, .reblog-short-caption-flow, .speaker-original-short-caption, .nagame-japanese-emphasis';
+    const excluded = embeddedMedia + ',rt,rp,code,kbd,samp,pre,script,style,template,noscript,svg,math,textarea,button,.reblog-short-caption-flow,.speaker-original-short-caption,.nagame-japanese-emphasis';
     scope.querySelectorAll('.typeset').forEach(text => {
       const units = [...text.querySelectorAll('em, i')].filter(unit => {
         if (unit.closest(excluded)) return false;
@@ -1121,35 +1335,14 @@
           entries.push({ node, offset: value.length });
           value += node.data;
         }
-        const clusters = [...segmenter.segment(value)];
-        if (!clusters.some(part => japanese.test(part.segment) && letterOrNumber.test(part.segment))) return;
-        const numbers = verticalNumberRanges(value, clusters);
-        entries.forEach(entry => {
-          const node = entry.node;
-          const manual = node.parentElement.closest('.tcy, .upright');
-          if (manual && unit.contains(manual)) {
-            manual.classList.add('nagame-japanese-emphasis');
-            return;
-          }
-          const span = document.createElement('span');
-          span.className = 'nagame-japanese-emphasis';
-          let position = 0;
-          if (CSS.supports('text-combine-upright', 'all')) {
-            numbers.filter(number => number.from >= entry.offset &&
-              number.to <= entry.offset + node.data.length).forEach(number => {
-              const from = number.from - entry.offset;
-              const to = number.to - entry.offset;
-              span.append(document.createTextNode(node.data.slice(position, from)));
-              const digits = document.createElement('span');
-              digits.className = (number.length === 1 ? 'upright' : 'tcy') + ' nagame-auto-number';
-              digits.textContent = node.data.slice(from, to);
-              span.append(digits);
-              position = to;
-            });
-          }
-          span.append(document.createTextNode(node.data.slice(position)));
-          node.replaceWith(span);
-        });
+        const numbers = verticalNumberRanges(value);
+        if (!numbers) return;
+        for (const entry of entries) {
+          const manual = entry.node.parentElement.closest('.tcy, .upright');
+          entry.mutable = !manual || !unit.contains(manual);
+          if (!entry.mutable) manual.classList.add('nagame-japanese-emphasis');
+        }
+        applyNumberRanges(entries, numbers, true);
       });
     });
   }
@@ -1158,7 +1351,7 @@
   // All six Body heading levels introduce the prose after them. The Title field
   // and headings moved into media UI retain their own layout.
   document.querySelectorAll('.post .typeset :is(h1,h2,h3,h4,h5,h6):not(.post-title)').forEach(heading => {
-    if (!heading.closest('.media-block,.speaker-inband-media,figcaption:not(.speaker-original-long-caption)')) {
+    if (!heading.closest(embeddedMedia)) {
       heading.classList.add('npf-body-heading');
     }
   });
@@ -1176,37 +1369,107 @@
       container = first.matches('div,section,article,aside') ? first : null;
     }
   });
+  const flushMarker = '\uFF3B\uFF03\u5929\u4ED8\u304D\uFF3D';
+  const proseExclusions = embeddedMedia + ',blockquote,li,pre,table,code,kbd,samp,button,textarea,[contenteditable],.npf_quote,.npf_chat,.npf_quirky,.source,.content-source,.nagame-small-note,.read-more-flow,.reblog-author,.reblog-stream-author,.answer-person,.answer-question-text,.speaker-person,.speaker-original-short-caption,.reblog-short-caption-flow,.nagame-preserve-paragraphs';
+  function hasDefaultParagraphStyle(paragraph) {
+    const style = getComputedStyle(paragraph);
+    return !paragraph.style.getPropertyValue('text-indent') && Number.parseFloat(style.textIndent) === 0 &&
+      !['center','end','right'].includes(style.textAlign) && style.writingMode !== 'horizontal-tb';
+  }
+  // Tumblr can nest the link and small formatting in either order.
+  // Only follow the leading branch. Never join a split directive or enter code.
+  function flushStart(paragraph, text, allowSmall = false) {
+    if (!text.startsWith(flushMarker)) return null;
+    let first = paragraph.firstChild;
+    let link = null;
+    while (first?.nodeType === Node.ELEMENT_NODE) {
+      if (first.matches('a[href]')) link = first;
+      else if (!allowSmall || first.nodeName !== 'SMALL') return null;
+      first = first.firstChild;
+    }
+    if (first?.nodeType !== Node.TEXT_NODE || !first.data.startsWith(flushMarker)) return null;
+    // A link to just the directive must keep its visible label.
+    if (link && !link.textContent.slice(flushMarker.length).trim()) return null;
+    const rest = text.slice(flushMarker.length);
+    if (!rest || rest.trimStart() !== rest || rest.startsWith(flushMarker)) return null;
+    // A formatting boundary can put the next break inside a different element.
+    if (first.length === flushMarker.length && paragraph.querySelector('br')) {
+      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+      walker.currentNode = first;
+      while (walker.nextNode()) {
+        if (walker.currentNode.nodeName === 'BR') return null;
+        if (walker.currentNode.nodeType === Node.TEXT_NODE && walker.currentNode.data) break;
+      }
+    }
+    return first;
+  }
   // Classify only an explicitly small whole paragraph; never infer a source
-  // from its wording. Original elements, text, breaks and links stay intact.
+  // from its wording. Ignore a plain directive only if the rest is all small.
   function prepareSmallNotes(scope) {
     scope.querySelectorAll('.post-content p, .post-caption p').forEach(paragraph => {
-      if (paragraph.closest('.source, .nagame-small-note, pre, code, kbd, samp, script, style, template, noscript') ||
-          !paragraph.querySelector('small') || !paragraph.textContent.trim() ||
+      if (!paragraph.childElementCount || !paragraph.querySelector('small') ||
+          paragraph.closest('.source, .nagame-small-note, pre, code, kbd, samp, script, style, template, noscript') ||
           paragraph.querySelector('img, picture, audio, video, iframe, embed, object, svg, math, input, button, textarea, select')) return;
+      const text = paragraph.textContent;
+      if (!text.trim()) return;
+      const marker = flushStart(paragraph, text, true);
+      const flush = marker && paragraph.matches('.post .typeset p') &&
+        !paragraph.closest(proseExclusions) && hasDefaultParagraphStyle(paragraph);
       const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
-        if (!walker.currentNode.data.trim()) continue;
-        const small = walker.currentNode.parentElement.closest('small');
+        const node = walker.currentNode;
+        if (!node.data.trim() || (flush && node === marker && node.length === flushMarker.length)) continue;
+        const small = node.parentElement.closest('small');
         if (!small || !paragraph.contains(small)) return;
       }
       paragraph.classList.add('nagame-small-note');
+      if (flush) {
+        marker.deleteData(0, flushMarker.length);
+        paragraph.classList.add('nagame-note-start');
+      }
     });
   }
   prepareSmallNotes(document);
+  function paragraphText(paragraph) {
+    const excluded = 'rt,rp,script,style,template';
+    if (!paragraph.childElementCount || !paragraph.querySelector(excluded)) return paragraph.textContent;
+    const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+    let text = '';
+    while (walker.nextNode()) {
+      if (!walker.currentNode.parentElement.closest(excluded)) text += walker.currentNode.data;
+    }
+    return text;
+  }
   function prepareProseParagraphs(scope) {
-    const excluded = 'blockquote,li,pre,table,code,kbd,samp,button,textarea,[contenteditable],.npf_quote,.npf_chat,.npf_quirky,.source,.content-source,.nagame-small-note,.read-more-flow,.reblog-author,.reblog-stream-author,.answer-person,.answer-question-text,.speaker-person,.speaker-original-short-caption,.reblog-short-caption-flow,.media-block,.speaker-inband-media,figure:not(.speaker-original-figure),figcaption:not(.speaker-original-long-caption),.nagame-preserve-paragraphs';
+    // Read the author's indentation before changing any sibling's style.
+    const prose = [];
     scope.querySelectorAll('.post .typeset p').forEach(paragraph => {
-      if (paragraph.closest(excluded) || paragraph.querySelector('br')) return;
-      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
-      let text = '';
-      while (walker.nextNode()) {
-        if (!walker.currentNode.parentElement.closest('rt,rp,script,style,template')) text += walker.currentNode.data;
+      if (paragraph.closest(proseExclusions) || paragraph.classList.contains('nagame-prose-paragraph')) return;
+      // Tumblr decodes literal tab and newline escapes in inline scripts.
+      if (paragraph.children.length === 1 && paragraph.firstElementChild.tagName === 'BR' &&
+          !/[^\x09\x0a\x0d ]/.test(paragraph.textContent)) {
+        paragraph.classList.add('nagame-blank-line');
+        return;
       }
-      if (!text.trim()) return;
-      const style = getComputedStyle(paragraph);
-      if (paragraph.style.getPropertyValue('text-indent') || Number.parseFloat(style.textIndent) !== 0 ||
-          ['center','end','right'].includes(style.textAlign) || style.writingMode === 'horizontal-tb') return;
+      // Literal input needs no authored class, which Tumblr may discard.
+      if (paragraph.childElementCount && paragraph.querySelector('code') && [...paragraph.childNodes].every(node =>
+          node.nodeType === Node.TEXT_NODE ? !node.textContent.trim() :
+          node.nodeType === Node.ELEMENT_NODE && node.matches('code,br'))) {
+        paragraph.classList.add('nagame-code-panel');
+        return;
+      }
+      const text = paragraphText(paragraph);
+      if (text.trim() && hasDefaultParagraphStyle(paragraph)) prose.push({ paragraph, text });
+    });
+    prose.forEach(({ paragraph, text }) => {
       paragraph.classList.add('nagame-prose-paragraph');
+      // A manual break affects only the next line. Keep normal paragraph spacing
+      // for explicit flush starts as well as automatic and author-supplied indents.
+      const marker = flushStart(paragraph, text);
+      if (marker) {
+        marker.deleteData(0, flushMarker.length);
+        return;
+      }
       // Formatting whitespace is ignored; authored visible spaces stay intact.
       let start = 0;
       while (start < text.length && [9,10,13,32].includes(text.charCodeAt(start))) start++;
@@ -1217,19 +1480,17 @@
   }
   prepareProseParagraphs(document);
   function prepareVerticalNumbers(scope) {
-    if (typeof Intl.Segmenter !== 'function' ||
-        !CSS.supports('text-combine-upright', 'all')) return;
-    const segmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' });
-    const japanese = /^[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}]/u;
-    const letterOrNumber = /^[\p{General_Category=Letter}\p{General_Category=Number}]/u;
+    if (!segmenter || !canCombine) return;
+    const changes = [];
     const blocks = 'p,h1,h2,h3,h4,h5,h6,li,dt,dd,blockquote,div,section,article,aside,footer,figcaption,.chat-line';
-    const excluded = 'rt,rp,code,kbd,samp,pre,script,style,template,noscript,svg,math,button,textarea,table,.tcy,.upright,.nagame-auto-number,.nagame-vertical-number,.read-more-flow,.reblog-author,.reblog-stream-author,.answer-person,.speaker-person,.chat-speaker,.reblog-short-caption-flow,.speaker-original-short-caption,.media-block,.speaker-inband-media,figure:not(.speaker-original-figure),figcaption:not(.speaker-original-long-caption),[lang]:not([lang|="ja"])';
+    const excluded = embeddedMedia + ',rt,rp,code,kbd,samp,pre,script,style,template,noscript,svg,math,button,textarea,table,.tcy,.upright,.nagame-auto-number,.nagame-vertical-number,.read-more-flow,.reblog-author,.reblog-stream-author,.answer-person,.speaker-person,.chat-speaker,.reblog-short-caption-flow,.speaker-original-short-caption,[lang]:not([lang|="ja"])';
     const roots = [...scope.querySelectorAll('.typeset,.site-title')].filter(text => !text.parentElement.closest('.typeset,.site-title'));
     roots.forEach(text => {
       [text, ...text.querySelectorAll(blocks)].forEach(unit => {
         // This pass only changes short ASCII digits; emphasis has its own pass.
-        if (!/[0-9]/.test(unit.textContent) || unit.closest(excluded) ||
-            !getComputedStyle(unit).writingMode.startsWith('vertical')) return;
+        if (!/[0-9]/.test(unit.textContent) || unit.closest(excluded)) return;
+        const unitStyle = getComputedStyle(unit);
+        if (!unitStyle.writingMode.startsWith('vertical')) return;
         const entries = [];
         let value = '';
         const walker = document.createTreeWalker(unit, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
@@ -1244,7 +1505,7 @@
           if (parent.closest(excluded) || parent.closest(blocks) !== unit) {
             value += '\ufffc'; continue;
           }
-          const style = getComputedStyle(parent);
+          const style = parent === unit ? unitStyle : getComputedStyle(parent);
           if (!style.writingMode.startsWith('vertical') || style.textOrientation !== 'mixed') {
             value += '\ufffc'; continue;
           }
@@ -1253,29 +1514,13 @@
           entries.push({ node, offset: value.length, mutable: !parent.closest('i,em') });
           value += node.data;
         }
-        const clusters = [...segmenter.segment(value)];
-        if (!clusters.some(part => japanese.test(part.segment) && letterOrNumber.test(part.segment))) return;
-        const numbers = verticalNumberRanges(value, clusters);
-        entries.forEach(entry => {
-          if (!entry.mutable) return;
-          const selected = numbers.filter(n => n.from >= entry.offset && n.to <= entry.offset + entry.node.data.length);
-          if (!selected.length) return;
-          const fragment = document.createDocumentFragment();
-          let position = 0;
-          selected.forEach(n => {
-            const from = n.from - entry.offset, to = n.to - entry.offset;
-            fragment.append(document.createTextNode(entry.node.data.slice(position, from)));
-            const span = document.createElement('span');
-            span.className = 'nagame-vertical-number ' + (n.length === 1 ? 'upright' : 'tcy');
-            span.textContent = entry.node.data.slice(from, to);
-            fragment.append(span);
-            position = to;
-          });
-          fragment.append(document.createTextNode(entry.node.data.slice(position)));
-          entry.node.replaceWith(fragment);
-        });
+        if (!entries.length || !/[0-9]/.test(value)) return;
+        const numbers = verticalNumberRanges(value);
+        if (numbers?.length) changes.push({ entries, numbers });
       });
     });
+    // Inserting a span can invalidate styles. Finish reading every unit first.
+    changes.forEach(({ entries, numbers }) => applyNumberRanges(entries, numbers));
   }
   prepareVerticalNumbers(document);
   let figureRevision = 0;
@@ -1292,13 +1537,13 @@
     if (part.gallery.querySelector('figcaption, p, blockquote, ul, ol, button, input, select, textarea, audio, video, iframe')) return null;
     const rows = part.rows.map(row => {
       const images = [...row.querySelectorAll('img')];
-      if (!images.length || images.some(image => {
-        const origin = image.closest('[data-big-photo-width][data-big-photo-height]');
-        const w = Number(origin?.dataset.bigPhotoWidth) || Number(image.getAttribute('width')) || image.naturalWidth;
-        const h = Number(origin?.dataset.bigPhotoHeight) || Number(image.getAttribute('height')) || image.naturalHeight;
-        return !(w > 0 && h > 0);
-      })) return null;
-      return { count: images.length, ratio: images.reduce((sum, image) => sum + imageRatio(image), 0) };
+      let ratio = 0;
+      for (const image of images) {
+        const aspect = imageRatio(image, 0);
+        if (!aspect) return null;
+        ratio += aspect;
+      }
+      return images.length ? { count: images.length, ratio } : null;
     });
     if (!rows.length || rows.some(row => !row)) return null;
     // Fixed 24px padding, 1px border and 8px gaps never scale with the images.
@@ -1417,14 +1662,6 @@
   function placePollRows(group) {
     const width = group.container.clientWidth;
     const state = group.pollRows || (group.pollRows = { rows: [] });
-    const isBody = part => part?.kind === 'text' &&
-      !part.flow.classList.contains('read-more-flow') &&
-      part.nodes.some(node => node.textContent.trim());
-    group.parts.forEach((part, i) => {
-      if (part.kind === 'poll') {
-        part.noBodyNeighbours = !isBody(group.parts[i - 1]) && !isBody(group.parts[i + 1]);
-      }
-    });
     const fixed = part => part.kind === 'barrier' || part.kind === 'gallery' ||
       (part.kind === 'poll' && part.noBodyNeighbours);
     group.parts.forEach(part => {
@@ -1611,7 +1848,7 @@
         const previousBands = previous?.kind === 'poll' && !previous.noBodyNeighbours ? previous.sideBands : 1;
         const nextBands = next?.kind === 'poll' && !next.noBodyNeighbours ? next.sideBands : 1;
         const requested = Math.max(previousBands || 1, nextBands || 1);
-        const side = isBody(part) ? sideCandidate(part, requested, natural) : null;
+        const side = hasReadingText(part) ? sideCandidate(part, requested, natural) : null;
         const besidePrevious = row && lastKind === 'poll' && previousBands > 1 && side && side.width <= available;
         const besideNext = nextBands > 1 && side && side.width + 24 + Math.min(550, width) <= available;
         if (side && (besidePrevious || besideNext)) {
@@ -1709,6 +1946,12 @@
     const focusBefore = document.activeElement;
     const keepStreamFocus = focusBefore?.closest('.reblog-stream') || focusBefore?.closest('.post-content')?.querySelector('.poll-post');
     for (const group of figureGroups) {
+      // Both layout paths use the same neighbours, before any nodes move.
+      group.parts.forEach((part, index, parts) => {
+        if (part.kind === 'poll') {
+          part.noBodyNeighbours = !hasReadingText(parts[index - 1]) && !hasReadingText(parts[index + 1]);
+        }
+      });
       if (group.parts.some(part => part.kind === 'poll') &&
           !group.parts.some(part => part.kind === 'gallery' && !part.gallery.querySelector('figcaption'))) {
         placePollRows(group);
@@ -1765,38 +2008,52 @@
   }
   function singleLine(caption) {
     const walker = document.createTreeWalker(caption, NodeFilter.SHOW_TEXT);
-    const tops = [];
+    let top;
     let node;
     while ((node = walker.nextNode())) {
       if (!node.textContent.trim() || node.parentElement.closest('rt, rp, script, style, template, noscript')) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
-      [...range.getClientRects()].filter(rect => rect.width > 0 && rect.height > 0).forEach(rect => {
-        if (!tops.some(top => Math.abs(top - rect.top) < 2)) tops.push(rect.top);
-      });
+      for (const rect of range.getClientRects()) {
+        if (rect.width <= 0 || rect.height <= 0) continue;
+        if (top === undefined) top = rect.top;
+        else if (Math.abs(top - rect.top) >= 2) return false;
+      }
     }
-    return tops.length === 1;
+    return top !== undefined;
   }
-  const descriptions = flows.filter(({ flow }) => flow.closest('.site-description'));
-  function sizeDescriptions() {
+  // An NPF quote post is a text post. Keep an embedded quote in prose,
+  // galleries and reblog trails in its original reading flow.
+  const centeredFlows = flows.filter(({ flow, text, nodes }) => {
+    if (flow.closest('.site-description')) return true;
+    if (!flow.matches('.post-content > .text-flow:only-child')) return false;
+    const quote = text.firstElementChild;
+    if (!quote?.matches('p.npf_quote') || text.children.length > 2 ||
+        nodes.some(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim())) return false;
+    const note = quote.nextElementSibling;
+    if (note && !note.matches('p.nagame-small-note:not(.npf_quote,.npf_chat,.npf_quirky)')) return false;
+    flow.classList.add('standalone-quote');
+    return true;
+  });
+  function sizeCenteredFlows() {
     // Multicolumn intrinsic widths fill the parent. Measure natural vertical runs first.
-    descriptions.forEach(({ text }) => {
+    centeredFlows.forEach(({ text }) => {
       text.style.width = 'max-content';
       text.style.maxWidth = 'none';
       text.style.columnWidth = 'auto';
     });
-    const sizes = descriptions.map(({ flow, text }) => ({
+    const sizes = centeredFlows.map(({ flow, text }) => ({
       natural: text.getBoundingClientRect().width,
       available: flow.clientWidth
     }));
-    descriptions.forEach(({ text }, i) => {
+    centeredFlows.forEach(({ text }, i) => {
       const size = sizes[i];
       text.style.width = Math.min(size.natural, size.available) + 'px';
       text.style.maxWidth = '100%';
       text.style.columnWidth = size.natural > size.available ? 'var(--line-length)' : 'auto';
     });
   }
-  const compactReblogFlows = flows.filter(({ flow, nodes }) => {
+  const compactReblogFlows = flows.filter(({ flow }) => {
     const body = flow.parentElement;
     return body.matches('.reblog-body') && !body.closest('.reblog-caption') &&
       [...body.children].filter(child => !child.hidden).length === 1 &&
@@ -1818,37 +2075,45 @@
       const maximum = Math.max(60, container.clientWidth - 62);
       const rows = [...frame.querySelectorAll('.photoset-row,.npf_row')];
       const groups = rows.length ? rows : [frame];
-      const ratios = groups.map(row => [...row.querySelectorAll('img')].reduce((sum, image) => {
-        const anchor = image.closest('[data-big-photo-width][data-big-photo-height]');
-        const w = Number(anchor?.dataset.bigPhotoWidth) || Number(image.getAttribute('width')) || image.naturalWidth;
-        const h = Number(anchor?.dataset.bigPhotoHeight) || Number(image.getAttribute('height')) || image.naturalHeight;
-        return sum + (w > 0 && h > 0 ? w / h : 1);
-      }, 0));
-      const inverse = ratios.reduce((sum, ratio) => sum + 1 / Math.max(.01, ratio), 0);
-      let width = Math.min(500, maximum);
-      for (let pass=0; pass<3; pass++) {
+      const images = groups.map(row => [...row.querySelectorAll('img')]);
+      const ratios = images.map(row => Math.max(.01, row.reduce((sum, image) => sum + imageRatio(image), 0)));
+      const inverse = ratios.reduce((sum, ratio) => sum + 1 / ratio, 0);
+      const rowGaps = (groups.length - 1) * 8;
+      // A narrower caption may wrap onto another line. Stop as soon as
+      // its width settles, or after the original three fitting passes.
+      const limit = Math.min(500, maximum);
+      let width = limit;
+      const gap = caption ? 8 : 0;
+      function setWidthAndMeasureCaption() {
         cell.style.width = width + 'px';
-        const captionHeight = caption ? caption.getBoundingClientRect().height + 8 : 0;
-        const imageHeight = Math.max(32, line - 50 - captionHeight - Math.max(0,groups.length-1)*8);
-        width = Math.max(60, Math.min(500, maximum, imageHeight / inverse + 50));
+        return caption ? caption.getBoundingClientRect().height : 0;
       }
-      cell.style.width = width + 'px';
-      const captionHeight = caption ? caption.getBoundingClientRect().height + 8 : 0;
-      const innerWidth = Math.max(10,width - 50);
-      const naturalHeight = groups.reduce((sum,row,index) => {
-        const count = row.querySelectorAll('img').length;
-        return sum + Math.max(10,innerWidth - Math.max(0,count-1)*8) / Math.max(.01,ratios[index]);
-      },0) + Math.max(0,groups.length-1)*8 + 50;
-      frame.style.height = Math.max(50, Math.min(line - captionHeight,naturalHeight)) + 'px';
-      groups.forEach((row,index) => {
-        const images = [...row.querySelectorAll('img')];
-        const rowHeight = Math.max(10,(innerWidth - Math.max(0,images.length-1)*8) / Math.max(.01,ratios[index]));
-        images.forEach(image => {
+      let captionHeight = setWidthAndMeasureCaption();
+      for (let pass = 0; pass < 3; pass++) {
+        const imageHeight = Math.max(32, line - 50 - captionHeight - gap - rowGaps);
+        const nextWidth = Math.max(60, Math.min(limit, imageHeight / inverse + 50));
+        if (nextWidth === width) break;
+        width = nextWidth;
+        const nextHeight = setWidthAndMeasureCaption();
+        if (nextHeight === captionHeight) break;
+        captionHeight = nextHeight;
+      }
+      const available = line - captionHeight - gap;
+      const innerWidth = Math.max(10, width - 50);
+      const widths = images.map(row => innerWidth - Math.max(0, row.length - 1) * 8);
+      const naturalHeight = widths.reduce((sum, w, i) => sum + Math.max(10, w) / ratios[i], 0) + rowGaps + 50;
+      frame.style.height = Math.max(50, Math.min(available, naturalHeight)) + 'px';
+      images.forEach((row, index) => {
+        const rowHeight = Math.max(10, widths[index] / ratios[index]);
+        row.forEach(image => {
           image.style.maxHeight = rowHeight + 'px';
-          if (rows.length) { image.style.width='100%'; image.style.height='auto'; }
+          if (rows.length) {
+            image.style.width = '100%';
+            image.style.height = 'auto';
+          }
         });
       });
-      if (caption) caption.style.textAlign = caption.getBoundingClientRect().height <= 23 ? 'center' : 'start';
+      if (caption) caption.style.textAlign = captionHeight <= 23 ? 'center' : 'start';
     });
   }
 
@@ -1860,8 +2125,14 @@
       pending = false;
       sizeOriginalReblogImages();
       placeFigures();
-      sizeDescriptions();
+      sizeCenteredFlows();
       sizeCompactReblogs();
+      const widths = imageCaptions.map(({ target }) => target.getBoundingClientRect().width);
+      imageCaptions.forEach(({ caption }, i) => {
+        const width = widths[i] + 'px';
+        if (widths[i] && caption.style.getPropertyValue('--image-width') !== width)
+          caption.style.setProperty('--image-width', width);
+      });
       // Never resize the column's own inline dimension or measure dormant flows.
       const visibleFlows = flows.filter(part => part.active !== false && part.text.isConnected && !part.flow.hidden);
       const heights = visibleFlows.map(({ text }) => Math.ceil(Math.max(text.getBoundingClientRect().height, text.scrollHeight)) + 2);
@@ -1877,6 +2148,7 @@
     const observer = new ResizeObserver(scheduleLayout);
     flows.forEach(({ text }) => observer.observe(text));
     shortCaptions.forEach(caption => observer.observe(caption));
+    imageCaptions.forEach(({ target }) => observer.observe(target));
   }
   window.addEventListener('resize', scheduleLayout, { passive: true });
   document.addEventListener('load', event => {

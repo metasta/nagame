@@ -91,6 +91,48 @@ def build(source_root: Path, output: Path, font: str = 'Seiji') -> None:
     runtime = load_runtime(source_root)
     fixture_dir = source_root/'tools/fixtures/source-notes'
     cases = json.loads((fixture_dir/'cases.json').read_text(encoding='utf-8'))
+    # The same long copy stays horizontal only with the explicit directive.
+    # The unmarked paragraph after each figure belongs to the vertical body.
+    for length in ('short', 'long'):
+        key = 'caption-' + length
+        photo = next(case for case in cases if case['id'] == key)
+        caption = photo['caption'].replace('id="source-', 'id="npf-source-')
+        cases.append({
+            'id': 'npf-' + key, 'kind': 'text', 'label': '複合投稿の' + photo['label'],
+            'description': '旧形式と同じ図注。画像の次の「庭」は本文のまま縦書きです。',
+            'body': '<div class="npf_row"><figure class="tmblr-full">'
+                    '<img src="{graphic}" width="500" height="240" alt="表示確認用の色面">'
+                    '<span class="tmblr-alt-text-helper">ALT</span>'
+                    '<figcaption>' + caption + '</figcaption></figure></div>'
+                    '<p id="after-' + key + '">庭</p>',
+        })
+        marked = re.sub(r'(<p[^>]*>)', r'\1［＃図注］', caption.replace('npf-source-', 'marked-source-'))
+        cases.append({
+            'id': 'marked-' + key, 'kind': 'text', 'label': '図注の指定と' + photo['label'],
+            'description': '指定のある段落は長文でも横書き。直後の「庭」は縦書きの本文です。',
+            'body': '<div class="npf_row"><div class="npf_col"><figure class="tmblr-full">'
+                    '<img src="{graphic}" width="500" height="240" alt="表示確認用の色面">'
+                    '<span class="tmblr-alt-text-helper">ALT</span></figure></div></div>'
+                    + marked + '<p id="after-marked-' + key + '">庭</p>',
+        })
+    cases.append({
+        'id': 'caption-paragraphs', 'kind': 'text', 'label': '三段落の図注と本文',
+        'description': '同じ三段落を図注と本文に記した例。図注は横書き、本文は縦書きです。',
+        'body': '<div class="npf_row"><figure class="tmblr-full">'
+                '<img src="{graphic}" width="500" height="240" alt="表示確認用の色面"></figure></div>'
+                + ''.join('<p>' + prefix + text + '</p>' for prefix in ('［＃図注］', '') for text in (
+                    '朝の庭では、石の上に白い花が一輪落ちました。',
+                    '昼の庭では、日を浴びた葉の緑が石に映ります。',
+                    '夕暮れの庭では、垣根の影が飛び石の上に伸びます。')),
+    })
+    cases.append({
+        'id': 'caption-boundary', 'kind': 'text', 'label': '通常の段落と図注の境界',
+        'description': '一枚目はリンクの中の指定で図注。二枚目の「庭」とその次の指定は本文です。',
+        'body': '<figure><img src="{graphic}" alt="一枚目"></figure>'
+                '<p><a href="#after-caption-boundary">［＃図注］庭の色</a></p>'
+                '<figure><img src="{graphic}" alt="二枚目"></figure>'
+                '<p id="after-caption-boundary">庭</p><p>［＃図注］庭の色</p>',
+    })
     plain_case = next(case for case in cases if case['id'] == 'plain')
     plain_case['body'] += (
         '<p id="plain-cite-em-latin"><em id="em-cite-latin"><cite id="cite-em-latin">A Record of Gardens</cite></em></p>'
@@ -188,14 +230,16 @@ def build(source_root: Path, output: Path, font: str = 'Seiji') -> None:
         'source_text_and_hrefs_unchanged':True,'preview_has_save_action':False,
         'uses_production_note_processing':True,'baseline_disables_adopted_layer':True,
         'mode_labels':{'current':'採用前','proposed':'採用版'},
-        'caption_width_policy':{'minimum':'18rem','available_width_cap':True,'unframed_only':True,'image_size_unchanged':True,
+        'caption_width_policy':{'minimum':'18rem','available_width_cap':True,'unframed_only':False,'image_size_unchanged':True,
             'probes':{'landscape':['figure-unframed-landscape','image-unframed-landscape','caption-figure'],
                 'portrait':['figure-unframed-portrait','image-unframed-portrait','caption-figure-portrait'],
                 'thin':['figure-unframed-thin','image-unframed-thin','caption-figure-thin','alt-figure-thin'],
                 'framed':['figure-framed','image-framed','caption-figure-framed']}},
         'expected_proposed_note_ids':sorted(['source-short','source-long','source-multiple-one',
             'source-multiple-two','source-multiple-three','normalized-link-one','normalized-link-two',
-            'source-figure','source-figure-portrait','source-figure-thin','source-figure-framed','source-caption-short','source-caption-long','plain-small'])}
+            'source-figure','source-figure-portrait','source-figure-thin','source-figure-framed','source-caption-short','source-caption-long',
+            'npf-source-caption-short','npf-source-caption-long','marked-source-caption-short',
+            'marked-source-caption-long','plain-small'])}
     (output/'cases.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     shutil.copy2(fixture_dir/'README.txt',output/'README.txt')
     shutil.copy2(fixture_dir/'proposal.css',output/'proposal.css')

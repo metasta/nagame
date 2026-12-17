@@ -37,11 +37,11 @@
   saveButton.disabled = false;
   copyButton.addEventListener('click', async () => {
     copyButton.disabled = true;
-    status.textContent = 'コピーしています…';
+    status.textContent = 'コピー中…';
     try {
       if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') throw new Error('unavailable');
       await navigator.clipboard.writeText(text);
-      status.textContent = 'コピーしました。TumblrのHTML編集画面に貼り付けてください。';
+      status.textContent = 'コピーしました。';
     } catch (_) {
       selectSource('コピーできませんでした。選択したHTMLをCommand+CまたはCtrl+Cでコピーしてください。');
     } finally {

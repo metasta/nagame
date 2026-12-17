@@ -78,5 +78,5 @@ def transform(theme:str)->str:
 """+anchor
     if theme.count(anchor)!=1:raise ValueError('layout boundary changed')
     theme=theme.replace(anchor,new,1)
-    theme=theme.replace('      placeFigures();\n      sizeDescriptions();','      placeFigures();\n      sizeDescriptions();\n      sizeCompactReblogs();',1)
+    theme=theme.replace('      placeFigures();\n      sizeCenteredFlows();','      placeFigures();\n      sizeCenteredFlows();\n      sizeCompactReblogs();',1)
     return theme

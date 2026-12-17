@@ -34,7 +34,7 @@ def cases() -> list[dict]:
                 show_title=True, show_description=True, show_avatar=True, avatar_shape='circle', colors={}, custom_css='')
     values = [
         ('system-light', '端末の明朝体', dict(font='System')),
-        ('seiji-light', '青磁', dict(font='Seiji')),
+        ('seiji-light', '青磁明朝', dict(font='Seiji')),
         ('system-gothic-light', '端末のゴシック体', dict(font='SystemGothic')),
         ('seiji-gothic-light', '青磁ゴシック', dict(font='SeijiGothic')),
         ('square-avatar', '四角いプロフィール画像', dict(avatar_shape='square')),
@@ -106,7 +106,7 @@ def guide(all_cases: list[dict], defaults: dict) -> str:
     return ('<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" '
         'content="width=device-width,initial-scale=1"><title>長雨：設定の表示見本</title><style>' + palette + CSS
         + '</style></head><body><main class="settings-guide"><h1>長雨：設定の表示見本</h1>'
-        f'<p>書体・行長・にじみ・配色・ヘッダー表示・CustomCSSを{len(all_cases)}条件で見比べます。'
+        f'<p>フォント・行長・にじみ・配色・ヘッダー表示・CustomCSSを{len(all_cases)}条件で見比べます。'
         '各ページには、同じ既存サンプル7投稿を実テーマで表示します。</p><ol>' + entries
         + '</ol><p>本文、長文、画像と文章、写真、質問への回答、投票、音声を含みます。'
         '自動配色はOS設定に従います。Webフォントは本体の配信元を参照します。</p>'

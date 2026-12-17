@@ -48,7 +48,24 @@ SCRIPT = '''<script>
   control.value = mode;
   const eligible = document.querySelectorAll('.nagame-prose-paragraph').length;
   const existing = document.querySelectorAll('.nagame-prose-paragraph:not(.nagame-prose-indent)').length;
-  status.textContent = '比較候補は' + eligible + '段落。うち' + existing + '段落は入力済みの空白を保ち、字下げを追加しません。';
+  const probes = [...document.querySelectorAll('p[data-expected-indent]')];
+  const failed = probes.filter(p => {
+    const css = getComputedStyle(p);
+    const indent = mode === 'book' && p.dataset.expectedIndent === 'auto' ? parseFloat(css.fontSize) : 0;
+    const note = ['start','end'].includes(p.dataset.expectedIndent);
+    const wrongNote = note && (css.textAlign !== p.dataset.expectedIndent ||
+      getComputedStyle(p.querySelector('small')).fontSize !== css.fontSize ||
+      parseFloat(css.fontSize) >= parseFloat(getComputedStyle(p.parentElement).fontSize));
+    const link = p.querySelector('a');
+    const wrongLink = p.hasAttribute('data-link-label') &&
+      (link?.textContent !== p.dataset.linkLabel || link?.getAttribute('href') !== '#case-indent-policy');
+    return wrongLink || wrongNote || p.classList.contains('nagame-small-note') !== note ||
+      p.textContent !== p.dataset.expectedText || parseFloat(css.textIndent) !== indent ||
+      p.classList.contains('nagame-prose-indent') !== (p.dataset.expectedIndent === 'auto') ||
+      p.querySelectorAll('br').length !== Number(p.dataset.expectedBreaks);
+  });
+  status.textContent = '対象は' + eligible + '段落。うち' + existing + '段落は空白または天付きの指定を優先します。' +
+    (failed.length ? '要確認 ' + failed.map(p => p.id).join(', ') : '字下げの検査 ' + probes.length + '件に合格。');
   document.querySelectorAll('.paragraph-audit nav a[data-font-link]').forEach(link => {
     const url = new URL(link.getAttribute('href'), location.href);
     url.searchParams.set('paragraph', mode);
@@ -85,18 +102,94 @@ def samples(runtime):
     def case(name, label, body, policy='ordinary'):
         records.append({'id':name,'label':label,'policy':policy,'text':runtime.plain(body)})
         return '<section id="case-' + name + '" data-paragraph-case="' + name + '" class="paragraph-preview-scope"><h3 class="paragraph-preview-case-label">' + escape(label) + '</h3>' + body + '</section>'
+    def probe(name, content, expected, indent='auto', attrs=''):
+        spec = (' data-expected-indent="' + indent + '" data-expected-text="' + escape(expected) +
+                '" data-expected-breaks="' + str(content.count('<br>')) + '"')
+        return p(name, content, attrs + spec)
+    def linked(name, content, expected, indent, label):
+        return probe(name, content, expected, indent, ' data-link-label="' + escape(label) + '"')
+    def link(content):
+        return '<a href="#case-indent-policy">' + content + '</a>'
+    marker = '［＃天付き］'
+    word = '春雨'
+    lines = '春雨<br>五月雨'
+    verse = '春雨五月雨'
     body = [
+        case('indent-policy','改行と初行の字下げ',
+             probe('auto',word,word) + probe('break',lines,verse) +
+             probe('flush',marker+word,word,'flush') + probe('flush-break',marker+lines,verse,'flush') +
+             probe('after-flush',word,word) + probe('space-break','　'+lines,'　'+verse,'space') +
+             probe('nbsp-break','&nbsp;'+lines,'\u00a0'+verse,'space') + probe('blank','<br>','','blank'),
+             'indent-independent-of-breaks'),
+        case('flush-inline','指定直後のルビ・リンク・強調',
+             probe('flush-ruby',marker+'｜雨《あめ》','雨あめ','flush') +
+             probe('flush-link',marker+'<a href="#case-indent-policy">春雨</a>',word,'flush') +
+             probe('flush-bold',marker+'<strong>春雨</strong>',word,'flush'),
+             'preserve-inline'),
+        case('small-alignment','小さい文字の段落　下付きと天付き',
+             probe('note-end','<small>春雨</small>',word,'end') +
+             probe('note-start','<small>'+marker+word+'</small>',word,'start') +
+             probe('note-outside',marker+'<small>春雨</small>',word,'start') +
+             probe('note-break','<small>'+marker+lines+'</small>',verse,'start') +
+             probe('note-link','<small>'+marker+'<a href="#case-indent-policy">春雨</a></small>',word,'start') +
+             probe('note-split',marker+'<a href="#case-indent-policy"><small>春</small></a><small>雨</small>',word,'start') +
+             probe('note-adjacent','<small>春雨</small>',word,'end') +
+             probe('note-partial','<small>春</small>雨',word) +
+             probe('note-partial-plain',marker+'<small>春</small>雨',word,'flush'),
+             'small-alignment'),
+        case('linked-flush','リンクの範囲と天付き',
+             linked('link-included',link(marker+word),word,'flush',word) +
+             linked('link-excluded',marker+link(word),word,'flush',word) +
+             linked('link-inside-small','<small>'+link(marker+word)+'</small>',word,'start',word) +
+             linked('small-inside-link',link('<small>'+marker+word+'</small>'),word,'start',word) +
+             linked('link-before-small',link(marker+'<small>'+word+'</small>'),word,'start',word) +
+             linked('link-after-small','<small>'+marker+link(word)+'</small>',word,'start',word) +
+             linked('link-marker-outside',marker+link('<small>'+word+'</small>'),word,'start',word) +
+             linked('link-partial',link(marker+'春')+'雨',word,'flush','春') +
+             linked('link-code',link('<code>'+marker+'</code>春雨'),marker+word,'auto',marker+word) +
+             linked('link-break',link(marker+'<br>'+word),marker+word,'auto',marker+word) +
+             linked('link-repeated',link(marker+marker+word),marker+marker+word,'auto',marker+marker+word) +
+             linked('link-whitespace',link(marker+'　'+word),marker+'　'+word,'auto',marker+'　'+word) +
+             linked('link-split','［＃'+link('天付き］春雨'),marker+word,'auto','天付き］春雨'),
+             'flush-link-scope'),
+        case('small-literal','小さい文字で指定をそのまま表示する例',
+             probe('note-code','<small><code>'+marker+'</code>春雨</small>',marker+word,'end') +
+             linked('note-only-marker-linked',link('<small>'+marker+'</small>')+'<small>春雨</small>',marker+word,'end',marker) +
+             probe('note-space','<small>'+marker+'　春雨</small>',marker+'　'+word,'end') +
+             probe('note-repeat','<small>'+marker+marker+word+'</small>',marker+marker+word,'end') +
+             probe('note-only','<small>'+marker+'</small>',marker,'end') +
+             probe('note-middle','<small>春'+marker+'雨</small>','春'+marker+'雨','end') +
+             probe('note-line','<small>'+marker+'</small><br><small>春雨</small>',marker+word,'end') +
+             probe('note-preserve','<small>'+marker+word+'</small>',marker+word,'end',' class="nagame-preserve-paragraphs"') +
+             probe('note-mixed-marker','<small>'+marker+'春</small>雨',marker+word),
+             'small-literal'),
+        case('marker-literal','指定をそのまま表示する例',
+             ''.join(probe('literal-'+name,text,text) for name,text in [
+                 ('inside',word+marker+word),('only',marker),('repeat',marker+marker+word),
+                 ('after-space',marker+'　'+word),('narrow','[#天付き]'+word),
+                 ('missing','［＃天付き'+word),('other','［天付き］'+word)]) +
+             probe('literal-leading','　'+marker+word,'　'+marker+word,'space') +
+             probe('literal-line',word+'<br>'+marker+word,word+marker+word) +
+             probe('literal-before-break',marker+'<br>'+word,marker+word) +
+             probe('literal-code','<code>'+marker+'</code>'+word,marker+word) +
+             probe('literal-code-panel','<code>'+marker+lines+'</code>',marker+verse,'skip') +
+             probe('literal-link','<a href="#case-indent-policy">'+marker+'</a>'+word,marker+word) +
+             probe('literal-split','［＃<b>天付き</b>］'+word,marker+word) +
+             probe('literal-quote',marker+word,marker+word,'skip',' class="npf_quote"') +
+             probe('literal-optout',marker+word,marker+word,'skip',' class="nagame-preserve-paragraphs"') +
+             probe('literal-style',marker+word,marker+word,'skip',' style="text-indent:0"'),
+             'literal-marker'),
         case('prose','通常の段落', ''.join(p('prose-'+str(i+1), t) for i,t in enumerate(prose))),
         case('author-space','入力済みの全角空白', p('author-space-first','　'+prose[0])+p('author-space-second','　'+prose[1]),'author-space'),
         case('nbsp','入力済みの改行しない空白',p('nbsp-first','&nbsp;'+prose[0])+p('nbsp-second',prose[1]),'author-space'),
         case('inline','先頭がルビ・強調・リンク',p('inline-ruby','<ruby>茶室<rt>ちゃしつ</rt></ruby>（数寄屋）は単なる小家で、それ以外のものをてらうものではない。')+p('inline-em','<em>数寄屋の原義</em>は「好き家」である。')+p('inline-link','<a href="https://www.aozora.gr.jp/cards/000238/card1276.html">数寄屋</a>という語は「空き家」または「数奇家」の意味にもなる。')),
         case('opening','括弧から始まる段落',p('opening-quote','「好き家」である。')+p('opening-paren','（数寄屋）は単なる小家である。'),'opening-brackets'),
-        case('inline-indent','原稿で指定した字下げ',p('inline-indent-two',prose[0],' style="text-indent:2em"')+p('inline-indent-zero',prose[1],' style="text-indent:0"')+p('inline-indent-after',prose[2]),'preserve-inline-style'),
+        case('inline-indent','HTMLの字下げ指定（二字下げ・天付き・指定なし）',p('inline-indent-two',prose[0],' style="text-indent:2em"')+p('inline-indent-zero',prose[1],' style="text-indent:0"')+p('inline-indent-after',prose[2]),'preserve-inline-style'),
         case('computed-indent','CSSで指定した字下げ',p('computed-indent-first',prose[0],' class="paragraph-preview-existing-css-indent"')+p('computed-indent-second',prose[1],' class="paragraph-preview-existing-css-indent"'),'preserve-computed-style'),
         case('alignment','中央・末尾・右揃え',p('align-center','数寄屋の原義は「好き家」である。',' style="text-align:center"')+p('align-end','茶室は単なる小家である。',' style="text-align:end"')+p('align-right','茶室は単なる小家である。',' style="text-align:right"'),'preserve-alignment'),
-        case('poem-br','改行を含む詩',p('poem-br','春高樓の花の宴<br>めぐる盃影さして<br>千代の松が枝わけ出でし<br>むかしの光いまいづこ。'),'preserve-line-breaks'),
+        case('poem-br','改行を含む詩',p('poem-br','春高樓の花の宴<br>めぐる盃影さして<br>千代の松が枝わけ出でし<br>むかしの光いまいづこ。'),'first-line-indent-with-breaks'),
         case('poem-p','詩を段落だけで記した場合',p('poem-p-first','春高樓の花の宴')+p('poem-p-second','めぐる盃影さして'),'ambiguous-without-markup'),
-        case('poem-optout','明示して対象から外した詩',p('poem-optout-first','春高樓の花の宴',' class="nagame-preserve-paragraphs"')+p('poem-optout-second','めぐる盃影さして',' class="nagame-preserve-paragraphs"'),'explicit-optout'),
+        case('poem-optout','旧投稿のクラスが残る場合',p('poem-optout-first','春高樓の花の宴',' class="nagame-preserve-paragraphs"')+p('poem-optout-second','めぐる盃影さして',' class="nagame-preserve-paragraphs"'),'explicit-optout'),
         case('chat','会話のブロック',p('chat-first','詩である、画である。',' class="npf_chat"')+p('chat-second','あるは音楽と彫刻である。',' class="npf_chat"'),'preserve-chat'),
         case('quote','引用のブロック','<blockquote>'+p('quote-first',prose[0])+p('quote-second',prose[1])+'</blockquote>'+p('npf-quote',prose[2],' class="npf_quote"'),'preserve-quotes'),
         case('list-heading','リストと見出しの後','<ul><li>'+p('list-first','茶の諸流')+'</li><li>'+p('list-second','茶室')+'</li></ul><h4>茶室</h4>'+p('heading-after',tea),'list-excluded-prose-included'),
@@ -143,10 +236,11 @@ def controls(runtime,font):
         nav.append('<span aria-current="page">'+label+'</span>' if name==font else '<a data-font-link href="'+filename+'">'+label+'</a>')
     return ('<aside class="paragraph-audit shell"><h1>長雨：段落の字下げと空き</h1>'
         '<label for="paragraph-select">段落の組み方<select id="paragraph-select"><option value="current">採用前の段落書式</option><option value="book" selected>一字下げ・段落間の追加アキなし</option></select></label>'
-        '<nav aria-label="書体の比較">'+''.join(nav)+'</nav><p><output id="paragraph-status" aria-live="polite"></output></p>'
-        '<p>通常の本文だけを一字下げし、候補の段落が続く部分だけ追加の間隔をなくす採用済みの書式です。入力済みの全角空白や字下げ指定、会話・引用・リスト・短い横組み説明は保ちます。</p>'
-        '<p>段落だけで記した詩は本文と自動で区別できません。HTMLでnagame-preserve-paragraphsクラスを付けた範囲は自動調整から外します。括弧の字形や約物詰めは変更しません。</p>'
-        '<p>切替時は同じページを読み直して初回から組み直します。本文の文字列・リンク・ルビは書き換えません。見出しの前後は、両モードとも今回の修正版です。<a href="cases.json">比較条件</a></p></aside>')
+        '<nav aria-label="フォントの比較">'+''.join(nav)+'</nav><p><output id="paragraph-status" aria-live="polite"></output></p>'
+        '<p>段落内の改行は、初行の字下げに影響しません。先頭に全角で「［＃天付き］」と記し、空白なしで本文を続けると、その段落が天付きになります。入力済みの全角空白や字下げ指定、会話・引用・リスト・短い横組み説明は保ちます。</p>'
+        '<p>投稿画面に <code>［＃天付き］春雨</code> と記すと、長雨では「春」が行頭に来ます。HTMLの編集は不要です。</p>'
+        '<p><a href="#case-small-alignment">小さい文字の段落</a>は通常、下付きです。天付きにするには、先頭の指定を含めて段落全体を小さい文字にします。<a href="#case-linked-flush">リンクの範囲と天付き</a>も確認できます。</p>'
+        '<p>HTMLの指定は旧投稿との互換性を確かめるための例です。「ここに詩人」の段落には <code>text-indent:0</code> を指定しました。新規投稿では、独自のクラスやスタイルが保存時に消える場合があります。<a href="cases.json">比較条件</a></p></aside>')
 
 
 def build(source_root,output_dir,selected_font='Seiji'):
@@ -175,9 +269,9 @@ def build(source_root,output_dir,selected_font='Seiji'):
         page=page.replace('<body ','<body data-paragraph-font="'+font+'" ',1)
         (output_dir/filename).write_text(page,encoding='utf-8')
         if font==selected_font:(output_dir/'index.html').write_text(page,encoding='utf-8')
-    manifest={'theme':'nagame-theme.html','default_font':selected_font,'pages':PAGES,'modes':list(MODES),'default_mode':'book','post_ids':[p['PostID'] for p in posts],'cases':sample_cases,'probe_ids':probe_ids,'production_classification_before_initial_layout':True,'production_source_unchanged':False,'mode_switch':'query navigation; initial layout rebuilt','source_characters_unchanged':True,'preview_has_save_action':False,'indent':'1em only on ordinary paragraphs without visible leading author space','gap':'0 only between adjacent eligible p elements','manual_space':'U+3000 or NBSP retained; no extra text indent','ambiguous_poem':'p-only verse cannot be detected from length; explicit optout shown'}
+    manifest={'theme':'nagame-theme.html','default_font':selected_font,'pages':PAGES,'modes':list(MODES),'default_mode':'book','post_ids':[p['PostID'] for p in posts],'cases':sample_cases,'probe_ids':probe_ids,'production_classification_before_initial_layout':True,'production_source_unchanged':False,'mode_switch':'query navigation; initial layout rebuilt','display_notation':['［＃天付き］','｜親文字《よみ》'],'preview_has_save_action':False,'indent':'1em for ordinary prose with or without br, except authored spaces or explicit flush starts','gap':'0 only between adjacent eligible p elements','manual_space':'U+3000 or NBSP retained; no extra text indent','ambiguous_poem':'p-only verse cannot be detected from length; explicit optout shown'}
     (output_dir/'cases.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(f'PASS: four font pages + selected index; {len(sample_cases)} cases; {len(probe_ids)} probes; source text retained')
+    print(f'PASS: four font pages + selected index; {len(sample_cases)} cases; {len(probe_ids)} probes; browser checks in the preview')
     print(output_dir/'index.html')
 
 

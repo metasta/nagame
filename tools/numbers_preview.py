@@ -62,6 +62,7 @@ def samples(m):
  ('url','URLとメールアドレス','資料https://example.com/12と連絡先reader12@example.com。',[]),
  ('url-japanese','日本語を含むURL','資料<a href="https://example.com/資料/第12巻">https://example.com/資料/第12巻</a>。第3章。',['3']),
  ('split','数字の途中にリンク・装飾','第1<a href="https://example.com/2">2</a>巻、第1<b>6</b>巻、第12<a href="https://example.com/34">34</a>巻。',[]),
+ ('after-split','装飾をまたぐ数字に続く巻数','第1<b>2</b>巻、第3巻、<i>第4巻</i>、第<a href="#post-numbers-main">56</a>巻。',['3','56']),
  ('bold','数字全体が太字','第<strong>12</strong>巻を<b>3</b>冊読む。',['12','3']),
  ('italic','採用済みの斜体・傍点処理を保つ','<i>第12巻と3冊</i>、第<i>12</i>巻、<i>Chapter 12</i>。',[]),
  ('emphasis-brackets','強調内でも全角括弧を統一','<i>作品（3）と第12巻</i>',[]),

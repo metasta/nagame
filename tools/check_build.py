@@ -11,6 +11,7 @@ import tempfile
 import unittest
 
 import build_theme
+from preview import MetaSettings, font_stacks
 
 
 TEMPLATE = (
@@ -28,6 +29,32 @@ PARTS = {
 
 
 class CurrentBuild(unittest.TestCase):
+    def test_font_settings_match_the_tag_switch(self):
+        # Saved values, not the translated menu labels, drive both CSS switches.
+        theme = build_theme.render().decode('utf-8')
+        settings = MetaSettings()
+        settings.feed(theme)
+        stacks = font_stacks(settings)
+        self.assertEqual(set(stacks), {'System', 'Seiji', 'SystemGothic', 'SeijiGothic'})
+        self.assertIn('data-reading-font="{select:Font}"', theme)
+        self.assertIn('body[data-reading-font*="Nagame Seiji"]', theme)
+        self.assertIn('body[data-reading-font$="sans-serif"]', theme)
+        for name, stack in stacks.items():
+            with self.subTest(name=name):
+                self.assertEqual(stack.endswith('sans-serif'), name.endswith('Gothic'))
+                self.assertEqual('Nagame Seiji' in stack, name.startswith('Seiji'))
+        self.assertEqual(stacks['Seiji'], "'Nagame Seiji'," + stacks['System'])
+        self.assertEqual(stacks['SeijiGothic'], "'Nagame Seiji Sans'," + stacks['SystemGothic'])
+
+    def test_seiji_and_kyuji_share_the_same_font_rule(self):
+        theme = build_theme.render().decode('utf-8')
+        self.assertIn('{TagsAsClasses}', theme)
+        rule = re.search(r'([^{}]+)\{\s*--font-reading: var\(--font-seiji-family\)', theme)
+        self.assertIsNotNone(rule)
+        selectors = {s.strip() for s in rule[1].split(',')}
+        self.assertTrue({'.kyuji', '.seiji'} <= selectors)
+        self.assertNotIn('.shinji', selectors)
+
     def test_distributed_html_is_current(self):
         generated = build_theme.render()
         self.assertEqual(build_theme.OUTPUT.read_bytes(), generated)

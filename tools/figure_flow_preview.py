@@ -123,7 +123,7 @@ def build(output: Path, fixtures: Path) -> None:
         modified = modified.replace(needle, PREPARE_INSET + needle)
         # The comparison is static, so a width breakpoint rebuilds the original
         # flow from its source. No duplicate DOM and no permanent resize loop.
-        modified = modified.replace("      sizeDescriptions();", "      document.querySelectorAll('.figure-inset').forEach(inset => prototypeSizeInset(inset, inset.closest('.post-content')));\n      sizeDescriptions();")
+        modified = modified.replace("      sizeCenteredFlows();", "      document.querySelectorAll('.figure-inset').forEach(inset => prototypeSizeInset(inset, inset.closest('.post-content')));\n      sizeCenteredFlows();")
         document = preview.render(preview.parse(modified), context)
         document = document.replace("<body", f'<body data-figure-mode="{mode}"', 1)
         document = document.replace("</head>", '<style id="tumblr-npf-defaults">' + preview.NPF_DEFAULT_CSS + '</style><style id="figure-prototype">' + css + '</style></head>')

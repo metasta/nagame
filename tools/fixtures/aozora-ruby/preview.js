@@ -19,6 +19,15 @@
       const converted = rubyCount - (test.existing_ruby || 0);
       const failures = [];
       if (converted !== test.converted) failures.push('converted-count');
+      if (test.code) {
+        const spans = [...scope.querySelectorAll('code')].map(node => node.textContent);
+        if (JSON.stringify(spans) !== JSON.stringify(test.code)) failures.push('literal-code');
+        if (scope.querySelector('code :is(ruby,.tcy,.nagame-auto-number)')) failures.push('typeset-in-code');
+      }
+      if (test.panels) {
+        const panels = [...scope.querySelectorAll('p.nagame-code-panel')].map(p => p.innerText.split('\n'));
+        if (JSON.stringify(panels) !== JSON.stringify(test.panels)) failures.push('code-panel-lines');
+      }
       if (test.unchanged && snapshot.text !== scope.textContent) failures.push('invalid-source-changed');
       if (links.some(([node, href]) => !scope.contains(node) || node.getAttribute('href') !== href)) failures.push('link-identity');
       if (protectedNodes.some(([node, html]) => !scope.contains(node) || node.innerHTML !== html)) failures.push('protected-identity');

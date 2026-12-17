@@ -29,9 +29,9 @@ VARIABLE = re.compile(
 
 
 FONT_LABELS = {
-    "System": "明朝体：端末の書体",
+    "System": "明朝体：端末のフォント",
     "Seiji": "明朝体：青磁",
-    "SystemGothic": "ゴシック体：端末の書体",
+    "SystemGothic": "ゴシック体：端末のフォント",
     "SeijiGothic": "ゴシック体：青磁",
 }
 FONT_NAMES = {label: name for name, label in FONT_LABELS.items()}
@@ -331,12 +331,12 @@ def preview_controls(document: str, stacks: dict[str, str], font: str, ink_bleed
 #nagame-preview-tools nav a[aria-current] { font-weight: 700; }
 #preview-font-status { display: block; margin-top: .75rem; padding-top: .5rem; border-top: 1px solid var(--rule); white-space: pre-line; overflow-wrap: anywhere; font-size: 11px; }
 body[data-preview-ink-bleed="off"] .site-title, body[data-preview-ink-bleed="off"] .typeset { text-shadow: none !important; }
-body[data-preview-ink-bleed="on"] .site-title, body[data-preview-ink-bleed="on"] .typeset { text-shadow: 0 0 .06em currentColor !important; }
+body[data-preview-ink-bleed="on"] .site-title, body[data-preview-ink-bleed="on"] .typeset { text-shadow: var(--ink-bleed-shadow) !important; }
 @media print { #nagame-preview-tools { display: none; } }
 </style>
 <details id="nagame-preview-tools">
   <summary>表示確認</summary>
-  <label for="preview-font-select">本文書体
+  <label for="preview-font-select">本文のフォント
     <select id="preview-font-select">__FONT_OPTIONS__</select>
   </label>
   <label for="preview-ink-bleed"><input id="preview-ink-bleed" type="checkbox"> 文字のにじみ</label>
@@ -413,8 +413,8 @@ def fixtures() -> list[dict]:
         '<p>雨の音が、夜の部屋を静かに満たしている。窓を少し開けると、庭の土の匂いがした。</p>'
         '<p><ruby>長雨<rt>ながめ</rt></ruby>の朝には、いつもよりゆっくり本を読む。'
         '第<span class="tcy">12</span>号の余白に、小さな記録を残した。</p>'
-        '<p><span class="kyuji">旧字の指定：国・学・体</span>。'
-        '<span class="shinji">新字の指定：国・学・体</span>。文字列そのものは書き換えない。</p>'
+        '<p><span class="kyuji">青磁の例　国・学・体</span>。'
+        '<span class="shinji">端末のフォントの例　国・学・体</span>。入力した文字は同じです。</p>'
     )
     long = "".join(paragraph(text) for text in [
         "棚から取り出した本には、薄い紙の栞が挟まっていた。いつ読みかけたのか、もう思い出せない。栞の位置から数行戻ると、その日の明るさが少しずつ記憶に戻ってきた。",
@@ -575,6 +575,13 @@ def fixtures() -> list[dict]:
         )
 
     specs.extend([
+        ("text", "", {"Body": Raw(
+            '<p class="npf_quote">雨の音が遠くなる。</p>'
+            '<p><small>作者名　</small><a href="#quote-source"><small>作品名</small></a><small>より</small></p>'
+        ), "_blocks": {"npf": True}, "_fixture_case": "npf-quote-source"}),
+        ("text", "", {"Body": Raw(
+            '<p class="npf_quote">雨の音が遠くなる。</p><p>引用の次に本文が続きます。</p>'
+        ), "_blocks": {"npf": True}, "_fixture_case": "npf-quote-prose"}),
         ("text", "", {"Body": Raw(poll), "_blocks": {"npf": True}, "_fixture_case": "npf-poll"}),
         ("text", "", {"Body": Raw(native_link(True) + '<p>カードのあとにも縦書きの文章が続く。</p>'),
                         "_blocks": {"npf": True}, "_fixture_case": "npf-link-poster"}),

@@ -1,0 +1,20 @@
+.post .poll-band {
+  display: flex; flex-direction: row-reverse; align-items: flex-start;
+  width: 100%; min-width: 0; margin: 0 0 40px; padding: 0;
+  writing-mode: horizontal-tb; direction: ltr;
+}
+.post .poll-band > .poll-band-cell {
+  flex: none; min-width: 0; max-width: 100%; margin-top: 0; margin-bottom: 0;
+}
+.post .poll-band > .text-flow { overflow: visible; }
+.post .poll-band > .text-flow:not(.heading-flow):not(.read-more-flow) > .typeset {
+  width: 100%; height: var(--line-length);
+  column-width: var(--line-length); column-gap: var(--column-gap);
+}
+.post .poll-band > .media-block { overflow: visible; text-align: start; }
+.post .poll-band .poll-post.poll-figure {
+  width: 100%; height: auto; min-height: var(--line-length);
+}
+.post .poll-last-part { margin-bottom: 0; }
+.post .poll-prefix-band { position: relative; display: block; }
+.post .poll-prefix-band > .poll-prefix-flow { position: relative; margin-right: 0; }

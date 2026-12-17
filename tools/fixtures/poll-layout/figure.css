@@ -1,0 +1,22 @@
+/* Match the common media frame; keep a comfortable measure for UI text. */
+.post .media-block > .poll-post {
+  display: grid; place-items: center; width: 100%; min-width: 0;
+  min-height: var(--line-length); padding: 1.5rem;
+  border: 1px solid #888; border-radius: 3px;
+  writing-mode: horizontal-tb; font: 1rem/1.7 var(--font-ui);
+}
+.poll-figure-panel { width: min(100%, 31.25rem); min-width: 0; }
+.post .poll-figure-unit > .media-block { margin-bottom: 0; }
+.post .poll-figure-unit > .poll-description:not(.is-body) {
+  text-align: start;
+}
+.post .poll-figure-unit > .poll-description.is-centered { text-align: center; }
+.poll-figure-unit + :not(.post-caption) { margin-top: 2.5rem; }
+.post .media-block .poll-post :is(.poll-question, .poll-row, .poll-open) {
+  white-space: normal; overflow-wrap: anywhere;
+}
+.post .media-block .poll-post .poll-open {
+  display: block; width: fit-content; max-width: 100%; margin-top: 1rem;
+  font: .8125rem/1.7 var(--font-ui); text-decoration-line: underline;
+  text-underline-position: auto; text-underline-offset: .15em;
+}

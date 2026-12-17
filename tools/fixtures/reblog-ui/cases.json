@@ -1,0 +1,705 @@
+[
+  {
+    "id": "index",
+    "label": "標準・2人",
+    "description": "二人分の履歴を、既存の『草枕』『茶の本』の引用と出典で組んだ見本です。投稿者名は表示確認用です。",
+    "post_type": "text",
+    "Title": "リブログの表示見本",
+    "Body": "",
+    "Caption": "",
+    "_blocks": {
+      "notreblog": false,
+      "rebloggedfrom": true
+    },
+    "_reblogs": [
+      {
+        "Username": "source_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-1",
+        "Body": "<p class=\"npf_quote\">越す事のならぬ世が住みにくければ、住みにくい所をどれほどか、寛容て、束の間の命を、束の間でも住みよくせねばならぬ。ここに詩人という天職が出来て、ここに画家という使命が降る。あらゆる芸術の士は人の世を長閑にし、人の心を豊かにするが故に尊とい。</p>\n<p>夏目漱石『草枕』第一章より。底本：『夏目漱石全集3』ちくま文庫、筑摩書房（1987年）。入力：柴田卓治、校正：伊藤時也。<a href=\"https://www.aozora.gr.jp/cards/000148/card776.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000148/files/776_14941.html\">本文</a>。ルビ省略。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": true
+        }
+      },
+      {
+        "Username": "reader_one_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-2",
+        "Body": "<blockquote class=\"npf_indented\"><p>それは詩趣を宿すための仮りの住み家であるからには「好き家」である。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": false
+        }
+      }
+    ],
+    "expected": {
+      "preserve_original_nodes": true,
+      "preserve_body_text_and_links": true,
+      "no_cross_author_flow_merge": true,
+      "no_empty_text_flows": true,
+      "max_typeset_nesting": 1,
+      "native_entry_usernames": [
+        "source_test",
+        "reader_one_test"
+      ],
+      "native_entry_count": 2,
+      "legacy_post_title": true
+    }
+  },
+  {
+    "id": "flat-three",
+    "label": "標準・3人",
+    "description": "元投稿、途中の追記、最後の追記を3区画で表示する合成例。追記本文にも既存引用を再掲しています。",
+    "post_type": "text",
+    "Title": "",
+    "Body": "",
+    "Caption": "",
+    "_blocks": {
+      "notreblog": false,
+      "rebloggedfrom": true
+    },
+    "_reblogs": [
+      {
+        "Username": "source_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-1",
+        "Body": "<p class=\"npf_quote\">越す事のならぬ世が住みにくければ、住みにくい所をどれほどか、寛容て、束の間の命を、束の間でも住みよくせねばならぬ。ここに詩人という天職が出来て、ここに画家という使命が降る。あらゆる芸術の士は人の世を長閑にし、人の心を豊かにするが故に尊とい。</p>\n<p>夏目漱石『草枕』第一章より。底本：『夏目漱石全集3』ちくま文庫、筑摩書房（1987年）。入力：柴田卓治、校正：伊藤時也。<a href=\"https://www.aozora.gr.jp/cards/000148/card776.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000148/files/776_14941.html\">本文</a>。ルビ省略。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": true
+        }
+      },
+      {
+        "Username": "reader_one_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-2",
+        "Body": "<blockquote class=\"npf_indented\"><p>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。後になっていろいろな宗匠が茶室に対するそれぞれの考えに従っていろいろな漢字を置き換えた、そして数寄屋という語は「空き家」または「数奇家」の意味にもなる。それは詩趣を宿すための仮りの住み家であるからには「好き家」である。さしあたって、ある美的必要を満たすためにおく物のほかは、いっさいの装飾を欠くからには「空き家」である。それは「不完全崇拝」にささげられ、故意に何かを仕上げずにおいて、想像の働きにこれを完成させるからには「数奇家」である。茶道の理想は十六世紀以来わが建築術に非常な影響を及ぼしたので、今日、日本の普通の家屋の内部はその装飾の配合が極端に簡素なため、外国人にはほとんど没趣味なものに見える。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": false
+        }
+      },
+      {
+        "Username": "reader_two_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-3",
+        "Body": "<blockquote class=\"npf_indented\"><p>それは詩趣を宿すための仮りの住み家であるからには「好き家」である。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": false
+        }
+      }
+    ],
+    "expected": {
+      "preserve_original_nodes": true,
+      "preserve_body_text_and_links": true,
+      "no_cross_author_flow_merge": true,
+      "no_empty_text_flows": true,
+      "max_typeset_nesting": 1,
+      "native_entry_usernames": [
+        "source_test",
+        "reader_one_test",
+        "reader_two_test"
+      ],
+      "native_entry_count": 3
+    }
+  },
+  {
+    "id": "deactivated",
+    "label": "退会済みの投稿者",
+    "description": "退会した投稿者の名前と本文を残し、名前をリンクにしない見本です。",
+    "post_type": "text",
+    "Title": "",
+    "Body": "",
+    "Caption": "",
+    "_blocks": {
+      "notreblog": false,
+      "rebloggedfrom": true
+    },
+    "_reblogs": [
+      {
+        "Username": "source_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-1",
+        "Body": "<p class=\"npf_quote\">越す事のならぬ世が住みにくければ、住みにくい所をどれほどか、寛容て、束の間の命を、束の間でも住みよくせねばならぬ。ここに詩人という天職が出来て、ここに画家という使命が降る。あらゆる芸術の士は人の世を長閑にし、人の心を豊かにするが故に尊とい。</p>\n<p>夏目漱石『草枕』第一章より。底本：『夏目漱石全集3』ちくま文庫、筑摩書房（1987年）。入力：柴田卓治、校正：伊藤時也。<a href=\"https://www.aozora.gr.jp/cards/000148/card776.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000148/files/776_14941.html\">本文</a>。ルビ省略。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": true
+        }
+      },
+      {
+        "Username": "deleted_reader_test-deactivated",
+        "Permalink": "",
+        "Body": "<blockquote class=\"npf_indented\"><p>それは詩趣を宿すための仮りの住み家であるからには「好き家」である。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>",
+        "_blocks": {
+          "isactive": false,
+          "isdeactivated": true,
+          "haspermalink": false,
+          "isoriginalentry": false
+        }
+      }
+    ],
+    "expected": {
+      "preserve_original_nodes": true,
+      "preserve_body_text_and_links": true,
+      "no_cross_author_flow_merge": true,
+      "no_empty_text_flows": true,
+      "max_typeset_nesting": 1,
+      "native_entry_usernames": [
+        "source_test",
+        "deleted_reader_test-deactivated"
+      ],
+      "native_entry_count": 2,
+      "unlinked_usernames": [
+        "deleted_reader_test-deactivated"
+      ]
+    }
+  },
+  {
+    "id": "short-commentary",
+    "label": "短い追記",
+    "description": "短い文章だけの追記は、縦組みの行長を必要な長さに抑えます。本文は既存の『茶の本』の抜粋です。",
+    "post_type": "text",
+    "Title": "",
+    "Body": "",
+    "Caption": "",
+    "_blocks": {
+      "notreblog": false,
+      "rebloggedfrom": true
+    },
+    "_reblogs": [
+      {
+        "Username": "source_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-1",
+        "Body": "<p>数寄屋の原義は「好き家」である。</p><p><a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">岡倉天心『茶の本』</a>より。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": true
+        }
+      },
+      {
+        "Username": "reader_one_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-2",
+        "Body": "<p>それは詩趣を宿すための仮りの住み家であるからには「好き家」である。</p><p><a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">岡倉天心『茶の本』</a>より。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": false
+        }
+      }
+    ],
+    "expected": {
+      "preserve_original_nodes": true,
+      "preserve_body_text_and_links": true,
+      "no_cross_author_flow_merge": true,
+      "no_empty_text_flows": true,
+      "max_typeset_nesting": 1,
+      "native_entry_usernames": [
+        "source_test",
+        "reader_one_test"
+      ],
+      "native_entry_count": 2,
+      "legacy_post_title": false
+    }
+  },
+  {
+    "id": "no-permalink",
+    "label": "元記事のリンクがない場合",
+    "description": "投稿者名と文章を残し、元記事へのリンクが渡されない場合は名前をリンクにしません。",
+    "post_type": "text",
+    "Title": "",
+    "Body": "",
+    "Caption": "",
+    "_blocks": {
+      "notreblog": false,
+      "rebloggedfrom": true
+    },
+    "_reblogs": [
+      {
+        "Username": "source_test",
+        "Permalink": "",
+        "Body": "<p>数寄屋の原義は「好き家」である。</p><p><a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">岡倉天心『茶の本』</a>より。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": false,
+          "isoriginalentry": true
+        }
+      },
+      {
+        "Username": "reader_one_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-2",
+        "Body": "<p>それは詩趣を宿すための仮りの住み家であるからには「好き家」である。</p><p><a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">岡倉天心『茶の本』</a>より。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": false
+        }
+      }
+    ],
+    "expected": {
+      "preserve_original_nodes": true,
+      "preserve_body_text_and_links": true,
+      "no_cross_author_flow_merge": true,
+      "no_empty_text_flows": true,
+      "max_typeset_nesting": 1,
+      "native_entry_usernames": [
+        "source_test",
+        "reader_one_test"
+      ],
+      "native_entry_count": 2,
+      "legacy_post_title": false
+    }
+  },
+  {
+    "id": "long-username",
+    "label": "長い投稿者名",
+    "description": "2人目のASCII試験名だけを反復した長名に置き換えます。名前の折返しと本文幅を確認します。",
+    "post_type": "text",
+    "Title": "",
+    "Body": "",
+    "Caption": "",
+    "_blocks": {
+      "notreblog": false,
+      "rebloggedfrom": true
+    },
+    "_reblogs": [
+      {
+        "Username": "source_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-1",
+        "Body": "<p class=\"npf_quote\">越す事のならぬ世が住みにくければ、住みにくい所をどれほどか、寛容て、束の間の命を、束の間でも住みよくせねばならぬ。ここに詩人という天職が出来て、ここに画家という使命が降る。あらゆる芸術の士は人の世を長閑にし、人の心を豊かにするが故に尊とい。</p>\n<p>夏目漱石『草枕』第一章より。底本：『夏目漱石全集3』ちくま文庫、筑摩書房（1987年）。入力：柴田卓治、校正：伊藤時也。<a href=\"https://www.aozora.gr.jp/cards/000148/card776.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000148/files/776_14941.html\">本文</a>。ルビ省略。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": true
+        }
+      },
+      {
+        "Username": "very_long_test_very_long_test_very_long_test_very_long_test_very_long_test_very_long_test_very_long_test_very_long_test_very_long_test_very_long_test_reader",
+        "Permalink": "https://example.com/posts/reblog-fixture-2",
+        "Body": "<blockquote class=\"npf_indented\"><p>それは詩趣を宿すための仮りの住み家であるからには「好き家」である。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": false
+        }
+      }
+    ],
+    "expected": {
+      "preserve_original_nodes": true,
+      "preserve_body_text_and_links": true,
+      "no_cross_author_flow_merge": true,
+      "no_empty_text_flows": true,
+      "max_typeset_nesting": 1,
+      "native_entry_usernames": [
+        "source_test",
+        "very_long_test_very_long_test_very_long_test_very_long_test_very_long_test_very_long_test_very_long_test_very_long_test_very_long_test_very_long_test_reader"
+      ],
+      "native_entry_count": 2,
+      "long_username_repeated": true
+    }
+  },
+  {
+    "id": "added-gallery",
+    "label": "追記中のNPF画像行",
+    "description": "2人目の本文に縦長・横長2枚の同一NPF行を置きます。画像配列、ALT、前後の文章と出典は既存見本のままです。",
+    "post_type": "text",
+    "Title": "",
+    "Body": "",
+    "Caption": "",
+    "_blocks": {
+      "notreblog": false,
+      "rebloggedfrom": true
+    },
+    "_reblogs": [
+      {
+        "Username": "source_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-1",
+        "Body": "<p class=\"npf_quote\">越す事のならぬ世が住みにくければ、住みにくい所をどれほどか、寛容て、束の間の命を、束の間でも住みよくせねばならぬ。ここに詩人という天職が出来て、ここに画家という使命が降る。あらゆる芸術の士は人の世を長閑にし、人の心を豊かにするが故に尊とい。</p>\n<p>夏目漱石『草枕』第一章より。底本：『夏目漱石全集3』ちくま文庫、筑摩書房（1987年）。入力：柴田卓治、校正：伊藤時也。<a href=\"https://www.aozora.gr.jp/cards/000148/card776.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000148/files/776_14941.html\">本文</a>。ルビ省略。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": true
+        }
+      },
+      {
+        "Username": "gallery_reader_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-2",
+        "Body": "<p>越す事のならぬ世が住みにくければ、住みにくい所をどれほどか、寛容て、束の間の命を、束の間でも住みよくせねばならぬ。ここに詩人という天職が出来て、ここに画家という使命が降る。あらゆる芸術の士は人の世を長閑にし、人の心を豊かにするが故に尊とい。</p>\n<div class=\"npf_row\">\n<div class=\"npf_col\"><figure class=\"tmblr-full\"><a class=\"post_media_photo_anchor\" data-big-photo=\"assets/hiroshige-jp263.jpg\" data-big-photo-width=\"700\" data-big-photo-height=\"1932\"><img class=\"post_media_photo image\" src=\"assets/hiroshige-jp263.jpg\" alt=\"参考図版：歌川広重 Hibiscus Mutabilis and Long-Tailed Bird\"></a><span class=\"tmblr-alt-text-helper\">ALT</span></figure></div>\n<div class=\"npf_col\"><figure class=\"tmblr-full\"><a class=\"post_media_photo_anchor\" data-big-photo=\"assets/hiroshige-jp1293.jpg\" data-big-photo-width=\"3325\" data-big-photo-height=\"2302\"><img class=\"post_media_photo image\" src=\"assets/hiroshige-jp1293.jpg\" alt=\"参考図版：歌川広重 Hibiscus Mutabilis and Jay\"></a><span class=\"tmblr-alt-text-helper\">ALT</span></figure></div>\n</div>\n<p data-order=\"credit-1\">参考図版：歌川広重《Hibiscus Mutabilis and Long-Tailed Bird》（1842年頃）。The Metropolitan Museum of Art、JP263、Purchase, Joseph Pulitzer Bequest, 1918。<a href=\"https://commons.wikimedia.org/wiki/File:MET_DP121517.jpg\">Wikimedia Commons</a>／<a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0</a>。</p>\n<p data-order=\"credit-2\">参考図版：歌川広重《Hibiscus Mutabilis and Jay》（1840年頃）。The Metropolitan Museum of Art、JP1293、Rogers Fund, 1922。<a href=\"https://commons.wikimedia.org/wiki/File:Hibiscus_Mutabilis_and_Jay_-_MET_JP1293.jpg\">Wikimedia Commons</a>／<a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0</a>。</p>\n<ul><li>茶の諸流</li><li>茶室</li><li>芸術鑑賞</li><li>花</li></ul>\n<p>岡倉覚三著・村岡博訳『茶の本』の章題より。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。</p>\n<p>住みにくき世から、住みにくき煩いを引き抜いて、ありがたい世界をまのあたりに写すのが詩である、画である。あるは音楽と彫刻である。こまかに云えば写さないでもよい。ただまのあたりに見れば、そこに詩も生き、歌も湧く。</p>\n<p>夏目漱石『草枕』第一章より。底本：『夏目漱石全集3』ちくま文庫、筑摩書房（1987年）。入力：柴田卓治、校正：伊藤時也。<a href=\"https://www.aozora.gr.jp/cards/000148/card776.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000148/files/776_14941.html\">本文</a>。ルビ省略。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": false
+        }
+      }
+    ],
+    "expected": {
+      "preserve_original_nodes": true,
+      "preserve_body_text_and_links": true,
+      "no_cross_author_flow_merge": true,
+      "no_empty_text_flows": true,
+      "max_typeset_nesting": 1,
+      "native_entry_usernames": [
+        "source_test",
+        "gallery_reader_test"
+      ],
+      "native_entry_count": 2,
+      "image_count": 2,
+      "image_sequence": [
+        "hiroshige-jp263.jpg",
+        "hiroshige-jp1293.jpg"
+      ],
+      "npf_row_counts": [
+        2
+      ],
+      "fixed_figure_padding_and_gap": true
+    }
+  },
+  {
+    "id": "added-figure-caption",
+    "label": "追記中の説明付き図版",
+    "description": "2人目に既存の単独figureとfigcaptionを含めます。回答専用の画像処理が通常のリブログにも効くとは仮定しません。図の前後の本文と説明を保持する確認です。",
+    "post_type": "text",
+    "Title": "",
+    "Body": "",
+    "Caption": "",
+    "_blocks": {
+      "notreblog": false,
+      "rebloggedfrom": true
+    },
+    "_reblogs": [
+      {
+        "Username": "source_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-1",
+        "Body": "<p class=\"npf_quote\">越す事のならぬ世が住みにくければ、住みにくい所をどれほどか、寛容て、束の間の命を、束の間でも住みよくせねばならぬ。ここに詩人という天職が出来て、ここに画家という使命が降る。あらゆる芸術の士は人の世を長閑にし、人の心を豊かにするが故に尊とい。</p>\n<p>夏目漱石『草枕』第一章より。底本：『夏目漱石全集3』ちくま文庫、筑摩書房（1987年）。入力：柴田卓治、校正：伊藤時也。<a href=\"https://www.aozora.gr.jp/cards/000148/card776.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000148/files/776_14941.html\">本文</a>。ルビ省略。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": true
+        }
+      },
+      {
+        "Username": "figure_reader_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-2",
+        "Body": "<blockquote class=\"npf_indented\"><p>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</p></blockquote>\n<figure class=\"tmblr-full\"><img src=\"assets/hiroshige-jp263.jpg\" width=\"700\" height=\"1932\" alt=\"参考図版：歌川広重 Hibiscus Mutabilis and Long-Tailed Bird\"><figcaption>参考図版：歌川広重《Hibiscus Mutabilis and Long-Tailed Bird》（1842年頃）。The Metropolitan Museum of Art、JP263、Purchase, Joseph Pulitzer Bequest, 1918。<a href=\"https://commons.wikimedia.org/wiki/File:MET_DP121517.jpg\">Wikimedia Commons</a>／<a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0</a>。</figcaption></figure>\n<blockquote class=\"npf_indented\"><p>後になっていろいろな宗匠が茶室に対するそれぞれの考えに従っていろいろな漢字を置き換えた、そして数寄屋という語は「空き家」または「数奇家」の意味にもなる。それは詩趣を宿すための仮りの住み家であるからには「好き家」である。さしあたって、ある美的必要を満たすためにおく物のほかは、いっさいの装飾を欠くからには「空き家」である。それは「不完全崇拝」にささげられ、故意に何かを仕上げずにおいて、想像の働きにこれを完成させるからには「数奇家」である。茶道の理想は十六世紀以来わが建築術に非常な影響を及ぼしたので、今日、日本の普通の家屋の内部はその装飾の配合が極端に簡素なため、外国人にはほとんど没趣味なものに見える。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": false
+        }
+      }
+    ],
+    "expected": {
+      "preserve_original_nodes": true,
+      "preserve_body_text_and_links": true,
+      "no_cross_author_flow_merge": true,
+      "no_empty_text_flows": true,
+      "max_typeset_nesting": 1,
+      "native_entry_usernames": [
+        "source_test",
+        "figure_reader_test"
+      ],
+      "native_entry_count": 2,
+      "image_count": 1,
+      "image_sequence": [
+        "hiroshige-jp263.jpg"
+      ],
+      "figcaption_count": 1,
+      "figcaption_independent": true
+    }
+  },
+  {
+    "id": "media-trail",
+    "label": "画像投稿の原文と長い追記",
+    "description": "画像の短い題名と、別の人の長い追記を分けます。公開リブログの履歴構造に合わせ、参考図版と既存の引用で再構成した見本です。",
+    "post_type": "photo",
+    "Title": "",
+    "Body": "",
+    "Caption": "<p><a class=\"tumblr_blog\" href=\"https://example.com/posts/reblog-fixture-1\">source_test</a>:</p><blockquote><p>歌川広重《Hibiscus Mutabilis and Jay》</p></blockquote><p class=\"npf_quote\">越す事のならぬ世が住みにくければ、住みにくい所をどれほどか、寛容て、束の間の命を、束の間でも住みよくせねばならぬ。ここに詩人という天職が出来て、ここに画家という使命が降る。あらゆる芸術の士は人の世を長閑にし、人の心を豊かにするが故に尊とい。</p>\n<p>夏目漱石『草枕』第一章より。底本：『夏目漱石全集3』ちくま文庫、筑摩書房（1987年）。入力：柴田卓治、校正：伊藤時也。<a href=\"https://www.aozora.gr.jp/cards/000148/card776.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000148/files/776_14941.html\">本文</a>。ルビ省略。</p>",
+    "_blocks": {
+      "notreblog": false,
+      "rebloggedfrom": true
+    },
+    "_reblogs": [
+      {
+        "Username": "source_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-1",
+        "Body": "<p>歌川広重《Hibiscus Mutabilis and Jay》</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": true
+        }
+      },
+      {
+        "Username": "reader_one_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-2",
+        "Body": "<p class=\"npf_quote\">越す事のならぬ世が住みにくければ、住みにくい所をどれほどか、寛容て、束の間の命を、束の間でも住みよくせねばならぬ。ここに詩人という天職が出来て、ここに画家という使命が降る。あらゆる芸術の士は人の世を長閑にし、人の心を豊かにするが故に尊とい。</p>\n<p>夏目漱石『草枕』第一章より。底本：『夏目漱石全集3』ちくま文庫、筑摩書房（1987年）。入力：柴田卓治、校正：伊藤時也。<a href=\"https://www.aozora.gr.jp/cards/000148/card776.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000148/files/776_14941.html\">本文</a>。ルビ省略。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": false
+        }
+      }
+    ],
+    "expected": {
+      "preserve_original_nodes": true,
+      "preserve_body_text_and_links": true,
+      "no_cross_author_flow_merge": true,
+      "no_empty_text_flows": true,
+      "max_typeset_nesting": 1,
+      "native_entry_usernames": [
+        "source_test",
+        "reader_one_test"
+      ],
+      "native_entry_count": 2,
+      "legacy_post_title": false
+    }
+  },
+  {
+    "id": "no-comment",
+    "label": "追記のないリブログ",
+    "description": "元投稿の1区画だけを渡します。無言のリブログ者名や空の追記区画を、このローカル入力から生成しない確認です。",
+    "post_type": "text",
+    "Title": "",
+    "Body": "",
+    "Caption": "",
+    "_blocks": {
+      "notreblog": false,
+      "rebloggedfrom": true
+    },
+    "_reblogs": [
+      {
+        "Username": "source_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-1",
+        "Body": "<p class=\"npf_quote\">越す事のならぬ世が住みにくければ、住みにくい所をどれほどか、寛容て、束の間の命を、束の間でも住みよくせねばならぬ。ここに詩人という天職が出来て、ここに画家という使命が降る。あらゆる芸術の士は人の世を長閑にし、人の心を豊かにするが故に尊とい。</p>\n<p>夏目漱石『草枕』第一章より。底本：『夏目漱石全集3』ちくま文庫、筑摩書房（1987年）。入力：柴田卓治、校正：伊藤時也。<a href=\"https://www.aozora.gr.jp/cards/000148/card776.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000148/files/776_14941.html\">本文</a>。ルビ省略。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": true
+        }
+      }
+    ],
+    "expected": {
+      "preserve_original_nodes": true,
+      "preserve_body_text_and_links": true,
+      "no_cross_author_flow_merge": true,
+      "no_empty_text_flows": true,
+      "max_typeset_nesting": 1,
+      "native_entry_usernames": [
+        "source_test"
+      ],
+      "native_entry_count": 1,
+      "no_synthetic_current_author": true
+    }
+  },
+  {
+    "id": "legacy-caption-short",
+    "label": "短い引用の旧Caption連鎖",
+    "description": "旧PhotoのCaption内にtumblr_blogリンクと引用を置きます。文字数が短くてもblockquoteを含むため、採用済み判定では縦の本文captionになります。",
+    "post_type": "photo",
+    "Title": "",
+    "Body": "",
+    "Caption": "<p><a class=\"tumblr_blog\" href=\"https://example.com/blogs/source-test\">source_test</a>:</p><blockquote><p>それは詩趣を宿すための仮りの住み家であるからには「好き家」である。</p></blockquote><p><a class=\"tumblr_blog\" href=\"https://example.com/blogs/reader-test\">reader_test</a>:</p><p>数寄屋の原義は「好き家」である。</p><p><a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">岡倉覚三著・村岡博訳『茶の本』</a>より（ルビ省略）。</p>",
+    "_blocks": {
+      "notreblog": false,
+      "rebloggedfrom": true
+    },
+    "_reblogs": [],
+    "expected": {
+      "preserve_original_nodes": true,
+      "preserve_body_text_and_links": true,
+      "no_cross_author_flow_merge": true,
+      "no_empty_text_flows": true,
+      "max_typeset_nesting": 1,
+      "native_entry_usernames": [],
+      "native_entry_count": 0,
+      "legacy_blog_links": [
+        "source_test",
+        "reader_test"
+      ],
+      "caption_mode": "is-body",
+      "caption_text_under_120": true,
+      "image_count": 1
+    }
+  },
+  {
+    "id": "legacy-nested",
+    "label": "入れ子の旧引用HTML",
+    "description": "過去の投稿者名と引用枠が本文中に残る場合も、元の文章をそのまま保持します。",
+    "post_type": "text",
+    "Title": "",
+    "Body": "",
+    "Caption": "",
+    "_blocks": {
+      "notreblog": false,
+      "rebloggedfrom": true
+    },
+    "_reblogs": [
+      {
+        "Username": "legacy_import_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-1",
+        "Body": "<p><a class=\"tumblr_blog\" href=\"https://example.com/blogs/source-test\">source_test</a>:</p><blockquote><p><a class=\"tumblr_blog\" href=\"https://example.com/blogs/reader-one-test\">reader_one_test</a>:</p><blockquote><blockquote class=\"npf_indented\"><p>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。後になっていろいろな宗匠が茶室に対するそれぞれの考えに従っていろいろな漢字を置き換えた、そして数寄屋という語は「空き家」または「数奇家」の意味にもなる。それは詩趣を宿すための仮りの住み家であるからには「好き家」である。さしあたって、ある美的必要を満たすためにおく物のほかは、いっさいの装飾を欠くからには「空き家」である。それは「不完全崇拝」にささげられ、故意に何かを仕上げずにおいて、想像の働きにこれを完成させるからには「数奇家」である。茶道の理想は十六世紀以来わが建築術に非常な影響を及ぼしたので、今日、日本の普通の家屋の内部はその装飾の配合が極端に簡素なため、外国人にはほとんど没趣味なものに見える。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p></blockquote><blockquote class=\"npf_indented\"><p>それは詩趣を宿すための仮りの住み家であるからには「好き家」である。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p></blockquote>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": true
+        }
+      }
+    ],
+    "expected": {
+      "preserve_original_nodes": true,
+      "preserve_body_text_and_links": true,
+      "no_cross_author_flow_merge": true,
+      "no_empty_text_flows": true,
+      "max_typeset_nesting": 1,
+      "native_entry_usernames": [
+        "legacy_import_test"
+      ],
+      "native_entry_count": 1,
+      "legacy_blog_links": [
+        "source_test",
+        "reader_one_test"
+      ],
+      "legacy_blockquote_depth_at_least": 2
+    }
+  },
+  {
+    "id": "nested-trail",
+    "label": "履歴が入れ子の場合",
+    "description": "本文中に別の履歴が含まれる場合も、投稿者と文章の対応を保ちます。",
+    "post_type": "text",
+    "Title": "",
+    "Body": "",
+    "Caption": "",
+    "_blocks": {
+      "notreblog": false,
+      "rebloggedfrom": true
+    },
+    "_reblogs": [
+      {
+        "Username": "outer_reader_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-1",
+        "Body": "<p class=\"npf_quote\">越す事のならぬ世が住みにくければ、住みにくい所をどれほどか、寛容て、束の間の命を、束の間でも住みよくせねばならぬ。ここに詩人という天職が出来て、ここに画家という使命が降る。あらゆる芸術の士は人の世を長閑にし、人の心を豊かにするが故に尊とい。</p>\n<p>夏目漱石『草枕』第一章より。底本：『夏目漱石全集3』ちくま文庫、筑摩書房（1987年）。入力：柴田卓治、校正：伊藤時也。<a href=\"https://www.aozora.gr.jp/cards/000148/card776.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000148/files/776_14941.html\">本文</a>。ルビ省略。</p><div class=\"reblog-trail\"><section class=\"reblog-entry\"><p class=\"reblog-author\"><a href=\"https://example.com/posts/nested-reader-test\">nested_reader_test</a></p><div class=\"reblog-body\"><blockquote class=\"npf_indented\"><p>それは詩趣を宿すための仮りの住み家であるからには「好き家」である。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p></div></section></div>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": true
+        }
+      }
+    ],
+    "expected": {
+      "preserve_original_nodes": true,
+      "preserve_body_text_and_links": true,
+      "no_cross_author_flow_merge": true,
+      "no_empty_text_flows": true,
+      "max_typeset_nesting": 1,
+      "native_entry_usernames": [
+        "outer_reader_test"
+      ],
+      "native_entry_count": 1,
+      "nested_trail_entry_count": 1,
+      "nested_entry_username": "nested_reader_test",
+      "prepare_each_reblog_body_once": true
+    }
+  },
+  {
+    "id": "inert-embed",
+    "label": "埋込みがある画像の追記",
+    "description": "同じ説明が旧形式にも含まれる場合に、プレーヤーを重ねて動かさない確認用の枠です。実際の音声は再生しません。",
+    "post_type": "photo",
+    "Title": "",
+    "Body": "",
+    "Caption": "<p><a class=\"tumblr_blog\" href=\"https://example.com/posts/reblog-fixture-1\">source_test</a>:</p><blockquote><p>歌川広重《Hibiscus Mutabilis and Jay》</p></blockquote><iframe title=\"埋込みの重複確認\" width=\"500\" height=\"90\" srcdoc=\"&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;html,body{height:100%;margin:0}body{box-sizing:border-box;display:grid;place-items:center;padding:12px;border:1px solid #aaa;border-radius:3px;background:#f7f7f4;color:#666;font:13px/1.55 system-ui,-apple-system,&quot;Yu Gothic&quot;,sans-serif;text-align:center;overflow-wrap:anywhere}p{margin:0}&lt;/style&gt;&lt;p&gt;外部プレーヤーの表示確認用の枠&lt;/p&gt;&lt;script&gt;var p=parent.document.documentElement;p.dataset.reblogEmbedLoads=String((Number(p.dataset.reblogEmbedLoads)||0)+1);&lt;/script&gt;&lt;/html&gt;\"></iframe><p>それは詩趣を宿すための仮りの住み家であるからには「好き家」である。</p>",
+    "_blocks": {
+      "notreblog": false,
+      "rebloggedfrom": true
+    },
+    "_reblogs": [
+      {
+        "Username": "source_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-1",
+        "Body": "<p>歌川広重《Hibiscus Mutabilis and Jay》</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": true
+        }
+      },
+      {
+        "Username": "reader_one_test",
+        "Permalink": "https://example.com/posts/reblog-fixture-2",
+        "Body": "<iframe title=\"埋込みの重複確認\" width=\"500\" height=\"90\" srcdoc=\"&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;html,body{height:100%;margin:0}body{box-sizing:border-box;display:grid;place-items:center;padding:12px;border:1px solid #aaa;border-radius:3px;background:#f7f7f4;color:#666;font:13px/1.55 system-ui,-apple-system,&quot;Yu Gothic&quot;,sans-serif;text-align:center;overflow-wrap:anywhere}p{margin:0}&lt;/style&gt;&lt;p&gt;外部プレーヤーの表示確認用の枠&lt;/p&gt;&lt;script&gt;var p=parent.document.documentElement;p.dataset.reblogEmbedLoads=String((Number(p.dataset.reblogEmbedLoads)||0)+1);&lt;/script&gt;&lt;/html&gt;\"></iframe><p>それは詩趣を宿すための仮りの住み家であるからには「好き家」である。</p>",
+        "_blocks": {
+          "isactive": true,
+          "isdeactivated": false,
+          "haspermalink": true,
+          "isoriginalentry": false
+        }
+      }
+    ],
+    "expected": {
+      "preserve_original_nodes": true,
+      "preserve_body_text_and_links": true,
+      "no_cross_author_flow_merge": true,
+      "no_empty_text_flows": true,
+      "max_typeset_nesting": 1,
+      "native_entry_usernames": [
+        "source_test",
+        "reader_one_test"
+      ],
+      "native_entry_count": 2,
+      "legacy_post_title": false
+    }
+  },
+  {
+    "id": "fallback-embed",
+    "label": "旧形式だけに残る埋込み",
+    "description": "投稿者ごとの履歴が渡されない場合にも、旧形式に残る説明と埋込みを一度だけ表示します。実際の音声は再生しません。",
+    "post_type": "photo",
+    "Title": "",
+    "Body": "",
+    "Caption": "<p><a class=\"tumblr_blog\" href=\"https://example.com/posts/reblog-fixture-1\">source_test</a>:</p><blockquote><p>歌川広重《Hibiscus Mutabilis and Jay》</p></blockquote><iframe title=\"埋込みの重複確認\" width=\"500\" height=\"90\" srcdoc=\"&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;html,body{height:100%;margin:0}body{box-sizing:border-box;display:grid;place-items:center;padding:12px;border:1px solid #aaa;border-radius:3px;background:#f7f7f4;color:#666;font:13px/1.55 system-ui,-apple-system,&quot;Yu Gothic&quot;,sans-serif;text-align:center;overflow-wrap:anywhere}p{margin:0}&lt;/style&gt;&lt;p&gt;外部プレーヤーの表示確認用の枠&lt;/p&gt;&lt;script&gt;var p=parent.document.documentElement;p.dataset.reblogEmbedLoads=String((Number(p.dataset.reblogEmbedLoads)||0)+1);&lt;/script&gt;&lt;/html&gt;\"></iframe><p>それは詩趣を宿すための仮りの住み家であるからには「好き家」である。</p>",
+    "_blocks": {
+      "notreblog": false,
+      "rebloggedfrom": true
+    },
+    "_reblogs": [],
+    "expected": {
+      "preserve_original_nodes": true,
+      "preserve_body_text_and_links": true,
+      "no_cross_author_flow_merge": true,
+      "no_empty_text_flows": true,
+      "max_typeset_nesting": 1,
+      "native_entry_usernames": [
+        "source_test",
+        "reader_one_test"
+      ],
+      "native_entry_count": 2,
+      "legacy_post_title": false
+    }
+  }
+]

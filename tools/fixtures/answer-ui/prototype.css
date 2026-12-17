@@ -1,0 +1,24 @@
+/* Names identify a speaker; they are not post headings. */
+.typeset .answer-person {
+  margin: 0 0 0 .5rem; padding: 0;
+  color: var(--muted); font: 400 .8125rem/1.9 var(--font-reading);
+  text-align: start; break-after: avoid;
+}
+.answer-role { margin-inline-end: 1em; }
+.answer-name a { color: inherit; }
+.answer-question-text { padding-inline-start: 1em; }
+.typeset .answer-person.answer-section-start { margin-block-start: 1.5rem; }
+.answer-block.mixed-flow + .answer-block,
+.post-content > .answer-block + .answer-block { margin-top: 2rem; }
+.answer-block[hidden], .answer-person[hidden] { display: none; }
+
+.answer-single-image > p { margin: 0; }
+
+/* A figure with its own caption stays independent, retaining that caption. */
+.post .media-block .npf-gallery .npf_col figure.answer-single-image:has(figcaption) img {
+  width: auto; height: auto; max-width: 100%;
+  max-height: calc(var(--line-length) - 3rem); margin-inline: auto;
+}
+.answer-single-image figcaption {
+  max-width: 31.25rem; font: 400 .8125rem/1.7 var(--font-ui);
+}

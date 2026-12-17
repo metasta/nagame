@@ -1,0 +1,1754 @@
+[
+  {
+    "id": "actual",
+    "label": "実投稿11項目・6群から5リスト",
+    "html": "<ul><li>茶の諸流</li></ul><ol><li><a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">芸術鑑賞</a></li><li>花</li></ol><ul><li>茶室</li><li>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</li></ul><ol><li>茶の諸流</li><li>茶室</li></ol><ul><li>芸術鑑賞</li><li>花</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花"
+        }
+      ],
+      "layout": [],
+      "trail": []
+    },
+    "changed": true,
+    "expected_items": [
+      {
+        "tag": "ul",
+        "level": 0,
+        "text": "茶の諸流"
+      },
+      {
+        "tag": "ol",
+        "level": 1,
+        "text": "芸術鑑賞"
+      },
+      {
+        "tag": "ol",
+        "level": 1,
+        "text": "花"
+      },
+      {
+        "tag": "ul",
+        "level": 0,
+        "text": "茶室"
+      },
+      {
+        "tag": "ul",
+        "level": 1,
+        "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。"
+      },
+      {
+        "tag": "ol",
+        "level": 0,
+        "text": "茶の諸流"
+      },
+      {
+        "tag": "ol",
+        "level": 0,
+        "text": "茶室"
+      },
+      {
+        "tag": "ul",
+        "level": 1,
+        "text": "芸術鑑賞"
+      },
+      {
+        "tag": "ul",
+        "level": 1,
+        "text": "花"
+      },
+      {
+        "tag": "ol",
+        "level": 0,
+        "text": "芸術鑑賞"
+      },
+      {
+        "tag": "ol",
+        "level": 0,
+        "text": "花"
+      }
+    ],
+    "expected_list_count": 5
+  },
+  {
+    "id": "no-indent",
+    "label": "段下げなしは無変更",
+    "html": "<ul><li>茶の諸流</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol><ul><li>茶室</li><li>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</li></ul><ol><li>茶の諸流</li><li>茶室</li></ol><ul><li>芸術鑑賞</li><li>花</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花"
+        }
+      ],
+      "layout": [],
+      "trail": []
+    },
+    "changed": false
+  },
+  {
+    "id": "plain",
+    "label": "リストなしは無変更",
+    "html": "<p>茶室</p>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "text": "茶室"
+        }
+      ],
+      "layout": [],
+      "trail": []
+    },
+    "changed": false
+  },
+  {
+    "id": "invalid-uri",
+    "label": "壊れたURIは無変更",
+    "html": "<ul><li>茶の諸流</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol><ul><li>茶室</li><li>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</li></ul><ol><li>茶の諸流</li><li>茶室</li></ol><ul><li>芸術鑑賞</li><li>花</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol>",
+    "raw": null,
+    "changed": false,
+    "encoded_override": "%ZZ"
+  },
+  {
+    "id": "invalid-json",
+    "label": "壊れたJSONは無変更",
+    "html": "<ul><li>茶の諸流</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol><ul><li>茶室</li><li>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</li></ul><ol><li>茶の諸流</li><li>茶室</li></ol><ul><li>芸術鑑賞</li><li>花</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol>",
+    "raw": null,
+    "changed": false,
+    "encoded_override": "%7Bbroken"
+  },
+  {
+    "id": "text-mismatch",
+    "label": "全文不一致は無変更",
+    "html": "<ul><li>茶の諸流</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol><ul><li>茶室</li><li>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</li></ul><ol><li>茶の諸流</li><li>茶室</li></ol><ul><li>芸術鑑賞</li><li>花</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。。",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花"
+        }
+      ],
+      "layout": [],
+      "trail": []
+    },
+    "changed": false
+  },
+  {
+    "id": "type-mismatch",
+    "label": "型不一致は無変更",
+    "html": "<ul><li>茶の諸流</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol><ul><li>茶室</li><li>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</li></ul><ol><li>茶の諸流</li><li>茶室</li></ol><ul><li>芸術鑑賞</li><li>花</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花"
+        }
+      ],
+      "layout": [],
+      "trail": []
+    },
+    "changed": false
+  },
+  {
+    "id": "count-mismatch",
+    "label": "項目不足は無変更",
+    "html": "<ul><li>茶の諸流</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol><ul><li>茶室</li><li>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</li></ul><ol><li>茶の諸流</li><li>茶室</li></ol><ul><li>芸術鑑賞</li><li>花</li></ul><ol><li>芸術鑑賞</li></ol>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花"
+        }
+      ],
+      "layout": [],
+      "trail": []
+    },
+    "changed": false
+  },
+  {
+    "id": "level-jump",
+    "label": "段差飛びは無変更",
+    "html": "<ul><li>茶の諸流</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol><ul><li>茶室</li><li>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</li></ul><ol><li>茶の諸流</li><li>茶室</li></ol><ul><li>芸術鑑賞</li><li>花</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 2
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花"
+        }
+      ],
+      "layout": [],
+      "trail": []
+    },
+    "changed": false
+  },
+  {
+    "id": "already-nested",
+    "label": "既に入れ子は無変更",
+    "html": "<ul><li>茶の諸流<ol><li>芸術鑑賞</li><li>花</li></ol></li><li>茶室<ul><li>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</li></ul></li></ul>\n<ol><li>茶の諸流</li><li>茶室<ul><li>芸術鑑賞</li><li>花</li></ul></li><li>芸術鑑賞</li><li>花</li></ol>\n<p>夏目漱石『草枕』第一章より。底本：『夏目漱石全集3』ちくま文庫、筑摩書房（1987年）。入力：柴田卓治、校正：伊藤時也。<a href=\"https://www.aozora.gr.jp/cards/000148/card776.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000148/files/776_14941.html\">本文</a>。ルビ省略。</p>\n<p>夏目漱石『草枕』第十一章より。底本：『夏目漱石全集3』ちくま文庫、筑摩書房（1987年）。入力：柴田卓治、校正：伊藤時也。<a href=\"https://www.aozora.gr.jp/cards/000148/card776.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000148/files/776_14941.html\">本文</a>。ルビ省略。</p>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花"
+        }
+      ],
+      "layout": [],
+      "trail": []
+    },
+    "changed": false
+  },
+  {
+    "id": "missing-later",
+    "label": "後のリスト群が欠けた場合は無変更",
+    "html": "<ul><li>茶の諸流</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol><ul><li>茶室</li><li>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</li></ul><ol><li>茶の諸流</li><li>茶室</li></ol><ul><li>芸術鑑賞</li><li>花</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花"
+        },
+        {
+          "type": "text",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花"
+        }
+      ],
+      "layout": [],
+      "trail": []
+    },
+    "changed": false
+  },
+  {
+    "id": "prefix-group",
+    "label": "公式prefixだけに一致・後の群は非表示",
+    "html": "<ul><li>茶の諸流</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol><ul><li>茶室</li><li>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</li></ul><ol><li>茶の諸流</li><li>茶室</li></ol><ul><li>芸術鑑賞</li><li>花</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花"
+        },
+        {
+          "type": "text",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花"
+        }
+      ],
+      "layout": [
+        {
+          "type": "rows",
+          "display": [
+            {
+              "blocks": [
+                0
+              ]
+            },
+            {
+              "blocks": [
+                1
+              ]
+            },
+            {
+              "blocks": [
+                2
+              ]
+            },
+            {
+              "blocks": [
+                3
+              ]
+            },
+            {
+              "blocks": [
+                4
+              ]
+            },
+            {
+              "blocks": [
+                5
+              ]
+            },
+            {
+              "blocks": [
+                6
+              ]
+            },
+            {
+              "blocks": [
+                7
+              ]
+            },
+            {
+              "blocks": [
+                8
+              ]
+            },
+            {
+              "blocks": [
+                9
+              ]
+            },
+            {
+              "blocks": [
+                10
+              ]
+            },
+            {
+              "blocks": [
+                11
+              ]
+            },
+            {
+              "blocks": [
+                12
+              ]
+            },
+            {
+              "blocks": [
+                13
+              ]
+            },
+            {
+              "blocks": [
+                14
+              ]
+            },
+            {
+              "blocks": [
+                15
+              ]
+            },
+            {
+              "blocks": [
+                16
+              ]
+            },
+            {
+              "blocks": [
+                17
+              ]
+            },
+            {
+              "blocks": [
+                18
+              ]
+            },
+            {
+              "blocks": [
+                19
+              ]
+            },
+            {
+              "blocks": [
+                20
+              ]
+            },
+            {
+              "blocks": [
+                21
+              ]
+            },
+            {
+              "blocks": [
+                22
+              ]
+            }
+          ],
+          "truncate_after": 11
+        }
+      ],
+      "trail": []
+    },
+    "changed": true,
+    "expected_items": [
+      {
+        "tag": "ul",
+        "level": 0,
+        "text": "茶の諸流"
+      },
+      {
+        "tag": "ol",
+        "level": 1,
+        "text": "芸術鑑賞"
+      },
+      {
+        "tag": "ol",
+        "level": 1,
+        "text": "花"
+      },
+      {
+        "tag": "ul",
+        "level": 0,
+        "text": "茶室"
+      },
+      {
+        "tag": "ul",
+        "level": 1,
+        "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。"
+      },
+      {
+        "tag": "ol",
+        "level": 0,
+        "text": "茶の諸流"
+      },
+      {
+        "tag": "ol",
+        "level": 0,
+        "text": "茶室"
+      },
+      {
+        "tag": "ul",
+        "level": 1,
+        "text": "芸術鑑賞"
+      },
+      {
+        "tag": "ul",
+        "level": 1,
+        "text": "花"
+      },
+      {
+        "tag": "ol",
+        "level": 0,
+        "text": "芸術鑑賞"
+      },
+      {
+        "tag": "ol",
+        "level": 0,
+        "text": "花"
+      }
+    ],
+    "expected_list_count": 5
+  },
+  {
+    "id": "prefix-inside",
+    "label": "公式prefixでリスト途中を切断",
+    "html": "<ul><li>茶の諸流</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol><ul><li>茶室</li><li>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</li></ul>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花"
+        }
+      ],
+      "layout": [
+        {
+          "type": "rows",
+          "display": [
+            {
+              "blocks": [
+                0
+              ]
+            },
+            {
+              "blocks": [
+                1
+              ]
+            },
+            {
+              "blocks": [
+                2
+              ]
+            },
+            {
+              "blocks": [
+                3
+              ]
+            },
+            {
+              "blocks": [
+                4
+              ]
+            },
+            {
+              "blocks": [
+                5
+              ]
+            },
+            {
+              "blocks": [
+                6
+              ]
+            },
+            {
+              "blocks": [
+                7
+              ]
+            },
+            {
+              "blocks": [
+                8
+              ]
+            },
+            {
+              "blocks": [
+                9
+              ]
+            },
+            {
+              "blocks": [
+                10
+              ]
+            }
+          ],
+          "truncate_after": 4
+        }
+      ],
+      "trail": []
+    },
+    "changed": true,
+    "expected_items": [
+      {
+        "tag": "ul",
+        "level": 0,
+        "text": "茶の諸流"
+      },
+      {
+        "tag": "ol",
+        "level": 1,
+        "text": "芸術鑑賞"
+      },
+      {
+        "tag": "ol",
+        "level": 1,
+        "text": "花"
+      },
+      {
+        "tag": "ul",
+        "level": 0,
+        "text": "茶室"
+      },
+      {
+        "tag": "ul",
+        "level": 1,
+        "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。"
+      }
+    ],
+    "expected_list_count": 3
+  },
+  {
+    "id": "literal-link",
+    "label": "特殊文字と元リンクの同一性",
+    "html": "<ul><li>A &lt;tag&gt; &lt;/template&gt; &quot;quoted&quot; &amp; end</li></ul><ol><li><a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">リンク &amp; &lt;tag&gt;</a></li></ol>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "A <tag> </template> \"quoted\" & end"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "リンク & <tag>",
+          "indent_level": 1
+        }
+      ],
+      "layout": [],
+      "trail": []
+    },
+    "changed": true,
+    "expected_items": [
+      {
+        "tag": "ul",
+        "level": 0,
+        "text": "A <tag> </template> \"quoted\" & end"
+      },
+      {
+        "tag": "ol",
+        "level": 1,
+        "text": "リンク & <tag>"
+      }
+    ],
+    "expected_list_count": 2
+  },
+  {
+    "id": "reblog-trail",
+    "label": "reblogメタデータは対象外",
+    "html": "<ul><li>茶の諸流</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol><ul><li>茶室</li><li>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</li></ul><ol><li>茶の諸流</li><li>茶室</li></ol><ul><li>芸術鑑賞</li><li>花</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花"
+        }
+      ],
+      "layout": [],
+      "trail": [
+        {
+          "content": []
+        }
+      ]
+    },
+    "changed": false
+  },
+  {
+    "id": "answer-scope",
+    "label": "Answerラッパーは対象外",
+    "html": "<div class=\"answer-block\"></div><ul><li>茶の諸流</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol><ul><li>茶室</li><li>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</li></ul><ol><li>茶の諸流</li><li>茶室</li></ol><ul><li>芸術鑑賞</li><li>花</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花"
+        }
+      ],
+      "layout": [],
+      "trail": []
+    },
+    "changed": false
+  },
+  {
+    "id": "display-reordered",
+    "label": "同文の別runを表示順で逆転・無変更",
+    "html": "<ul><li>茶室</li><li>花</li></ul><p>茶室</p><ul><li>茶室</li><li>花</li></ul>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花"
+        }
+      ],
+      "layout": [
+        {
+          "type": "rows",
+          "display": [
+            {
+              "blocks": [
+                3
+              ]
+            },
+            {
+              "blocks": [
+                4
+              ]
+            },
+            {
+              "blocks": [
+                2
+              ]
+            },
+            {
+              "blocks": [
+                0
+              ]
+            },
+            {
+              "blocks": [
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "trail": []
+    },
+    "changed": false
+  },
+  {
+    "id": "display-duplicate",
+    "label": "display参照が重複・無変更",
+    "html": "<ul><li>茶の諸流</li></ul><ol><li><a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">芸術鑑賞</a></li><li>花</li></ol><ul><li>茶室</li><li>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</li></ul><ol><li>茶の諸流</li><li>茶室</li></ol><ul><li>芸術鑑賞</li><li>花</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花"
+        }
+      ],
+      "layout": [
+        {
+          "type": "rows",
+          "display": [
+            {
+              "blocks": [
+                0
+              ]
+            },
+            {
+              "blocks": [
+                0
+              ]
+            },
+            {
+              "blocks": [
+                2
+              ]
+            },
+            {
+              "blocks": [
+                3
+              ]
+            },
+            {
+              "blocks": [
+                4
+              ]
+            },
+            {
+              "blocks": [
+                5
+              ]
+            },
+            {
+              "blocks": [
+                6
+              ]
+            },
+            {
+              "blocks": [
+                7
+              ]
+            },
+            {
+              "blocks": [
+                8
+              ]
+            },
+            {
+              "blocks": [
+                9
+              ]
+            },
+            {
+              "blocks": [
+                10
+              ]
+            }
+          ]
+        }
+      ],
+      "trail": []
+    },
+    "changed": false
+  },
+  {
+    "id": "display-missing",
+    "label": "display参照が欠落・無変更",
+    "html": "<ul><li>茶の諸流</li></ul><ol><li><a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">芸術鑑賞</a></li><li>花</li></ol><ul><li>茶室</li><li>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</li></ul><ol><li>茶の諸流</li><li>茶室</li></ol><ul><li>芸術鑑賞</li><li>花</li></ul><ol><li>芸術鑑賞</li><li>花</li></ol>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶の諸流"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "茶室"
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "花",
+          "indent_level": 1
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "花"
+        }
+      ],
+      "layout": [
+        {
+          "type": "rows",
+          "display": [
+            {
+              "blocks": [
+                0
+              ]
+            },
+            {
+              "blocks": [
+                1
+              ]
+            },
+            {
+              "blocks": [
+                2
+              ]
+            },
+            {
+              "blocks": [
+                3
+              ]
+            },
+            {
+              "blocks": [
+                4
+              ]
+            },
+            {
+              "blocks": [
+                5
+              ]
+            },
+            {
+              "blocks": [
+                6
+              ]
+            },
+            {
+              "blocks": [
+                7
+              ]
+            },
+            {
+              "blocks": [
+                8
+              ]
+            },
+            {
+              "blocks": [
+                9
+              ]
+            }
+          ]
+        }
+      ],
+      "trail": []
+    },
+    "changed": false
+  },
+  {
+    "id": "crlf-linebreak",
+    "label": "改行を含む項目とCRLFの正規化",
+    "html": "<ul><li>茶室<br>数寄屋</li></ul><ol><li>芸術鑑賞</li></ol>",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "subtype": "unordered-list-item",
+          "text": "茶室\r\n数寄屋"
+        },
+        {
+          "type": "text",
+          "subtype": "ordered-list-item",
+          "text": "芸術鑑賞",
+          "indent_level": 1
+        }
+      ],
+      "layout": [],
+      "trail": []
+    },
+    "changed": true,
+    "expected_items": [
+      {
+        "tag": "ul",
+        "level": 0,
+        "text": "茶室\n数寄屋"
+      },
+      {
+        "tag": "ol",
+        "level": 1,
+        "text": "芸術鑑賞"
+      }
+    ],
+    "expected_list_count": 2
+  }
+]

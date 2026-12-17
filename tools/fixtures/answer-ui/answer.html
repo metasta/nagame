@@ -1,0 +1,14 @@
+          {block:Answer}
+            <div class="answer-block answer-question">
+              <p class="answer-person"><span class="answer-role">質問</span><span class="answer-name">{Asker}</span></p>
+              <div class="answer-question-text">{Question}</div>
+            </div>
+            {block:Answerer}<div class="answer-block answer-original">
+              <p class="answer-person"><span class="answer-role">元の回答</span><span class="answer-name">{Answerer}</span></p>
+              {Answer}
+            </div>{/block:Answerer}
+            <div class="answer-block answer-replies">
+              <p class="answer-person"><span class="answer-role">回答{block:Answerer}への追記{/block:Answerer}</span></p>
+              {Replies}
+            </div>
+          {/block:Answer}

@@ -1,0 +1,14 @@
+.aozora-intro, .aozora-input { writing-mode:horizontal-tb; font:14px/1.75 var(--font-ui); color:var(--ink); }
+.aozora-intro { padding-block:1rem; margin-block-end:1.5rem; border-block-end:1px solid var(--rule); }
+.aozora-intro h1 { margin:0 0 .6rem; font:600 1.25rem/1.6 var(--font-ui); }
+.aozora-intro p { margin:.45rem 0; }
+.aozora-intro nav { display:flex; flex-wrap:wrap; gap:.5rem 1rem; margin-block:.75rem; }
+.aozora-intro [aria-current] { font-weight:700; }
+.aozora-input { margin-block:2rem .75rem; padding:.9rem 1rem; border:1px solid var(--rule); border-radius:3px; }
+.aozora-input h2 { margin:0 0 .4rem; font:600 14px/1.6 var(--font-ui); }
+.aozora-input p { margin:.4rem 0 0; color:var(--muted); }
+.aozora-input pre { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font:13px/1.7 ui-monospace,monospace; text-indent:0; }
+.aozora-input code { font:inherit; }
+.aozora-output textarea, .aozora-output button { writing-mode:horizontal-tb; font:13px/1.6 var(--font-ui); max-width:100%; }
+@media (max-width:30rem) { .aozora-input { padding:.75rem; } }
+@media print { .aozora-intro nav, #aozora-status { display:none; } }

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>長雨 v@@VERSION@@ の導入</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<main class="page">
+  <header class="intro">
+    <p class="eyebrow">Tumblrテーマ</p>
+    <h1>長雨</h1>
+    <p class="version">v@@VERSION@@ <span>@@RELEASE_STATUS@@</span></p>
+  </header>
+
+  <div class="actions">
+    <button id="copy-theme" type="button" class="primary" disabled>長雨のコードをコピー</button>
+    <button id="save-theme" type="button" disabled>HTMLを保存</button>
+  </div>
+  <p id="copy-status" class="status" role="status" aria-live="polite">導入には「長雨のコードをコピー」を選びます。「HTMLを保存」は任意です。</p>
+  <noscript><p class="notice">下の「ボタンでコピーするコードを表示」を開き、コードをすべて選択してコピーしてください。</p></noscript>
+
+  <p>Tumblrの「HTMLを編集」で、今のコードをすべて選択し、長雨のコードを貼り付けます。プレビューを確認して保存します。</p>
+  <details class="help">
+    <summary>編集画面の場所と元のテーマの保存</summary>
+    <p>ブラウザでTumblrの「設定」を開き、ブログを選びます。「カスタムテーマを有効にする」をオンにし、「テーマの編集」から「HTMLを編集」を開きます。</p>
+    <p>元のテーマを残すには、長雨のコードを貼り付ける前に、現在のコード全体を別のファイルに保存します。</p>
+    <p><a href="https://help.tumblr.com/knowledge-base/custom-html/" target="_blank" rel="noopener">Tumblrのヘルプ</a>　<a href="https://www.tumblr.com/themes/recover" target="_blank" rel="noopener">元のテーマに戻す</a></p>
+  </details>
+  <details class="help">
+    <summary>スマートフォンで縦書きにならない場合</summary>
+    <p>テーマ編集画面の「詳細設定」で「Use default mobile theme」をオフにします。</p>
+    <p>ブラウザで <code>ブログ名.tumblr.com</code> を開いて確認してください。Tumblrアプリや <code>tumblr.com/ブログ名</code> では横書きのままです。</p>
+  </details>
+
+  <details id="source-panel" class="source-panel">
+    <summary>ボタンでコピーするコードを表示</summary>
+    <label for="theme-source">長雨のコード</label>
+    <textarea id="theme-source" readonly wrap="soft" spellcheck="false" autocapitalize="off" aria-describedby="manual-copy-hint">
+@@THEME_SOURCE@@</textarea>
+    <div class="source-actions"><button id="select-theme" type="button" disabled>すべて選択</button></div>
+    <p id="manual-copy-hint" class="small">HTMLをすべて選び、MacではCommand+C、WindowsではCtrl+Cでコピーできます。</p>
+  </details>
+
+  <footer>
+    <nav aria-label="案内">
+      <a href="@@SETTINGS_URL@@" target="_blank" rel="noopener">テーマの設定</a>
+      <a href="@@CHANGES_URL@@" target="_blank" rel="noopener">更新履歴</a>
+      <a href="@@SOURCE_URL@@" target="_blank" rel="noopener">ソース</a>
+      <a href="@@LICENSE_URL@@" target="_blank" rel="noopener">ライセンス</a>
+      <a href="https://nagame-theme.tumblr.com/" target="_blank" rel="noopener">デモブログ</a>
+    </nav>
+  </footer>
+</main>
+<script id="theme-payload" type="application/octet-stream">@@THEME_BASE64@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

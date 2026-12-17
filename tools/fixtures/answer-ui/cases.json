@@ -1,0 +1,98 @@
+[
+  {
+    "id": "index",
+    "label": "記名・公開投稿相当",
+    "description": "公開した「数寄屋」の回答と同じ質問・本文・質問者で、現在のテーマを使って表示します。",
+    "Asker": "<a href=\"https://metasta.tumblr.com/\" class=\"asker\">metasta</a>",
+    "Question": "<p>茶室の「数寄屋」には、どのような意味があるのでしょうか。</p>",
+    "Replies": "<blockquote class=\"npf_indented\"><p>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。後になっていろいろな宗匠が茶室に対するそれぞれの考えに従っていろいろな漢字を置き換えた、そして数寄屋という語は「空き家」または「数奇家」の意味にもなる。それは詩趣を宿すための仮りの住み家であるからには「好き家」である。さしあたって、ある美的必要を満たすためにおく物のほかは、いっさいの装飾を欠くからには「空き家」である。それは「不完全崇拝」にささげられ、故意に何かを仕上げずにおいて、想像の働きにこれを完成させるからには「数奇家」である。茶道の理想は十六世紀以来わが建築術に非常な影響を及ぼしたので、今日、日本の普通の家屋の内部はその装飾の配合が極端に簡素なため、外国人にはほとんど没趣味なものに見える。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>"
+  },
+  {
+    "id": "anonymous",
+    "label": "匿名の質問",
+    "description": "同じ質問・回答で、質問者をリンクのない「匿名」にする。",
+    "Asker": "Anonymous",
+    "Question": "<p>茶室の「数寄屋」には、どのような意味があるのでしょうか。</p>",
+    "Replies": "<blockquote class=\"npf_indented\"><p>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。後になっていろいろな宗匠が茶室に対するそれぞれの考えに従っていろいろな漢字を置き換えた、そして数寄屋という語は「空き家」または「数奇家」の意味にもなる。それは詩趣を宿すための仮りの住み家であるからには「好き家」である。さしあたって、ある美的必要を満たすためにおく物のほかは、いっさいの装飾を欠くからには「空き家」である。それは「不完全崇拝」にささげられ、故意に何かを仕上げずにおいて、想像の働きにこれを完成させるからには「数奇家」である。茶道の理想は十六世紀以来わが建築術に非常な影響を及ぼしたので、今日、日本の普通の家屋の内部はその装飾の配合が極端に簡素なため、外国人にはほとんど没趣味なものに見える。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>"
+  },
+  {
+    "id": "long-question",
+    "label": "長い質問",
+    "description": "表示検証用。元の質問を12回反復し、その旨をQuestion内にも明記する。新しい質問内容は加えない。",
+    "Asker": "<a class=\"asker\" href=\"https://example.com/reader\">読者</a>",
+    "Question": "<p>表示検証用：以下は元の質問文を12回反復したテストデータです。</p><p>茶室の「数寄屋」には、どのような意味があるのでしょうか。茶室の「数寄屋」には、どのような意味があるのでしょうか。茶室の「数寄屋」には、どのような意味があるのでしょうか。茶室の「数寄屋」には、どのような意味があるのでしょうか。茶室の「数寄屋」には、どのような意味があるのでしょうか。茶室の「数寄屋」には、どのような意味があるのでしょうか。茶室の「数寄屋」には、どのような意味があるのでしょうか。茶室の「数寄屋」には、どのような意味があるのでしょうか。茶室の「数寄屋」には、どのような意味があるのでしょうか。茶室の「数寄屋」には、どのような意味があるのでしょうか。茶室の「数寄屋」には、どのような意味があるのでしょうか。茶室の「数寄屋」には、どのような意味があるのでしょうか。</p>",
+    "Replies": "<blockquote class=\"npf_indented\"><p>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。後になっていろいろな宗匠が茶室に対するそれぞれの考えに従っていろいろな漢字を置き換えた、そして数寄屋という語は「空き家」または「数奇家」の意味にもなる。それは詩趣を宿すための仮りの住み家であるからには「好き家」である。さしあたって、ある美的必要を満たすためにおく物のほかは、いっさいの装飾を欠くからには「空き家」である。それは「不完全崇拝」にささげられ、故意に何かを仕上げずにおいて、想像の働きにこれを完成させるからには「数奇家」である。茶道の理想は十六世紀以来わが建築術に非常な影響を及ぼしたので、今日、日本の普通の家屋の内部はその装飾の配合が極端に簡素なため、外国人にはほとんど没趣味なものに見える。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>"
+  },
+  {
+    "id": "long-asker-name",
+    "label": "長い質問者名",
+    "description": "表示検証用の長名。既存の名前テスト文字列を3回反復する。質問と回答は通常ケースと同じ。",
+    "Asker": "<a class=\"asker\" href=\"https://example.com/long-reader-name\">複数行のコメントを投稿した読者の長い表示名複数行のコメントを投稿した読者の長い表示名複数行のコメントを投稿した読者の長い表示名</a>",
+    "Question": "<p>茶室の「数寄屋」には、どのような意味があるのでしょうか。</p>",
+    "Replies": "<blockquote class=\"npf_indented\"><p>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。後になっていろいろな宗匠が茶室に対するそれぞれの考えに従っていろいろな漢字を置き換えた、そして数寄屋という語は「空き家」または「数奇家」の意味にもなる。それは詩趣を宿すための仮りの住み家であるからには「好き家」である。さしあたって、ある美的必要を満たすためにおく物のほかは、いっさいの装飾を欠くからには「空き家」である。それは「不完全崇拝」にささげられ、故意に何かを仕上げずにおいて、想像の働きにこれを完成させるからには「数奇家」である。茶道の理想は十六世紀以来わが建築術に非常な影響を及ぼしたので、今日、日本の普通の家屋の内部はその装飾の配合が極端に簡素なため、外国人にはほとんど没趣味なものに見える。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>"
+  },
+  {
+    "id": "answer-with-npf-figure",
+    "label": "図版を含む回答・NPF figure",
+    "description": "既存引用を文の境目で分け、途中にfigure.tmblr-fullと縦長の既存参考図版JP263を置く。図版は『茶の本』の挿絵ではない。",
+    "Asker": "<a class=\"asker\" href=\"https://example.com/reader\">読者</a>",
+    "Question": "<p>茶室の「数寄屋」には、どのような意味があるのでしょうか。</p>",
+    "Replies": "<blockquote class=\"npf_indented\"><p>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</p></blockquote>\n<figure class=\"tmblr-full\"><img src=\"assets/hiroshige-jp263.jpg\" width=\"700\" height=\"1932\" alt=\"参考図版：歌川広重 Hibiscus Mutabilis and Long-Tailed Bird\"><figcaption>参考図版：歌川広重《Hibiscus Mutabilis and Long-Tailed Bird》（1842年頃）。The Metropolitan Museum of Art、JP263、Purchase, Joseph Pulitzer Bequest, 1918。<a href=\"https://commons.wikimedia.org/wiki/File:MET_DP121517.jpg\">Wikimedia Commons</a>／<a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0</a>。</figcaption></figure>\n<blockquote class=\"npf_indented\"><p>後になっていろいろな宗匠が茶室に対するそれぞれの考えに従っていろいろな漢字を置き換えた、そして数寄屋という語は「空き家」または「数奇家」の意味にもなる。それは詩趣を宿すための仮りの住み家であるからには「好き家」である。さしあたって、ある美的必要を満たすためにおく物のほかは、いっさいの装飾を欠くからには「空き家」である。それは「不完全崇拝」にささげられ、故意に何かを仕上げずにおいて、想像の働きにこれを完成させるからには「数奇家」である。茶道の理想は十六世紀以来わが建築術に非常な影響を及ぼしたので、今日、日本の普通の家屋の内部はその装飾の配合が極端に簡素なため、外国人にはほとんど没趣味なものに見える。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>"
+  },
+  {
+    "id": "answer-with-legacy-image",
+    "label": "図版を含む回答・従来のp内画像",
+    "description": "既存引用の途中にp > imgと横長の既存参考図版JP1293を置く。新しい説明本文は加えない。",
+    "Asker": "<a class=\"asker\" href=\"https://example.com/reader\">読者</a>",
+    "Question": "<p>茶室の「数寄屋」には、どのような意味があるのでしょうか。</p>",
+    "Replies": "<blockquote class=\"npf_indented\"><p>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</p></blockquote>\n<p><img src=\"assets/hiroshige-jp1293.jpg\" width=\"3325\" height=\"2302\" alt=\"参考図版：歌川広重 Hibiscus Mutabilis and Jay\"></p><p>参考図版：歌川広重《Hibiscus Mutabilis and Jay》（1840年頃）。The Metropolitan Museum of Art、JP1293、Rogers Fund, 1922。<a href=\"https://commons.wikimedia.org/wiki/File:Hibiscus_Mutabilis_and_Jay_-_MET_JP1293.jpg\">Wikimedia Commons</a>／<a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0</a>。</p>\n<blockquote class=\"npf_indented\"><p>後になっていろいろな宗匠が茶室に対するそれぞれの考えに従っていろいろな漢字を置き換えた、そして数寄屋という語は「空き家」または「数奇家」の意味にもなる。それは詩趣を宿すための仮りの住み家であるからには「好き家」である。さしあたって、ある美的必要を満たすためにおく物のほかは、いっさいの装飾を欠くからには「空き家」である。それは「不完全崇拝」にささげられ、故意に何かを仕上げずにおいて、想像の働きにこれを完成させるからには「数奇家」である。茶道の理想は十六世紀以来わが建築術に非常な影響を及ぼしたので、今日、日本の普通の家屋の内部はその装飾の配合が極端に簡素なため、外国人にはほとんど没趣味なものに見える。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>"
+  },
+  {
+    "id": "reblogged-answer",
+    "label": "回答をリブログした投稿",
+    "description": "AnswererとAnswerを持つ回答リブログの合成ケース。Repliesには同じ原文の一部を再掲し、実際の追記ではないことを明記する。 追記本文は同じ『茶の本』抜粋の部分再掲です。",
+    "Asker": "<a class=\"asker\" href=\"https://example.com/reader\">読者</a>",
+    "Question": "<p>茶室の「数寄屋」には、どのような意味があるのでしょうか。</p>",
+    "Answerer": "<a href=\"https://example.com/original-answerer\">回答者</a>",
+    "Answer": "<blockquote class=\"npf_indented\"><p>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。後になっていろいろな宗匠が茶室に対するそれぞれの考えに従っていろいろな漢字を置き換えた、そして数寄屋という語は「空き家」または「数奇家」の意味にもなる。それは詩趣を宿すための仮りの住み家であるからには「好き家」である。さしあたって、ある美的必要を満たすためにおく物のほかは、いっさいの装飾を欠くからには「空き家」である。それは「不完全崇拝」にささげられ、故意に何かを仕上げずにおいて、想像の働きにこれを完成させるからには「数奇家」である。茶道の理想は十六世紀以来わが建築術に非常な影響を及ぼしたので、今日、日本の普通の家屋の内部はその装飾の配合が極端に簡素なため、外国人にはほとんど没趣味なものに見える。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>",
+    "Replies": "<blockquote class=\"npf_indented\"><p>それは詩趣を宿すための仮りの住み家であるからには「好き家」である。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>"
+  },
+  {
+    "id": "multiple-reblog-contributors",
+    "label": "複数人の追記",
+    "description": "Answerer/Answerに続くRepliesへ、2人分の著者表示とreblog-bodyを置く合成ケース。追記の本文は既存引用の再掲だけを使う。 追記本文は同じ『茶の本』抜粋の部分再掲です。",
+    "Asker": "<a class=\"asker\" href=\"https://example.com/reader\">読者</a>",
+    "Question": "<p>茶室の「数寄屋」には、どのような意味があるのでしょうか。</p>",
+    "Answerer": "<a href=\"https://example.com/original-answerer\">回答者</a>",
+    "Answer": "<blockquote class=\"npf_indented\"><p>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。後になっていろいろな宗匠が茶室に対するそれぞれの考えに従っていろいろな漢字を置き換えた、そして数寄屋という語は「空き家」または「数奇家」の意味にもなる。それは詩趣を宿すための仮りの住み家であるからには「好き家」である。さしあたって、ある美的必要を満たすためにおく物のほかは、いっさいの装飾を欠くからには「空き家」である。それは「不完全崇拝」にささげられ、故意に何かを仕上げずにおいて、想像の働きにこれを完成させるからには「数奇家」である。茶道の理想は十六世紀以来わが建築術に非常な影響を及ぼしたので、今日、日本の普通の家屋の内部はその装飾の配合が極端に簡素なため、外国人にはほとんど没趣味なものに見える。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>",
+    "Replies": "<div class=\"reblog-trail\"><section class=\"reblog-entry\"><p class=\"reblog-author\"><a href=\"https://example.com/contributor-one\">読者</a></p><div class=\"reblog-body\"><blockquote class=\"npf_indented\"><p>それは詩趣を宿すための仮りの住み家であるからには「好き家」である。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p></div></section><section class=\"reblog-entry\"><p class=\"reblog-author\"><a href=\"https://example.com/contributor-two\">別の読者</a></p><div class=\"reblog-body\"><blockquote class=\"npf_indented\"><p>さしあたって、ある美的必要を満たすためにおく物のほかは、いっさいの装飾を欠くからには「空き家」である。それは「不完全崇拝」にささげられ、故意に何かを仕上げずにおいて、想像の働きにこれを完成させるからには「数奇家」である。茶道の理想は十六世紀以来わが建築術に非常な影響を及ぼしたので、今日、日本の普通の家屋の内部はその装飾の配合が極端に簡素なため、外国人にはほとんど没趣味なものに見える。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p></div></section></div>"
+  },
+  {
+    "id": "reblog-without-comment",
+    "label": "追記のないリブログ",
+    "description": "元の回答だけを表示し、空の追記欄や見出しを出さない確認です。実投稿ではなく、空のRepliesを渡す境界見本です。",
+    "Asker": "<a class=\"asker\" href=\"https://example.com/reader\">読者</a>",
+    "Question": "<p>茶室の「数寄屋」には、どのような意味があるのでしょうか。</p>",
+    "Answerer": "<a href=\"https://example.com/original-answerer\">回答者</a>",
+    "Answer": "<blockquote class=\"npf_indented\"><p>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。後になっていろいろな宗匠が茶室に対するそれぞれの考えに従っていろいろな漢字を置き換えた、そして数寄屋という語は「空き家」または「数奇家」の意味にもなる。それは詩趣を宿すための仮りの住み家であるからには「好き家」である。さしあたって、ある美的必要を満たすためにおく物のほかは、いっさいの装飾を欠くからには「空き家」である。それは「不完全崇拝」にささげられ、故意に何かを仕上げずにおいて、想像の働きにこれを完成させるからには「数奇家」である。茶道の理想は十六世紀以来わが建築術に非常な影響を及ぼしたので、今日、日本の普通の家屋の内部はその装飾の配合が極端に簡素なため、外国人にはほとんど没趣味なものに見える。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>",
+    "Replies": ""
+  },
+  {
+    "id": "image-original-no-comment",
+    "label": "元回答に画像・追記なし",
+    "description": "元の回答に図版があり、追記は空の境界見本です。空の追記による一段が追加されないことを確認します。",
+    "Asker": "<a class=\"asker\" href=\"https://example.com/reader\">読者</a>",
+    "Question": "<p>茶室の「数寄屋」には、どのような意味があるのでしょうか。</p>",
+    "Answerer": "<a href=\"https://example.com/original-answerer\">回答者</a>",
+    "Answer": "<blockquote class=\"npf_indented\"><p>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。</p></blockquote>\n<figure class=\"tmblr-full\"><img src=\"assets/hiroshige-jp263.jpg\" width=\"700\" height=\"1932\" alt=\"参考図版：歌川広重 Hibiscus Mutabilis and Long-Tailed Bird\"><figcaption>参考図版：歌川広重《Hibiscus Mutabilis and Long-Tailed Bird》（1842年頃）。The Metropolitan Museum of Art、JP263、Purchase, Joseph Pulitzer Bequest, 1918。<a href=\"https://commons.wikimedia.org/wiki/File:MET_DP121517.jpg\">Wikimedia Commons</a>／<a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0</a>。</figcaption></figure>\n<blockquote class=\"npf_indented\"><p>後になっていろいろな宗匠が茶室に対するそれぞれの考えに従っていろいろな漢字を置き換えた、そして数寄屋という語は「空き家」または「数奇家」の意味にもなる。それは詩趣を宿すための仮りの住み家であるからには「好き家」である。さしあたって、ある美的必要を満たすためにおく物のほかは、いっさいの装飾を欠くからには「空き家」である。それは「不完全崇拝」にささげられ、故意に何かを仕上げずにおいて、想像の働きにこれを完成させるからには「数奇家」である。茶道の理想は十六世紀以来わが建築術に非常な影響を及ぼしたので、今日、日本の普通の家屋の内部はその装飾の配合が極端に簡素なため、外国人にはほとんど没趣味なものに見える。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>",
+    "Replies": ""
+  },
+  {
+    "id": "small-inline-image",
+    "label": "小さな本文画像",
+    "description": "16×16pxの図形を本文画像として追加する組版確認です。図版の枠へ拡大せず、文字と同じ大きさを保つことを確認します。",
+    "Asker": "<a href=\"https://metasta.tumblr.com/\" class=\"asker\">metasta</a>",
+    "Question": "<p>茶室の「数寄屋」には、どのような意味があるのでしょうか。</p>",
+    "Replies": "<p><img class=\"emoji\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23a7bab4%22%2F%3E%3Cpath%20d%3D%22M0%2012.0%20L16%204.0%22%20stroke%3D%22%23f3f0e8%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2210.72%22%20cy%3D%227.04%22%20r%3D%222.56%22%20fill%3D%22%23f3f0e8%22%20opacity%3D%22.55%22%2F%3E%3C%2Fsvg%3E\" width=\"16\" height=\"16\" alt=\"組版確認用の小さな図形\"></p><blockquote class=\"npf_indented\"><p>茶室（数寄屋）は単なる小家で、それ以外のものをてらうものではない、いわゆる茅屋に過ぎない。数寄屋の原義は「好き家」である。後になっていろいろな宗匠が茶室に対するそれぞれの考えに従っていろいろな漢字を置き換えた、そして数寄屋という語は「空き家」または「数奇家」の意味にもなる。それは詩趣を宿すための仮りの住み家であるからには「好き家」である。さしあたって、ある美的必要を満たすためにおく物のほかは、いっさいの装飾を欠くからには「空き家」である。それは「不完全崇拝」にささげられ、故意に何かを仕上げずにおいて、想像の働きにこれを完成させるからには「数奇家」である。茶道の理想は十六世紀以来わが建築術に非常な影響を及ぼしたので、今日、日本の普通の家屋の内部はその装飾の配合が極端に簡素なため、外国人にはほとんど没趣味なものに見える。</p></blockquote>\n<p>岡倉覚三（岡倉天心）著、村岡博訳『茶の本』第四章「茶室」より。底本：岩波文庫、岩波書店。入力：kompass、校正：鈴木厚司。<a href=\"https://www.aozora.gr.jp/cards/000238/card1276.html\">青空文庫・作品カード</a>／<a href=\"https://www.aozora.gr.jp/cards/000238/files/1276_31472.html\">本文</a>。ルビ省略。</p>"
+  }
+]

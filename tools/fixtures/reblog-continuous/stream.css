@@ -1,0 +1,40 @@
+/* A native trail can share columns without losing its visible author labels. */
+.reblog-reading-stream { font: .875rem/1.9 var(--font-reading); }
+.reblog-caption .reblog-reading-stream .typeset p + p { margin-top: 0; }
+.reblog-caption .reblog-reading-stream .reblog-short-caption-flow > .typeset p + p { margin-top: .6em; }
+:is(.typeset, .reblog-inline-trail) > .reblog-stream-author {
+  margin: 0; padding: 0; inline-size: auto; max-inline-size: none;
+  font: 400 .8125rem/1.7 var(--font-ui); color: var(--muted);
+  text-align: start; break-after: avoid; break-after: avoid-column;
+}
+:is(.typeset, .reblog-inline-trail) > .reblog-stream-author:not(:first-child) { margin-block-start: 1.5rem; }
+:is(.typeset, .reblog-inline-trail) > .reblog-stream-author + * { margin-block-start: .5rem; }
+.reblog-stream > .text-flow:last-child { margin-bottom: 0; }
+.reblog-caption > .reblog-trail > .reblog-reading-stream + *,
+.reblog-caption > .reblog-trail > * + .reblog-reading-stream { margin-top: 2.5rem; }
+.reblog-credited-media {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start; gap: 1rem; width: 100%; writing-mode: horizontal-tb;
+}
+.reblog-credited-media > .reblog-author {
+  grid-column: 2; grid-row: 1; margin: 0; padding: 0;
+  writing-mode: vertical-rl; text-orientation: mixed;
+  inline-size: max-content; max-inline-size: var(--line-length);
+  font: 400 .8125rem/1.7 var(--font-ui); color: var(--muted);
+  text-align: start; overflow-wrap: anywhere; line-break: strict;
+}
+.reblog-credited-media > .media-block { grid-column: 1; grid-row: 1; width: 100%; margin: 0; }
+.reblog-stream .media-block > iframe { display: block; }
+@media print {
+  .reblog-credited-media { display: block; }
+  .reblog-credited-media > .reblog-author { writing-mode: horizontal-tb; max-inline-size: none; margin-bottom: .5rem; }
+}
+
+/* A nested text trail is an indented group within the same column flow. */
+.typeset .reblog-inline-trail {
+  display: block; writing-mode: inherit;
+  margin: 0; margin-block-start: 1.5rem;
+  padding-inline-start: 1em; border-inline-start: 1px solid var(--rule);
+  break-inside: auto;
+}
+.typeset .reblog-inline-trail > .reblog-stream-author:first-child { margin-block-start: 0; }

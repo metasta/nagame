@@ -1,0 +1,83 @@
+/* Reblog authors belong beside their content; retain a boundary per author. */
+.reblog-entry {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem; align-items: start; margin: 0 0 2.5rem;
+}
+.reblog-entry:last-child { margin-bottom: 0; }
+.reblog-entry > .reblog-author {
+  grid-column: 2; grid-row: 1; margin: 0; padding: 0;
+  writing-mode: vertical-rl; text-orientation: mixed;
+  inline-size: max-content; max-inline-size: var(--line-length);
+  font: 400 .8125rem/1.7 var(--font-ui); color: var(--muted);
+  text-align: start; overflow-wrap: anywhere; line-break: strict;
+}
+.reblog-author a { color: inherit; text-decoration: none; }
+.reblog-author a:hover { text-decoration-line: overline; text-underline-position: right; }
+.reblog-role, .reblog-state { margin-inline-end: 1em; }
+.reblog-state { margin-inline-start: 1em; margin-inline-end: 0; }
+.reblog-body { grid-column: 1; grid-row: 1; min-width: 0; }
+.reblog-body > :nth-last-child(1 of :not([hidden])) { margin-bottom: 0; }
+.reblog-entry[hidden] { display: none; }
+.reblog-caption { text-align: start; }
+.reblog-caption .reblog-long { font: .875rem/1.9 var(--font-reading); }
+.reblog-caption .reblog-short { display: block; }
+.reblog-caption .reblog-short > .reblog-author {
+  writing-mode: horizontal-tb; inline-size: auto; max-inline-size: none;
+  margin-bottom: .5rem; font: .75rem/1.7 var(--font-ui); text-align: center;
+}
+.reblog-caption .reblog-short .reblog-role { margin-inline-end: .75em; }
+.reblog-caption .reblog-short .reblog-state { margin-inline-start: .75em; }
+.reblog-short > .reblog-body { font: .8125rem/1.55 var(--font-ui); }
+.reblog-short > .reblog-body:not(.is-centered) { text-align: start; }
+.reblog-short > .reblog-body.is-centered { text-align: center; }
+.reblog-short > .reblog-body p + p { margin-top: .6em; }
+.reblog-compact-flow > .typeset {
+  height: max-content; max-height: var(--line-length); column-width: auto;
+}
+
+.reblog-author-link:empty { display: none; }
+
+.reblog-caption:has(> .reblog-trail > .reblog-entry:not([hidden])) > .reblog-fallback,
+.reblog-fallback[hidden], .reblog-trail:not(:has(> .reblog-entry:not([hidden]))) { display: none; }
+.reblog-legacy-body { width: 100%; margin: 1.5rem 0 0; font: .875rem/1.9 var(--font-reading); }
+.reblog-fallback.is-centered { text-align: center; }
+@media print {
+  .reblog-entry { display: block; }
+  .reblog-entry > .reblog-author { writing-mode: horizontal-tb; max-inline-size: none; margin-bottom: .5rem; }
+  .reblog-compact-flow > .typeset { height: auto; max-height: none; }
+}
+
+.reblog-caption .reblog-long .typeset p + p,
+.reblog-legacy-body .typeset p + p { margin-top: 0; }
+
+/* Plain short caption runs stay horizontal even beside an embedded player. */
+.reblog-short-caption-flow > .typeset {
+  writing-mode: horizontal-tb; width: 100%; height: auto; max-height: none;
+  columns: auto; font: .8125rem/1.55 var(--font-ui); text-align: start;
+}
+.reblog-short-caption-flow > .typeset.is-centered { text-align: center; }
+.reblog-short-caption-flow > .typeset p + p { margin: .6em 0 0; }
+.reblog-body > .media-block > iframe,
+.reblog-fallback > .media-block > iframe { display: block; }
+
+@media screen {
+  .reblog-short-caption-flow > .typeset a {
+    text-decoration-line: underline; text-underline-position: auto;
+  }
+}
+
+/* Legacy reblog attribution is explicitly marked inside the preserved prose. */
+.post-reading .tumblr_blog {
+  font: 400 .8125rem/1.7 var(--font-ui); color: var(--muted);
+  text-decoration: none;
+}
+.post-reading a.tumblr_blog:hover { text-decoration-line: underline; }
+@media screen {
+  .typeset a.tumblr_blog:hover {
+    text-decoration-line: overline; text-underline-position: right;
+  }
+  .reblog-short-caption-flow > .typeset a.tumblr_blog:hover,
+  .reblog-caption .reblog-short > .reblog-author a:hover {
+    text-decoration-line: underline; text-underline-position: auto;
+  }
+}

@@ -1,0 +1,18 @@
+馬酔木明朝のウェブ見本用フォント
+
+馬酔木明朝 2.003 の AsebiMincho2-Light.otf をもとに作成しました。
+asebi-cover.woff2 は扉、asebi-reading.woff2 は掲載見本に使う字を収録し、
+AsebiMincho2-Light.woff2 は配布版と同じ範囲を収録します。
+
+IPAフォントライセンス v1.0
+同じフォルダーの IPA_Font_License_Agreement_v1.0.txt を参照してください。
+元のOTF・再加工用のOpenTypeテーブル（TTX）・各素材の著作権表示と原版への
+復元手順は、馬酔木明朝の配布ZIPに含まれます。
+https://github.com/metasta/asebi-mincho/releases/tag/v2.003
+
+素材のIPAmj明朝を使う場合は、下記ページからIPAmj明朝を入手して、
+使用する文書やアプリのフォントをIPAmj明朝に指定してください。
+https://moji.or.jp/mojikiban/font/
+ウェブページで使う場合は、上記三つのWOFF2を参照する指定を外し、
+必要な箇所の font-family にIPAmj明朝を指定してください。字形の注記は
+馬酔木明朝用のデータに基づくため、その注記も外してください。

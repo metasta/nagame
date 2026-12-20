@@ -97,7 +97,7 @@ python3 tools/preview.py --font Seiji --ink-bleed --color-mode dark --output-dir
 | リブログの原投稿と追記 | `python3 tools/reblog_continuous_preview.py --output-dir preview/reblog-continuous` |
 | 投票パネルと前後の本文 | `python3 tools/poll_side_preview.py --output-dir preview/poll-side` |
 
-比較画面の「採用前」は各機能を検討した時点の表示です。段落の見本では、`current` は採用前の段落書式、`book` は採用後の書式です。数字の見本では、`current` は本文全体の数字処理だけを除いた表示です。
+比較画面の「採用前」は各機能を検討した時点の組版です。青磁は採用前・採用後ともに[共通の配信用CSS](https://metasta.github.io/seiji-fonts/web/latest.css)から取得します。フォントの版は配信元の更新に連動します。段落の見本では、`current` は採用前の段落書式、`book` は採用後の書式です。数字の見本では、`current` は本文全体の数字処理だけを除いた表示です。
 
 比較用の入力・素材・当時の変換処理は `tools/fixtures/` にあります。自動検査でも一部を参照するため、現行テーマの変更に伴って過去の比較基準まで更新しないでください。
 

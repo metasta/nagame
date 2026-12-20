@@ -648,7 +648,7 @@ def check_reblog_adoption(document: str) -> list[str]:
         baseline_path = ROOT / 'tools/fixtures/reblog-baseline.html'
         baseline_bytes = baseline_path.read_bytes()
         baseline = baseline_bytes.decode('utf-8')
-        if hashlib.sha256(baseline_bytes).hexdigest() != '6785f6299f9328c2ae854ddc88ec1f6c82c388e5f08b6f571c9b0368becc4839':
+        if hashlib.sha256(baseline_bytes).hexdigest() != 'e84562d551cb0e192aad1f343243af8e92475d6568a67ab3673648e8e7aad468':
             issues.append('The frozen pre-reblog comparison theme changed')
         if any(marker in baseline for marker in markers):
             issues.append('The pre-reblog comparison baseline already contains adoption markers')
@@ -719,7 +719,7 @@ def check_poll_adoption(document: str) -> list[str]:
     try:
         baseline_bytes = (ROOT / 'tools/fixtures/poll-baseline.html').read_bytes()
         baseline = baseline_bytes.decode('utf-8')
-        if hashlib.sha256(baseline_bytes).hexdigest() != '848cb49245fa2e1f662ff4f040e038f86e3b143ffa416c837d166249cd8d8cb2' or marker in baseline:
+        if hashlib.sha256(baseline_bytes).hexdigest() != '67006f8838f6c0134dc250bc646bd5ce670f7407a462ef30b7550db9dc81b44c' or marker in baseline:
             issues.append('The frozen pre-poll input changed or already contains adopted poll typography')
         spec = importlib.util.spec_from_file_location('poll_adoption_check', ROOT / 'tools/fixtures/poll-adopted/template.py')
         adoption = importlib.util.module_from_spec(spec)
@@ -799,7 +799,7 @@ def check_speaker_adoption(document: str) -> list[str]:
         if any(trail.casefold().count('{block:isoriginalentry}') != 1 for trail in trails):
             issues.append('Each Reblogs scope must read isOriginalEntry only once on its outer section')
         baseline_bytes = (ROOT / 'tools/fixtures/speakers-baseline.html').read_bytes()
-        if hashlib.sha256(baseline_bytes).hexdigest() != '6c73774ddfe5dc3ea61fdbe755a24a7701ddefb024352347427d9075dbbaf012':
+        if hashlib.sha256(baseline_bytes).hexdigest() != '3490e573c99ad6a07f04a2554df1110f62def52836a3ae685cf3a2c1cf65dacb':
             issues.append('The frozen pre-speaker comparison theme changed')
         directory = ROOT / 'tools/fixtures/speakers-ui'
         modules = []
@@ -812,7 +812,7 @@ def check_speaker_adoption(document: str) -> list[str]:
         # Freeze the accepted transformation, not the evolving production theme.
         # Independent additions must still pass the current-theme invariants below.
         accepted = media.transform(labels.transform(baseline_bytes.decode('utf-8')))
-        if hashlib.sha256(accepted.encode('utf-8')).hexdigest() != '17e59a64e3c484948d88a04abde7202c2bc4c52ba7f29e987e94ea93e8f66534':
+        if hashlib.sha256(accepted.encode('utf-8')).hexdigest() != '2080a1c33ca9745442e47f8d89e11aa8e7a63211c0338543921a5600e9e5e7b5':
             issues.append('The accepted speaker transformations no longer reproduce their frozen result')
         if labels.transform(document) != document or media.transform(document) != document:
             issues.append('Adopted speaker transformations must be idempotent')

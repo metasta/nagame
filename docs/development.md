@@ -32,6 +32,8 @@ python3 tools/build_theme.py
 
 ## 自動検査
 
+GitHub Actions の [Check Nagame](../.github/workflows/check.yml) では、プルリクエストと `master` への反映時に、生成結果の照合と次の検査を実行します。
+
 ```sh
 python3 tools/check_theme.py
 python3 tools/check_build.py
@@ -129,6 +131,20 @@ ZIP用の `install.html` は `tools/install_page/` から生成する単独の�
 ```sh
 python3 tools/build_install.py --output dist/install.html --source-ref "$(git rev-parse HEAD)"
 ```
+
+### 紹介ページとリリースの連動
+
+GitHub Releases の正式版には、`v2026.12.17` の形式のタグと、同じ版の配布用ZIPを指定します。ZIPの添付後にリリースを公開します。
+
+[Publish Nagame for installation](../.github/workflows/publish-theme.yml) は、正式版の公開時に GitHub の Latest に指定した版を取得します。ZIP内のHTMLがタグのHTMLと一致し、版番号がタグと一致する場合に限り、[導入用のコード](https://metasta.github.io/nagame/nagame-theme.txt)を更新します。旧URLの転送には `master` の [tools/pages/index.html](../tools/pages/index.html) を使用します。公開するファイルは転送用の `index.html` と配布用の `nagame-theme.txt` の2点です。
+
+初回の設定は `metasta/nagame` で実施します。
+
+1. Settings → Pages で Source に GitHub Actions を指定します。
+2. Settings → Environments の `github-pages` で公開元の制限を確認します。手動実行にはブランチ `master`、リリース時の実行にはタグ `v*.*.*` の許可が必要です。
+3. Actions から上記のワークフローを `master` で手動実行します。[旧URL](https://metasta.github.io/nagame/)の転送と、導入用のコードと配布用HTMLの一致を確認します。
+
+配布の再試行、Latest の指定変更、転送先の変更の際は手順3を実行します。
 
 ## 実装上の注意点
 

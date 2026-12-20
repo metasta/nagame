@@ -134,7 +134,7 @@ Safariで数字の前だけに自動で空きが入るのを防ぐため、短�
 
 会話の投稿では、話者名を本文と同じフォント・通常の字重400で表示し、1em空けて「台詞」を続けます。話者ラベルの前後の空白と末尾のコロン（`:`・`：`）は表示時に除き、Tumblrに保存された内容は変更しません。発話ごとに改行し、追加の段落余白は設けません。話者名がある場合は、台詞の開始位置に関係なく、折り返しを二字下げとします。
 
-台詞は両端の空白と先頭・末尾の`br`を表示時に除き、内部の空白・リンク・ルビ・強調（`em`）・改行（`br`）を保ちます。元から外側に一組のかぎ括弧（「」または『』）がある台詞と、空の台詞には、括弧を追加しません。折返しの字下げと段落間の余白は、JLREQの[問答形式](https://www.w3.org/TR/jlreq/#line_head_indent_at_the_beginning_of_paragraphs)と[段落間処理](https://www.w3.org/TR/jlreq/#processing_of_space_between_paragraphs)を参考にしました。
+台詞は両端の空白と先頭・末尾の`br`を表示時に除き、内部の空白・リンク・ルビ・強調（`em`）・改行（`br`）を保ちます。元から外側に一組のかぎ括弧（「」または『』）がある台詞と、空の台詞には、括弧を追加しません。折返しの字下げと段落間の余白は、JLREQの[問答形式](https://www.w3.org/TR/jlreq/#line_head_indent_at_the_beginning_of_paragraphs)と[段落間処理](https://www.w3.org/TR/jlreq/#processing_of_spaces_between_paragraphs)を参考にしました。
 
 ## 日付・操作欄・タグと話者の表示
 

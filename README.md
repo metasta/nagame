@@ -10,7 +10,9 @@
 
 Tumblrのテーマ編集画面で「HTMLを編集」を開き、今のコードをすべて選択して、長雨のコードを貼り付けます。プレビューを確認して保存します。
 
-オフラインでコードをコピーするには、配布用のZIPファイルを展開し、`install.html` を開きます。このリポジトリの [nagame-theme.html](nagame-theme.html) からもコードをコピーできます。
+オフラインでコードをコピーするには、[最新のリリース](https://github.com/metasta/nagame/releases/latest)から `nagame-` で始まるZIPファイルをダウンロードします。展開後に `install.html` を開きます。
+
+このリポジトリの [nagame-theme.html](nagame-theme.html) からもコードをコピーできます。
 
 ## テーマの設定
 

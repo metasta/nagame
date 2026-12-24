@@ -19,6 +19,9 @@ jobs:
       (github.event_name == 'release' && !github.event.release.prerelease)
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      digest: ${{ steps.release.outputs.digest }}
+      tag: ${{ steps.release.outputs.tag }}
     steps:
       - name: Get the redirect from master
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -26,6 +29,7 @@ jobs:
           ref: refs/heads/master
           persist-credentials: false
       - name: Verify the latest release against its tag
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -42,6 +46,8 @@ jobs:
           unzip -p "$name.zip" "$name/nagame-theme.html" > _site/nagame-theme.txt
           cmp tagged.html _site/nagame-theme.txt
           grep -Fx " nagame $tag" _site/nagame-theme.txt
+          echo "digest=$(sha256sum tagged.html | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
@@ -58,3 +64,26 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verify:
+    needs: [prepare, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Compare the public installation code with the release
+        env:
+          DIGEST: ${{ needs.prepare.outputs.digest }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          url="https://metasta.github.io/nagame/nagame-theme.txt"
+          for attempt in {1..10}; do
+            if curl --fail --silent --show-error --max-time 12 "$url?check=$GITHUB_RUN_ID-$attempt" -o public.txt &&
+               echo "$DIGEST  public.txt" | sha256sum -c -; then
+              echo "[$TAG]($url) の配信を確認しました。" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::配信内容が $TAG と一致しません。Pages と Latest を確認してください。"
+          exit 1

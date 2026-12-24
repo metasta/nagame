@@ -142,6 +142,8 @@ GitHub Releases の正式版には、`v2026.12.17` の形式のタグと、同�
 
 [Publish Nagame for installation](../.github/workflows/publish-theme.yml) は、正式版の公開時に GitHub の Latest に指定した版を取得します。ZIP内のHTMLがタグのHTMLと一致し、版番号がタグと一致する場合に限り、[導入用のコード](https://metasta.github.io/nagame/nagame-theme.txt)を更新します。旧URLの転送には `master` の [tools/pages/index.html](../tools/pages/index.html) を使用します。公開するファイルは転送用の `index.html` と配布用の `nagame-theme.txt` の2点です。
 
+配信後の `verify` では、公開先から取得したコードをタグのHTMLと照合します。
+
 初回の設定は `metasta/nagame` で実施します。
 
 1. Settings → Pages で Source に GitHub Actions を指定します。

@@ -1,20 +1,23 @@
-"""Prepare a dated release locally."""
+"""Prepare a dated release locally. Only the Actions job may create a draft."""
 from __future__ import annotations
 
 import argparse
 from datetime import date, datetime
+import os
 import re
 import subprocess
 import sys
 
 from build_install import VERSION, theme_version
 from build_theme import BuildError, ROOT, render
+from package_theme import package
 
 ENTRY = ROOT / 'src/theme.html'
 HTML = ROOT / 'nagame-theme.html'
 HISTORY = ROOT / 'CHANGELOG.md'
 NEXT = '次の版'
 NUMBER = re.compile(r'([0-9]{4}\.[0-9]{2}\.[0-9]{2})(?:\.([1-9][0-9]*))?')
+REPO = 'metasta/nagame'
 
 
 def order(number: str) -> tuple[date, int]:
@@ -78,13 +81,56 @@ def prepare(day: date) -> None:
           '変更したソースと版番号、更新履歴、生成したHTMLをまとめてコミットしてください。')
 
 
+def candidate(previous: bytes, current: bytes, history: str) -> bool:
+    number = theme_version(current)
+    old = theme_version(previous)
+    if old == number:
+        return False
+    if order(number) <= order(old):
+        raise ValueError('新しい版番号を指定してください。')
+    notes(history, number)
+    return True
+
+
+def draft() -> None:
+    if (os.getenv('GITHUB_ACTIONS') != 'true' or os.getenv('GITHUB_REPOSITORY') != REPO
+            or os.getenv('GITHUB_REF') != 'refs/heads/master'):
+        raise ValueError('下書きの作成は長雨の master の Actions に限定します。')
+    sha = os.environ['GITHUB_SHA']
+    number = theme_version(HTML.read_bytes())
+    order(number)
+    tag = 'v' + number
+    body = notes(HISTORY.read_text(encoding='utf-8'), number)
+
+    def api(endpoint, query):
+        return subprocess.check_output(['gh', 'api', f'repos/{REPO}/{endpoint}',
+                                        '--paginate', '--jq', query], text=True).splitlines()
+
+    if api('branches/master', '.commit.sha') != [sha]:
+        raise ValueError('master に新しい変更があります。最新のコミットで再実行してください。')
+    if tag in api('releases?per_page=100', '.[].tag_name') or tag in api('tags?per_page=100', '.[].name'):
+        raise ValueError(f'{tag} の下書き・リリース・タグを確認してください。上書きはしません。')
+    archive = package(ROOT / 'dist', sha)
+    subprocess.run(['gh', 'release', 'create', tag, str(archive), '--repo', REPO,
+                    '--draft', '--target', sha, '--title', f'長雨 {tag}', '--notes-file', '-'],
+                   input=body, text=True, check=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='action', required=True)
     commands.add_parser('prepare').add_argument('--date', type=date.fromisoformat, default=date.today())
+    commands.add_parser('candidate')
+    commands.add_parser('draft')
     args = parser.parse_args()
     if args.action == 'prepare':
         prepare(args.date)
+    elif args.action == 'candidate':
+        previous = subprocess.check_output(['git', 'show', os.environ['BEFORE'] + ':nagame-theme.html'])
+        ready = candidate(previous, HTML.read_bytes(), HISTORY.read_text(encoding='utf-8'))
+        print('draft=' + str(ready).lower())
+    else:
+        draft()
 
 
 if __name__ == '__main__':

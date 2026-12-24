@@ -32,13 +32,14 @@ python3 tools/build_theme.py
 
 ## 自動検査
 
-GitHub Actions の [Check Nagame](../.github/workflows/check.yml) では、プルリクエストと `master` への反映時に、生成結果の照合と次の検査を実行します。
+GitHub Actions の [Check Nagame](../.github/workflows/check.yml) では、プルリクエストと `master` への反映時に `./nagame check` を実行します。手元で同じコマンドを実行できます。個別に検査する場合は次のコマンドを使用します。
 
 ```sh
 python3 tools/check_theme.py
 python3 tools/check_build.py
 python3 tools/check_install.py
 node tools/fixtures/aozora-ruby/test_notation.js
+python3 tools/test_release.py
 ```
 
 | 検査 | 確認する内容 |
@@ -47,6 +48,7 @@ node tools/fixtures/aozora-ruby/test_notation.js
 | `check_build.py` | 参照の抜け・重複、古い生成物などを検出できるか |
 | `check_install.py` | コピーと手動選択、保存するHTMLのバイト列、配布ZIPの再現性、ファイル構成、リンクとチェックサム |
 | `test_notation.js` | 本体のルビ変換関数で、指定の境界・不完全な入力・リンクの保持・二重変換の防止を確認 |
+| `test_release.py` | 日付と連番、更新履歴の抽出、下書きの作成条件と上書き防止（通信なし） |
 
 `check_theme.py` は一時ディレクトリで見本を生成します。手元の `preview/` は変更しません。配色だけを検査する場合は `python3 tools/check_color_mode.py` を実行します。Node.jsがない環境では、Pythonから呼び出すJavaScriptの検査は省略されます。出力の `SKIP` を確認してください。
 
@@ -115,6 +117,8 @@ python3 tools/audio_design_preview.py --audio-file /path/to/kojo-no-tsuki.mp3 --
 手元の見本には、投稿保存時のHTMLの変更や外部プレーヤーの動作まで再現できない部分があります。テンプレートや投稿の記法を変更した場合は、Tumblrのプレビューで組版を確認します。公開時はブログの一覧と固定リンクの両方で、本文・画像・話者の欠落や重複がないか確認してください。編集画面だけで発生した例は[検証記録](verification.md)にあります。
 
 ## 配布用ZIPの作成
+
+通常は [Check Nagame](../.github/workflows/check.yml) の下書き作成時に、検査済みのコミットからZIPを生成します。手元で作成する場合の手順は次の通りです。
 
 版番号は `src/theme.html` 冒頭のコメントで指定します。版番号を変更したら、HTMLの生成と検査を済ませます。配布するファイルをコミットし、そのコミットがGitHubから参照できる状態で、次のコマンドを実行します。
 

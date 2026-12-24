@@ -5,6 +5,11 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+    inputs:
+      draft:
+        description: '検査後に現在の版の下書きを作成'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -13,9 +18,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      draft: ${{ steps.version.outputs.draft }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -23,13 +31,33 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
-      - name: Check generated HTML and build rules
-        run: |
-          python3 tools/build_theme.py --check
-          python3 tools/check_build.py
-      - name: Check theme, color mode and post notation
-        run: |
-          python3 tools/check_theme.py
-          node tools/fixtures/aozora-ruby/test_notation.js
-      - name: Check installation and release ZIP
-        run: python3 tools/check_install.py
+      - run: ./nagame check
+      - name: Check for a version change
+        id: version
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 tools/release.py candidate >> "$GITHUB_OUTPUT"
+
+  draft:
+    needs: check
+    if: >-
+      github.repository == 'metasta/nagame' && github.ref == 'refs/heads/master' &&
+      (needs.check.outputs.draft == 'true' ||
+       (github.event_name == 'workflow_dispatch' && inputs.draft))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency: nagame-release-draft
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Create draft with release ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/release.py draft

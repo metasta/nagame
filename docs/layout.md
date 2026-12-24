@@ -58,7 +58,7 @@ Tumblr標準の「外観オプション」では、タイトル・説明文・�
 
 旧版の馬酔木の設定（`Asebi` や `Asebi2 (legacy setting)`）が残る場合、本文は端末の明朝体で表示されます。テーマの更新時に「Font」でフォントを選び直してください。
 
-スマートフォンでの表示については、[長雨の手引き「ブログの表示と設定」](https://metasta.github.io/back-in-type-continued/nagame/guide.html#guide)を参照してください。
+スマートフォンでの表示については、[長雨の手引き「ブログの表示と設定」](https://metasta.github.io/back-in-type-continued/nagame/guide/#guide)を参照してください。
 
 リブログでは、編集画面のプレビューでのみ投稿者名が欠け、本文が重複した例があります。保存後の公開ページでも表示を確認してください（[検証記録](verification.md)）。
 

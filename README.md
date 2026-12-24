@@ -2,7 +2,7 @@
 
 日本語の文章を縦書きで読むためのTumblrテーマです。パソコンでもスマートフォンでも、一段を右から左へ読み、下へスクロールして次の段に進みます。
 
-[長雨の紹介](https://metasta.github.io/back-in-type-continued/nagame/) · [デモブログを読む](https://nagame-theme.tumblr.com/) · [長雨の手引き](https://metasta.github.io/back-in-type-continued/nagame/guide.html)
+[長雨の紹介](https://metasta.github.io/back-in-type-continued/nagame/) · [デモブログを読む](https://nagame-theme.tumblr.com/) · [長雨の手引き](https://metasta.github.io/back-in-type-continued/nagame/guide/)
 
 ## 導入
 
@@ -18,7 +18,7 @@ Tumblrのテーマ編集画面で「HTMLを編集」を開き、今のコード�
 
 縦書きの表示は、ブラウザで `ブログ名.tumblr.com` を開いて確認してください。投稿画面やTumblrアプリでは横書きのままです。
 
-- [フォント・一行の字数・文字のにじみ・配色の設定](https://metasta.github.io/back-in-type-continued/nagame/guide.html#guide)
+- [フォント・一行の字数・文字のにじみ・配色の設定](https://metasta.github.io/back-in-type-continued/nagame/guide/#guide)
 - [設定項目と初期値の一覧](docs/layout.md#テーマの設定)
 
 ## 開発資料

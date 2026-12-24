@@ -24,7 +24,7 @@ case ${1:-help} in
         exec python3 tools/release.py prepare "$@" ;;
     help|-h|--help)
         cat <<'HELP'
-長雨の更新（docs/development.md）
+長雨の更新（docs/release.md）
   ./nagame preview   HTMLと確認用の見本を生成
   ./nagame check     自動検査のみ
   ./nagame prepare   CHANGELOG.md の「## 次の版」に日付を付け、HTMLを生成して検査

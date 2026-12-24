@@ -23,6 +23,6 @@ Tumblrのテーマ編集画面で「HTMLを編集」を開き、今のコード�
 
 ## 開発資料
 
-[組版と表示の仕様](docs/layout.md) · [開発手順](docs/development.md) · [検証記録](docs/verification.md) · [更新履歴](CHANGELOG.md)
+[組版と表示の仕様](docs/layout.md) · [更新と公開](docs/release.md) · [開発手順](docs/development.md) · [検証記録](docs/verification.md) · [更新履歴](CHANGELOG.md)
 
 テーマ本体は [MITライセンス](LICENSE.txt) です。フォントと見本の素材には[各配布元の利用条件](docs/materials.md)が適用されます。

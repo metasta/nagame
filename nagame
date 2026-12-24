@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+
+check() {
+    command -v node >/dev/null || { echo '検査には Node.js が必要です。' >&2; exit 1; }
+    python3 tools/build_theme.py --check
+    python3 tools/check_build.py
+    python3 tools/check_theme.py
+    node tools/fixtures/aozora-ruby/test_notation.js
+    python3 tools/check_install.py
+    python3 tools/test_release.py
+}
+
+case ${1:-help} in
+    check) check ;;
+    preview)
+        python3 tools/build_theme.py
+        python3 tools/preview.py --font Seiji --output-dir preview/theme
+        echo 'Safari で preview/theme/index.html を開きます。' ;;
+    prepare)
+        shift
+        exec python3 tools/release.py prepare "$@" ;;
+    help|-h|--help)
+        cat <<'HELP'
+長雨の更新（docs/development.md）
+  ./nagame preview   HTMLと確認用の見本を生成
+  ./nagame check     自動検査のみ
+  ./nagame prepare   CHANGELOG.md の「## 次の版」に日付を付け、HTMLを生成して検査
+コミットとプッシュは GitHub Desktop、正式版の公開は GitHub Releases で実施します。
+HELP
+        ;;
+    *) echo 'コマンドの一覧は ./nagame で確認できます。' >&2; exit 2 ;;
+esac
